@@ -34,7 +34,7 @@
 
   function confBadge(c) {
     const m = CONF_LABEL[c] || CONF_LABEL.pending;
-    return `<span class="badge ${m.cls}" style="font-size:9.5px;padding:1px 6px">${m.text}</span>`;
+    return `<span class="badge ${m.cls}" style="font-size:10px;padding:2px 7px">${m.text}</span>`;
   }
 
   function fmtPax(p) {
@@ -89,7 +89,7 @@
         </div>
         <div class="kpi">
           <div class="k">数据状态</div>
-          <div class="v" style="font-size:13px">${(LEVEL_LABEL[(a.data_status || {}).level] || LEVEL_LABEL.partial).text}</div>
+          <div class="v" style="font-size:14px">${(LEVEL_LABEL[(a.data_status || {}).level] || LEVEL_LABEL.partial).text}</div>
           <div class="d">${esc((a.data_status || {}).updated || "")}</div>
         </div>
       </div>`;
@@ -180,7 +180,7 @@
       <div class="plan-card">
         <div class="pc-top">
           <span class="pc-name">${esc(it.title)}</span>
-          <span class="badge ${it.status === "已完工" ? "ok" : it.status === "规划" ? "" : "info"}" style="font-size:9.5px">${esc(it.status)}</span>
+          <span class="badge ${it.status === "已完工" ? "ok" : it.status === "规划" ? "" : "info"}" style="font-size:10px">${esc(it.status)}</span>
           <span class="pc-yr">${esc(it.start)} — ${esc(it.end)}</span>
         </div>
         <div class="pc-desc">${esc(it.desc)}</div>
@@ -210,16 +210,16 @@
   function routesBlock(a) {
     const r = a.routes || {};
     const airlines = (a.airlines || []).map(x => {
-      const role = x.role && x.role !== "干线" ? `<span style="color:#7d95a0;font-size:10px"> · ${esc(x.role)}</span>` : "";
+      const role = x.role && x.role !== "干线" ? `<span style="color:#7d95a0;font-size:11.5px"> · ${esc(x.role)}</span>` : "";
       return `<span class="tag airline">${esc(x.name)}${role}</span>`;
     }).join("");
     const dests = (r.top_destinations || []).map(d => `<span class="tag">${esc(d)}</span>`).join("");
     return `
       <div class="section">
         <div class="section-head"><span class="idx">05</span><h3>航线与入驻航司</h3></div>
-        ${dests ? `<div style="font-size:10px;letter-spacing:1px;color:#7d95a0;margin-bottom:6px">主要直飞目的地</div><div class="tag-row">${dests}</div>` : ""}
-        ${airlines ? `<div style="font-size:10px;letter-spacing:1px;color:#7d95a0;margin:12px 0 6px">入驻航司</div><div class="tag-row">${airlines}</div>` : ""}
-        <div style="font-size:11.5px;color:#4a6672;line-height:1.7;margin-top:11px">
+        ${dests ? `<div style="font-size:11.5px;letter-spacing:1px;color:#7d95a0;margin-bottom:6px">主要直飞目的地</div><div class="tag-row">${dests}</div>` : ""}
+        ${airlines ? `<div style="font-size:11.5px;letter-spacing:1px;color:#7d95a0;margin:12px 0 6px">入驻航司</div><div class="tag-row">${airlines}</div>` : ""}
+        <div style="font-size:13.5px;color:#4a6672;line-height:1.78;margin-top:11px">
           ${r.international ? `<div><b style="color:#10282f;font-weight:600">国际：</b>${esc(r.international)}</div>` : ""}
           ${r.domestic ? `<div><b style="color:#10282f;font-weight:600">国内：</b>${esc(r.domestic)}</div>` : ""}
         </div>
@@ -252,9 +252,9 @@
       <div class="section">
         <div class="section-head"><span class="idx">06</span><h3>在役 BHS 与旅检设备</h3>
           <span class="hint">${(bhs.systems || []).length} 套 BHS</span></div>
-        <div style="font-size:11.5px;color:#4a6672;line-height:1.65;margin-bottom:12px">${esc(bhs.summary || "")}</div>
+        <div style="font-size:13.5px;color:#4a6672;line-height:1.78;margin-bottom:12px">${esc(bhs.summary || "")}</div>
         <div class="eq-list">${sysCards || '<div class="empty-note">暂无 BHS 记录</div>'}</div>
-        <div style="font-size:10px;letter-spacing:1px;color:#7d95a0;margin:16px 0 7px">旅客 / 行李安检（${esc(sec.checkpoint || "")}）</div>
+        <div style="font-size:11.5px;letter-spacing:1px;color:#7d95a0;margin:16px 0 7px">旅客 / 行李安检（${esc(sec.checkpoint || "")}）</div>
         <div class="eq-list">${eqCards || '<div class="empty-note">暂无安检设备记录</div>'}</div>
       </div>`;
   }
@@ -281,7 +281,7 @@
     const src = a.sources || [];
     const rows = src.map(s => s.url
       ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.url)}">↗ ${esc(s.label)}</a>`
-      : `<span style="font-size:11px;color:#7d95a0">· ${esc(s.label)}</span>`).join("");
+      : `<span style="font-size:12.5px;color:#7d95a0">· ${esc(s.label)}</span>`).join("");
     return `
       <div class="section">
         <div class="section-head"><span class="idx">08</span><h3>数据来源与核实说明</h3></div>
@@ -318,7 +318,7 @@
           <span>${esc(a.country)}</span>
           <span>${a.lat.toFixed(2)}°, ${a.lon.toFixed(2)}°</span>
         </div>
-        <div style="font-size:12px;color:#4a6672;line-height:1.7;margin-top:12px">${esc(a.summary)}</div>
+        <div style="font-size:13.5px;color:#4a6672;line-height:1.78;margin-top:12px">${esc(a.summary)}</div>
         ${kpiBlock(a)}
         ${paxChartBlock(a)}
         ${terminalTimelineBlock(a)}
