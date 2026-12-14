@@ -3088,7 +3088,7 @@
       ],
       "expansion": [],
       "bhs": {
-        "summary": "2019 年北航站楼配置内联式进出港行李系统，由 Hunt–Gibbs–Boh–Metro 联合体（AECOM Hunt 牵头）以 CMAR 模式交付，Chrysalis Global Aviation 负责 BHS 等系统的调试验证。BHS 设备集成商与内联 EDS 品牌未在任何公开文件点名——新奥尔良市采购统一走 BRASS 门户（需注册），机场董事会合同附件未公开上线。旅客 CT 为 Analogic（TSA 首轮 CT 部署机场之一）。",
+        "summary": "2019 年北航站楼配置内联式进出港行李系统，由 Hunt-Gibbs-Boh-Metro 联合体（Hunt Construction Group 牵头，AECOM Hunt 品牌）以 CMAR 模式交付，Chrysalis Global Aviation 负责 BHS 等系统的调试验证。BHS 设备集成商与内联 EDS 品牌未在任何公开文件点名——新奥尔良市采购统一走 BRASS 门户（需注册），机场董事会合同附件未公开上线。旅客侧 2024-10 由 TSA 加装 11 条带 CT 的自动安检通道（15→17 条），机型未逐场点名。",
         "systems": [
           {
             "scope": "北航站楼内联进出港行李系统",
@@ -3107,7 +3107,7 @@
         "equipment": [
           {
             "type": "旅客安检 CT + 自动安检通道",
-            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "vendor": "TSA 统一采购（CT 机型未公开）",
             "since": "2024（2024-10 安装中，为超级碗前完成）",
             "status": "在用",
             "confidence": "verified",
@@ -3116,22 +3116,12 @@
           },
           {
             "type": "托运行李安检（内联 EDS）",
-            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "vendor": "TSA 统一采购（CT 机型未公开）",
             "since": "2019",
             "status": "在用",
             "confidence": "pending",
             "source": "https://flymsy.com/business/capital-improvements/the-new-msy/",
             "evidence": "an in-line baggage system where passengers will just drop off their checked baggage at the ticket counters"
-          },
-          {
-            "scope": "北航站楼三层集中安检区：2024-10 新增 11 条带 CT 的自动安检通道（通道数 15→17）",
-            "type": "旅客安检通道 / CT",
-            "vendor": "Analogic",
-            "since": "2024-10（安装中，为超级碗前完成）",
-            "status": "在用",
-            "confidence": "verified",
-            "source": "https://www.tsa.gov/news/press/releases/2024/10/18/tsa-installs-new-automated-screening-lanes-computed-tomography",
-            "evidence": "TSA is installing 11 new automated screening lanes (ASLs) with Computed Tomography (CT) scanners at the airport checkpoint to enhance security efficiency and decrease the amount of time travelers spend in the security screening process. ... Once complete, the "
           }
         ]
       },
@@ -3151,6 +3141,14 @@
           "period": "2019",
           "amount": "未披露",
           "source": "https://www.chrysalisglobal.com/projects/msy-commissioning-north-terminal"
+        },
+        {
+          "name": "Hunt-Gibbs-Boh-Metro JV 成员构成",
+          "role": "Hunt Construction Group（印第安纳波利斯）+ Gibbs Construction + Boh Bros. + Metro Service Group",
+          "relation": "CMAR 联合体，非设备供方",
+          "period": "2014-2019",
+          "amount": "US$993.7M→$1.029B",
+          "source": "https://www.enr.com/articles/41765-new-orleans-airport-project-gets-approval-for-178m-expansion"
         }
       ],
       "sources": [
@@ -3173,6 +3171,10 @@
         {
           "label": "tsa.gov — 核实来源",
           "url": "https://www.tsa.gov/news/press/releases/2024/10/18/tsa-installs-new-automated-screening-lanes-computed-tomography"
+        },
+        {
+          "label": "ENR — Hunt-Gibbs-Boh-Metro 为 CMAR",
+          "url": "https://www.enr.com/articles/41765-new-orleans-airport-project-gets-approval-for-178m-expansion"
         }
       ],
       "data_status": {
