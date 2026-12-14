@@ -1,0 +1,190 @@
+# 全球机场情报平台 · Airport Intel Platform
+
+面向 BHS（行李处理系统）与旅检设备业务的机场情报台账 + 全球地图可视化平台。把「机场 — 航站楼 — 扩建计划 — 在役设备 — 供应链」串成一张可钻取的地图，用于机会识别、竞品在位分析与客户拜访准备。
+
+首批试点覆盖美国 10 个中型/大型机场：**PHL、SLC、BNA、TPA、AUS、MDW、DAL、STL、HOU、MSY**。
+
+---
+
+## 1. 快速开始
+
+无需安装、无需联网、无需构建：
+
+```
+双击 index.html
+```
+
+数据已内嵌到 `assets/data/data-bundle.js`，因此 `file://` 直接打开即可，地图与图片全部本地加载。
+
+如需在 PyCharm 中使用本地服务器（推荐，便于热更新与调试）：
+
+```bash
+python serve.py          # 然后访问 http://127.0.0.1:8010
+```
+
+或双击 `start.bat`（Windows）。
+
+---
+
+## 2. 地图交互
+
+| 操作 | 结果 |
+| --- | --- |
+| 拖动 / 滚轮 | 平移、缩放地图 |
+| 左侧大洲栏 | 聚焦该大洲（六大洲） |
+| 点击国家色块（全球视图） | 进入该国所在大洲 |
+| 点击国家色块（大洲视图） | 聚焦该国，显示该国全部机场标点 |
+| 点击机场标点 | 右侧弹出机场信息页（含航线弧线） |
+| 顶部面包屑 | 逐级回退 |
+| 搜索框 | 按机场名 / IATA / ICAO / 城市 / 国家检索 |
+| 「数据说明」 | 核实等级、口径与录入规范 |
+
+支持深链接：
+
+```
+index.html#c/north-america     聚焦北美洲
+index.html#k/United States     聚焦美国
+index.html#a/PHL               直接打开费城机场信息页
+```
+
+---
+
+## 3. 机场信息页包含什么
+
+1. **基础信息**：机场名称（中/英）、城市、州/省、国家、IATA/ICAO、经纬度、实景图片
+2. **运营概况**：客流量（含 4 年趋势图）、航站楼数量与清单、主要直飞目的地、入驻航司及其角色
+3. **竖向时间轴**：航站楼建成 / 改造 / 扩建节点，每个节点标注核实状态
+4. **横向时间轴**：已声明的扩建与改造计划（起止年份、状态、预算、来源），带「今天」基准线
+5. **在役 BHS 与旅检设备**：处理环节、系统类型、供应商、采用时间、状态、核实状态
+6. **BHS 供应链关系**：总包 / 分包 / 集成商、与主设备商的关系、合同金额、期间、证据来源
+7. **数据来源与核实说明**
+
+---
+
+## 4. 目录结构
+
+```
+airport-intel-platform/
+├─ index.html                    入口页面
+├─ serve.py                      本地静态服务器（可选）
+├─ start.bat                     Windows 一键启动
+├─ assets/
+│  ├─ css/style.css              全部样式（深色指挥中心风格）
+│  ├─ js/
+│  │  ├─ app.js                  地图引擎、层级钻取、搜索、HUD
+│  │  └─ panel.js                机场信息页渲染器
+│  ├─ data/
+│  │  ├─ airports.json           ★ 唯一数据源（人工维护）
+│  │  ├─ world.json              ECharts 世界 GeoJSON（原始）
+│  │  ├─ world.geo.json          精简版世界 GeoJSON（只留名称+几何）
+│  │  └─ data-bundle.js          自动生成：离线数据包（勿手改）
+│  ├─ img/                       机场实景图（Wikimedia Commons）
+│  └─ vendor/echarts.min.js      ECharts 5.5.1（本地化，离线可用）
+└─ tools/
+   └─ build_bundle.py            数据校验 + 打包脚本
+```
+
+---
+
+## 5. 数据维护
+
+### 5.1 唯一数据源
+
+只改 `assets/data/airports.json`，改完执行：
+
+```bash
+python tools/build_bundle.py
+```
+
+脚本会：
+
+- 校验必填字段与经纬度范围
+- 检查机场 ID 是否重复
+- 重新生成 `world.geo.json` 与 `assets/data/data-bundle.js`
+
+刷新页面即生效，可直接用 PyCharm 提交到 Git。
+
+### 5.2 机场记录结构
+
+| 字段 | 说明 |
+| --- | --- |
+| `id` / `iata` / `icao` | 机场标识，`id` 用于内部引用 |
+| `name` / `name_en` | 中英文名称 |
+| `city` / `state` / `country` / `country_en` / `iso` | 地理位置（`country_en` 必须与地图 GeoJSON 中的国家名一致，如 `United States`） |
+| `continent` | `north-america` / `south-america` / `europe` / `africa` / `asia` / `oceania` |
+| `lat` / `lon` | 十进制度，WGS84 |
+| `photo` / `photo_credit` | 实景图路径与署名 |
+| `summary` | 一句话定位（枢纽属性、业务意义） |
+| `pax` | `year` / `million` / `basis`（口径）/ `note` / `history[]` |
+| `terminals` | `count` / `note` / `items[]`（名称、启用年、功能、confidence） |
+| `terminal_timeline` | `year` / `type`（open/expand/renovate）/ `title` / `desc` / `confidence` |
+| `routes` | `top_destinations[]` / `international` / `domestic` |
+| `airlines` | `name` / `role`（枢纽 / 干线 / 低成本 / 国际） |
+| `expansion` | `start` / `end` / `status`（在建/规划/已完工）/ `title` / `budget` / `desc` / `source` |
+| `bhs` | `summary` / `systems[]`（scope、type、vendor、since、status、confidence） |
+| `security` | `checkpoint` / `equipment[]`（type、vendor、since、status、confidence） |
+| `supply_chain` | `name` / `role` / `relation` / `period` / `amount` / `source` |
+| `sources` | `label` / `url` |
+| `data_status` | `level`（good/partial/low）/ `updated` / `note` |
+
+### 5.3 核实等级（硬规则）
+
+| 值 | 含义 | 界面表现 |
+| --- | --- | --- |
+| `verified` | 有公开来源可查（业主文件、政府公告、厂商新闻稿、权威媒体） | 绿色「已核实」 |
+| `pending` | 尚无可靠公开来源 | 琥珀色「待核实」 |
+| `estimate` | 行业推断，仅作线索 | 灰色「行业推断」 |
+
+> 不编造供应商、年份与金额。美国机场的托运行李安检（CBIS/EDS）多由 TSA 统一采购，机场不单独披露供应商，此类字段一律 `pending`。
+
+### 5.4 新增机场
+
+1. 在 `assets/data/airports.json` 的 `airports[]` 追加一条记录（可复制现有记录改）
+2. `country_en` 必须与 `assets/data/world.json` 中的国家名完全一致，否则无法在国家视图定位
+3. 运行 `python tools/build_bundle.py`
+4. 在浏览器验证：全球 → 大洲 → 国家 → 标点 → 信息页
+5. 提交 Git
+
+---
+
+## 6. 当前数据覆盖（v0.1.0，快照 2026-12-14）
+
+| 机场 | 代码 | 2024 客流（百万人次） | BHS 信息状态 |
+| --- | --- | --- | --- |
+| 费城国际 | PHL | 29.7 | D/E 分拣扩建已核实；主楼供应商待核实 |
+| 盐湖城国际 | SLC | 26.9（官方口径 28.4） | 系统规模已核实；集成商待核实 |
+| 纳什维尔国际 | BNA | 25.2 | 2028 年 BHS 升级已核实；现役集成商待核实 |
+| 坦帕国际 | TPA | 24.4 | **Airside D / CCBS：Daifuku 供方，供应链 9 条** |
+| 奥斯汀-伯格斯特 | AUS | 21.5 | Concourse B 扩容已核实；供应商待核实 |
+| 芝加哥中途 | MDW | 18.9 | 供应商待核实 |
+| 达拉斯爱田 | DAL | 16.6 | **MIT/CBRA 改造：Daifuku + Kraft Fluid Systems** |
+| 圣路易斯兰伯特 | STL | 15.1 | 规划阶段；现役供应商待核实 |
+| 休斯敦霍比 | HOU | 13.7 | **全套 BHS 替换：Leonardo（2025-12 签约）** |
+| 新奥尔良 | MSY | 12.5 | 内联行李系统已核实；集成商待核实 |
+
+客流量采用你提供的 2024 年美国机场客流榜单口径，与机场官方公告的差异保留在各记录 `pax.note` 中。
+
+---
+
+## 7. 图片来源与许可
+
+机场实景图来自 Wikimedia Commons，均为可再使用的许可（CC BY / CC BY-SA / Public Domain）。具体文件页与作者见各机场 `photo_credit` 字段。对外发布或商用前，请按对应许可完成署名。
+
+代码与数据结构：内部项目，未指定开源许可。
+
+---
+
+## 8. 已知限制 / 下一步
+
+- **BHS 供应商公开度低**：美国机场极少主动披露 BHS 集成商，建议通过业主招标公告、厂商案例页、分包许可（building permit）三条线补齐
+- **旅检设备**：TSA 统一采购，机场层面通常只有通道数可查
+- **航站楼年份**：部分老航站楼缺乏公开档案，已统一标 `pending`
+- 下一步：接入大福情报库（SQLite）自动同步供应链条目；增加「机会评分」与「供应商在位地图」视图；扩展到中东、中亚、东南亚机场
+
+---
+
+## 9. 版本
+
+| 版本 | 日期 | 内容 |
+| --- | --- | --- |
+| 0.1.0 | 2026-12-14 | 首批 10 个美国机场；全球→大洲→国家→机场四级钻取；信息页七大板块 |

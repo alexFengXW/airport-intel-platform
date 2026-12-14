@@ -1,0 +1,2109 @@
+{
+  "meta": {
+    "dataset": "airport-intel-platform",
+    "version": "0.1.0",
+    "updated": "2026-12-14",
+    "scope": "首批试点：美国 10 个中型/大型机场（PHL/SLC/BNA/TPA/AUS/MDW/DAL/STL/HOU/MSY）",
+    "verification_policy": "每条事实带 confidence 字段：verified=有公开来源可核；pending=待核实；estimate=行业推断。无来源一律 pending，不编造供应商与年份。",
+    "pax_note": "客流量采用用户提供的 2024 年美国机场客流榜单口径（百万人次）；与机场官方公告可能存在统计范围差异，详见各机场 pax.note。"
+  },
+  "airports": [
+    {
+      "id": "PHL",
+      "name": "费城国际机场",
+      "name_en": "Philadelphia International Airport",
+      "iata": "PHL",
+      "icao": "KPHL",
+      "city": "费城",
+      "city_en": "Philadelphia",
+      "state": "宾夕法尼亚州",
+      "country": "美国",
+      "country_en": "United States",
+      "iso": "USA",
+      "continent": "north-america",
+      "lat": 39.8744,
+      "lon": -75.2424,
+      "photo": "assets/img/PHL.jpg",
+      "photo_credit": "Wikimedia Commons · CC BY-SA 4.0（Terminal B 入口）",
+      "summary": "美国航空（American Airlines）跨大西洋枢纽，也是费城地区唯一大型国际门户。7 座航站楼沿跑道呈线性排列，正在执行近 20 亿美元的 Transform PHL 改造计划，其中 D/E 航站楼行李分拣能力扩建是 2026 年重点。",
+      "pax": {
+        "year": 2024,
+        "million": 29.7,
+        "basis": "美国机场客流榜单（用户提供）",
+        "note": "榜单口径；2019 年约 33.0 百万人次，尚未完全恢复至疫情前。",
+        "history": [
+          {
+            "year": 2019,
+            "million": 33.0
+          },
+          {
+            "year": 2022,
+            "million": 26.5
+          },
+          {
+            "year": 2023,
+            "million": 28.3
+          },
+          {
+            "year": 2024,
+            "million": 29.7
+          }
+        ]
+      },
+      "terminals": {
+        "count": 7,
+        "note": "A-West（国际到达）、A-East、B、C、D、E、F 共 7 个航站楼单元",
+        "items": [
+          {
+            "name": "Terminal A-West",
+            "opened": "2003",
+            "role": "国际到达与宽体机",
+            "confidence": "pending"
+          },
+          {
+            "name": "Terminal A-East",
+            "opened": "1953",
+            "role": "国内出发",
+            "confidence": "pending"
+          },
+          {
+            "name": "Terminal B",
+            "opened": "1954",
+            "role": "American 国内",
+            "confidence": "pending"
+          },
+          {
+            "name": "Terminal C",
+            "opened": "1956",
+            "role": "American 国内",
+            "confidence": "pending"
+          },
+          {
+            "name": "Terminal D",
+            "opened": "1958",
+            "role": "国内/国际混合",
+            "confidence": "pending"
+          },
+          {
+            "name": "Terminal E",
+            "opened": "1958",
+            "role": "国际到达（部分）",
+            "confidence": "pending"
+          },
+          {
+            "name": "Terminal F",
+            "opened": "2001",
+            "role": "低成本航司",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "terminal_timeline": [
+        {
+          "year": "1953",
+          "type": "open",
+          "title": "主航站楼群启用",
+          "desc": "A/B/C 航站楼随喷气时代扩建相继投用，形成今天的线性布局基础。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2001",
+          "type": "open",
+          "title": "Terminal F 投用",
+          "desc": "面向低成本与支线航司的独立航站楼，缓解主楼压力。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2003",
+          "type": "expand",
+          "title": "Terminal A-West 国际到达厅启用",
+          "desc": "新增国际到达、海关与行李提取能力，支撑跨大西洋航线增长。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2026",
+          "type": "renovate",
+          "title": "D/E 行李分拣区扩建",
+          "desc": "行李分拣转盘由 6 条增至 8 条、行李车位由 43 个增至 73 个，并新建 1.2 万平方英尺 D 航站楼附属楼。",
+          "confidence": "verified"
+        }
+      ],
+      "routes": {
+        "top_destinations": [
+          "伦敦希思罗",
+          "法兰克福",
+          "都柏林",
+          "马德里",
+          "芝加哥奥黑尔",
+          "亚特兰大",
+          "波士顿"
+        ],
+        "international": "跨大西洋为主（英国、德国、爱尔兰、西班牙、葡萄牙、意大利），另有加勒比与加拿大航线",
+        "domestic": "美国东海岸高频穿梭 + 佛州/中西部/西海岸干线"
+      },
+      "airlines": [
+        {
+          "name": "American Airlines",
+          "role": "枢纽"
+        },
+        {
+          "name": "Southwest",
+          "role": "重点航司"
+        },
+        {
+          "name": "United",
+          "role": "干线"
+        },
+        {
+          "name": "Delta",
+          "role": "干线"
+        },
+        {
+          "name": "Frontier",
+          "role": "低成本"
+        },
+        {
+          "name": "Spirit",
+          "role": "低成本"
+        },
+        {
+          "name": "British Airways",
+          "role": "国际"
+        },
+        {
+          "name": "Lufthansa",
+          "role": "国际"
+        }
+      ],
+      "expansion": [
+        {
+          "start": 2024,
+          "end": 2027,
+          "status": "在建",
+          "title": "Transform PHL 航站楼改造计划",
+          "budget": "≈US$2.0B（累计）",
+          "desc": "近 20 亿美元再投资：卫生间与座椅更新、自动出口闸机、行李与公用系统强化、空侧设施升级。",
+          "source": "https://www.phl.org/newsroom/upgrades_26"
+        },
+        {
+          "start": 2026,
+          "end": 2027,
+          "status": "在建",
+          "title": "Terminal D/E Baggage Makeup 扩建",
+          "budget": "US$17.6M（FAA ATP 拨款）+ 机场配套",
+          "desc": "D/E 航站楼出港行李分拣能力扩建：分拣转盘 6→8、行李车位 43→73，新建 12,000 平方英尺 D 附属楼。",
+          "source": "https://www.phl.org/newsroom/ATP_2026"
+        }
+      ],
+      "bhs": {
+        "summary": "D/E 航站楼为在役自动分拣系统，2026 年起实施分拣能力扩建；主楼 BHS 供应商与投产年份未公开披露。",
+        "systems": [
+          {
+            "scope": "D/E 航站楼出港行李分拣（扩建）",
+            "type": "自动分拣 + 行李分拣转盘",
+            "vendor": "待核实",
+            "since": "2026（在建）",
+            "status": "在建",
+            "confidence": "pending"
+          },
+          {
+            "scope": "主航站楼到港行李提取",
+            "type": "行李转盘",
+            "vendor": "待核实",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "security": {
+        "checkpoint": "集中安检区（B/C 航站楼之间）",
+        "equipment": [
+          {
+            "type": "旅客安检 CT / AT 扫描",
+            "vendor": "TSA 统一采购（Analogic / Smiths Detection / L3Harris 竞争性配置）",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          },
+          {
+            "type": "随身行李 X 光",
+            "vendor": "TSA 统一采购",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "supply_chain": [],
+      "sources": [
+        {
+          "label": "PHL — Transform PHL 近 20 亿美元改造进展（2026-09）",
+          "url": "https://www.phl.org/newsroom/upgrades_26"
+        },
+        {
+          "label": "PHL — D/E 行李分拣扩建获 FAA 1,756 万美元拨款（2026-05）",
+          "url": "https://www.phl.org/newsroom/ATP_2026"
+        }
+      ],
+      "data_status": {
+        "level": "partial",
+        "updated": "2026-12-14",
+        "note": "客流、扩建、D/E 分拣扩建已核实；航站楼启用年份与 BHS 供应商待档案核实。"
+      }
+    },
+    {
+      "id": "SLC",
+      "name": "盐湖城国际机场",
+      "name_en": "Salt Lake City International Airport",
+      "iata": "SLC",
+      "icao": "KSLC",
+      "city": "盐湖城",
+      "city_en": "Salt Lake City",
+      "state": "犹他州",
+      "country": "美国",
+      "country_en": "United States",
+      "iso": "USA",
+      "continent": "north-america",
+      "lat": 40.7899,
+      "lon": -111.9791,
+      "photo": "assets/img/SLC.jpg",
+      "photo_credit": "Wikimedia Commons · CC BY-SA 4.0（Concourse B 视角）",
+      "summary": "达美航空（Delta）西部枢纽，21 世纪美国首个全新重建的枢纽机场。2014—2026 年用 51 亿美元把三座老航站楼替换为一个中央航站楼 + 两条线性指廊，2026 年 10 月 Concourse B 收尾后全面竣工。",
+      "pax": {
+        "year": 2024,
+        "million": 26.9,
+        "basis": "美国机场客流榜单（用户提供）",
+        "note": "机场官方公布 2024 年 28.36 百万人次（纪录年），2025 年约 28.0 百万人次；榜单口径可能仅统计部分航段。",
+        "history": [
+          {
+            "year": 2019,
+            "million": 26.0
+          },
+          {
+            "year": 2022,
+            "million": 25.3
+          },
+          {
+            "year": 2023,
+            "million": 26.4
+          },
+          {
+            "year": 2024,
+            "million": 28.4
+          }
+        ]
+      },
+      "terminals": {
+        "count": 1,
+        "note": "1 座中央航站楼 + Concourse A/B 两条线性指廊，共 94 个登机口",
+        "items": [
+          {
+            "name": "Central Terminal + Concourse A",
+            "opened": "2020-09",
+            "role": "值机、安检、达美主运营区",
+            "confidence": "verified"
+          },
+          {
+            "name": "Concourse B",
+            "opened": "2020-10（分期）— 2026-10-27 收尾",
+            "role": "联合航空/共用登机口",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "terminal_timeline": [
+        {
+          "year": "1960",
+          "type": "open",
+          "title": "旧航站楼启用",
+          "desc": "原设计容量约 1,000 万人次/年，2019 年实际吞吐已达 2,600 万人次。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2014-07",
+          "type": "expand",
+          "title": "New SLC 重建计划开工",
+          "desc": "51 亿美元重建计划启动，为犹他州史上最大公共工程。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2020-09",
+          "type": "open",
+          "title": "新中央航站楼与 Concourse A 投用",
+          "desc": "达美作为唯一用户进驻，初始 25 个登机口，后扩至 47 个。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2026-10",
+          "type": "expand",
+          "title": "Concourse B 最后一段投用",
+          "desc": "新增 7 个登机口（联合航空 5 个、2 个共用），重建计划全面完成。",
+          "confidence": "verified"
+        }
+      ],
+      "routes": {
+        "top_destinations": [
+          "亚特兰大",
+          "丹佛",
+          "洛杉矶",
+          "西雅图",
+          "凤凰城",
+          "纽约肯尼迪",
+          "阿姆斯特丹"
+        ],
+        "international": "欧洲（阿姆斯特丹、巴黎、伦敦季节性）与加拿大、墨西哥",
+        "domestic": "美国西部与山区州高频枢纽航线，100 个直飞目的地"
+      },
+      "airlines": [
+        {
+          "name": "Delta Air Lines",
+          "role": "枢纽（约 70% 客流）"
+        },
+        {
+          "name": "United",
+          "role": "重点航司"
+        },
+        {
+          "name": "Southwest",
+          "role": "干线"
+        },
+        {
+          "name": "American",
+          "role": "干线"
+        },
+        {
+          "name": "Alaska",
+          "role": "干线"
+        },
+        {
+          "name": "JetBlue",
+          "role": "干线"
+        },
+        {
+          "name": "Frontier",
+          "role": "低成本"
+        }
+      ],
+      "expansion": [
+        {
+          "start": 2014,
+          "end": 2026,
+          "status": "已完工",
+          "title": "New SLC 全面重建（三阶段）",
+          "budget": "US$5.1B",
+          "desc": "一个中央航站楼 + 两条线性指廊替换三座老航站楼，配套 3,600 车位车库、地下 APM 与全电动行李系统。",
+          "source": "https://aviationweek.com/air-transport/airports-networks/salt-lake-city-airport-completes-12-year-51b-rebuild"
+        },
+        {
+          "start": 2027,
+          "end": 2030,
+          "status": "规划",
+          "title": "Concourse A 西侧延伸与新增登机口",
+          "budget": "待披露",
+          "desc": "机场总体规划预留 Concourse A 继续向西延伸，以匹配 3,400 万人次/年以上的长期容量。",
+          "source": "待核实"
+        }
+      ],
+      "bhs": {
+        "summary": "新航站楼配置约 7 英里（11 公里）长的全电动行李输送系统，含跨航站楼/指廊的地下隧道段；系统集成商未在公开材料中披露。",
+        "systems": [
+          {
+            "scope": "新航站楼出港行李输送与分拣",
+            "type": "全电动输送 + 自动分拣",
+            "vendor": "待核实",
+            "since": "2020",
+            "status": "在用",
+            "confidence": "pending"
+          },
+          {
+            "scope": "航站楼—指廊地下行李隧道（2 条约 1,000 英尺）",
+            "type": "隧道输送",
+            "vendor": "待核实",
+            "since": "2020",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "security": {
+        "checkpoint": "集中安检区，16 条安检通道（自动回筐）",
+        "equipment": [
+          {
+            "type": "旅客安检 CT / 自动回筐通道",
+            "vendor": "待核实",
+            "since": "2020",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "supply_chain": [],
+      "sources": [
+        {
+          "label": "Aviation Week — SLC 12 年 51 亿美元重建完成（2026-10）",
+          "url": "https://aviationweek.com/air-transport/airports-networks/salt-lake-city-airport-completes-12-year-51b-rebuild"
+        },
+        {
+          "label": "ASCE — SLC 项目技术细节（7 英里行李输送带；2022-05）",
+          "url": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/issues/magazine-issue/article/2022/05/salt-lake-city-airport-project-expands-and-modernizes-facilities"
+        }
+      ],
+      "data_status": {
+        "level": "partial",
+        "updated": "2026-12-14",
+        "note": "重建时间线与客流已核实；BHS 集成商与安检设备供应商待核实。"
+      }
+    },
+    {
+      "id": "BNA",
+      "name": "纳什维尔国际机场",
+      "name_en": "Nashville International Airport",
+      "iata": "BNA",
+      "icao": "KBNA",
+      "city": "纳什维尔",
+      "city_en": "Nashville",
+      "state": "田纳西州",
+      "country": "美国",
+      "country_en": "United States",
+      "iso": "USA",
+      "continent": "north-america",
+      "lat": 36.1263,
+      "lon": -86.6774,
+      "photo": "assets/img/BNA.jpg",
+      "photo_credit": "Wikimedia Commons · CC（2021 年航站楼）",
+      "summary": "美国增长最快的干线城市之一，2017 年以来累计投入约 45 亿美元扩建。BNA Vision 交付了新航站楼与停车场，New Horizon（30 亿美元）正在重建 Concourse A、延伸 Concourse D，并同步升级行李分拣系统。",
+      "pax": {
+        "year": 2024,
+        "million": 25.2,
+        "basis": "美国机场客流榜单（用户提供）",
+        "note": "机场财年 2026（2025-07—2026-06）录得 2,670 万人次，同比 +7.7%，为历史最高。",
+        "history": [
+          {
+            "year": 2019,
+            "million": 18.3
+          },
+          {
+            "year": 2022,
+            "million": 21.9
+          },
+          {
+            "year": 2023,
+            "million": 23.3
+          },
+          {
+            "year": 2024,
+            "million": 25.2
+          }
+        ]
+      },
+      "terminals": {
+        "count": 1,
+        "note": "单一航站楼 + Concourse A/B/C/D 四条指廊",
+        "items": [
+          {
+            "name": "Main Terminal（BNA Vision 新航站楼）",
+            "opened": "2020",
+            "role": "值机、安检、行李提取",
+            "confidence": "verified"
+          },
+          {
+            "name": "Concourse D 延伸段",
+            "opened": "2025-07-08",
+            "role": "5 个新登机口（6→11 门）",
+            "confidence": "verified"
+          },
+          {
+            "name": "Concourse A（重建）",
+            "opened": "2028-07-11（计划）",
+            "role": "16 个登机口，含 2 条行李转盘",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "terminal_timeline": [
+        {
+          "year": "2017",
+          "type": "expand",
+          "title": "BNA Vision 启动",
+          "desc": "14 亿美元级扩建包：新航站楼、停车场、道路与外立面改造。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2020",
+          "type": "open",
+          "title": "新航站楼投用",
+          "desc": "BNA Vision 核心工程交付，安检与行李提取能力大幅提升。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2025-07",
+          "type": "expand",
+          "title": "Concourse D 延伸段开放",
+          "desc": "新增 5 个登机口、2.2 万平方英尺商业区与 165 英尺自动步道。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2028-07",
+          "type": "renovate",
+          "title": "新 Concourse A 启用",
+          "desc": "原指廊整体拆除重建，16 个登机口、37.4 万平方英尺，含两条行李转盘。",
+          "confidence": "verified"
+        }
+      ],
+      "routes": {
+        "top_destinations": [
+          "亚特兰大",
+          "达拉斯",
+          "芝加哥",
+          "丹佛",
+          "纽约",
+          "洛杉矶",
+          "奥兰多"
+        ],
+        "international": "加拿大、墨西哥、加勒比与欧洲季节性航线（2026 年 6 月直飞目的地达 115 个）",
+        "domestic": "美国东南部与中西部高频干线，西南航空重点市场"
+      },
+      "airlines": [
+        {
+          "name": "Southwest Airlines",
+          "role": "最大承运人"
+        },
+        {
+          "name": "American Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "Delta Air Lines",
+          "role": "干线"
+        },
+        {
+          "name": "United Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "Alaska Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "Breeze Airways",
+          "role": "低成本"
+        },
+        {
+          "name": "Porter Airlines",
+          "role": "国际（2026 新入）"
+        }
+      ],
+      "expansion": [
+        {
+          "start": 2022,
+          "end": 2029,
+          "status": "在建",
+          "title": "New Horizon 扩建计划",
+          "budget": "≈US$3.0B（累计建设规模 US$4.5B）",
+          "desc": "Concourse D 延伸、Concourse A 重建、中央核心扩容、中央停机坪扩建与 BHS 升级，目标支撑 4,000 万人次/年。",
+          "source": "https://flynashville.com/bna-new-horizon"
+        },
+        {
+          "start": 2025,
+          "end": 2028,
+          "status": "在建",
+          "title": "BHS 升级：按航班分拣 + 加速安检",
+          "budget": "含于 New Horizon",
+          "desc": "行李按航班分拣、提升安检通过效率、加快行李往返机坪的交付速度。",
+          "source": "https://flynashville.com/bna-new-horizon"
+        }
+      ],
+      "bhs": {
+        "summary": "现役系统服务单一航站楼与四条指廊；2028 年 10 月前完成按航班分拣的 BHS 升级（New Horizon 子项）。集成商未公开。",
+        "systems": [
+          {
+            "scope": "主航站楼出港行李分拣",
+            "type": "自动分拣",
+            "vendor": "待核实",
+            "since": "2020（新航站楼）",
+            "status": "在用",
+            "confidence": "pending"
+          },
+          {
+            "scope": "BHS 升级（按航班分拣）",
+            "type": "分拣逻辑升级 + 安检提速",
+            "vendor": "待核实",
+            "since": "2028（计划）",
+            "status": "在建",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "security": {
+        "checkpoint": "新航站楼集中安检区",
+        "equipment": [
+          {
+            "type": "旅客安检 CT",
+            "vendor": "TSA 统一采购",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "supply_chain": [],
+      "sources": [
+        {
+          "label": "BNA — New Horizon 官方项目页（含 BHS 升级节点）",
+          "url": "https://flynashville.com/bna-new-horizon"
+        },
+        {
+          "label": "BNA — 2026 财年业绩与项目进展（2026-08）",
+          "url": "https://flynashville.com/news/press-releases/fy26-mnaa-marks-transformative-year"
+        },
+        {
+          "label": "BNA — 新 Concourse A 效果与时间表（2025-08）",
+          "url": "https://flynashville.com/news/new-horizon/see-the-future-of-new-concourse-a"
+        }
+      ],
+      "data_status": {
+        "level": "partial",
+        "updated": "2026-12-14",
+        "note": "扩建与时间线已核实；BHS 集成商与安检设备供应商待核实。"
+      }
+    },
+    {
+      "id": "TPA",
+      "name": "坦帕国际机场",
+      "name_en": "Tampa International Airport",
+      "iata": "TPA",
+      "icao": "KTPA",
+      "city": "坦帕",
+      "city_en": "Tampa",
+      "state": "佛罗里达州",
+      "country": "美国",
+      "country_en": "United States",
+      "iso": "USA",
+      "continent": "north-america",
+      "lat": 27.9755,
+      "lon": -82.5332,
+      "photo": "assets/img/TPA.jpg",
+      "photo_credit": "Wikimedia Commons · CC BY 4.0（Airside F 夜景）",
+      "summary": "以「陆侧主楼 + 独立 Airside 卫星厅」闻名的 O&D 机场（本地客源约 95%）。第三期总体规划的核心是新建 16 门 Airside D 与集中托运行李系统（CCBS），是本批机场中 BHS 供应链信息最完整的项目。",
+      "pax": {
+        "year": 2024,
+        "million": 24.4,
+        "basis": "美国机场客流榜单（用户提供）",
+        "note": "O&D 占比约 95%，对本地经济周期敏感度高于枢纽机场。",
+        "history": [
+          {
+            "year": 2019,
+            "million": 22.5
+          },
+          {
+            "year": 2022,
+            "million": 21.5
+          },
+          {
+            "year": 2023,
+            "million": 23.1
+          },
+          {
+            "year": 2024,
+            "million": 24.4
+          }
+        ]
+      },
+      "terminals": {
+        "count": 5,
+        "note": "1 座陆侧主航站楼 + Airside A/B/C/E 四个卫星厅（Airside D 在建）",
+        "items": [
+          {
+            "name": "Main Terminal（Landside）",
+            "opened": "1973",
+            "role": "值机、安检、行李提取",
+            "confidence": "pending"
+          },
+          {
+            "name": "Airside A",
+            "opened": "待核实",
+            "role": "国内",
+            "confidence": "pending"
+          },
+          {
+            "name": "Airside C",
+            "opened": "2005",
+            "role": "国内（西南航空为主）",
+            "confidence": "pending"
+          },
+          {
+            "name": "Airside E",
+            "opened": "待核实",
+            "role": "国内",
+            "confidence": "pending"
+          },
+          {
+            "name": "Airside F",
+            "opened": "待核实",
+            "role": "国际到达",
+            "confidence": "pending"
+          },
+          {
+            "name": "Airside D（在建）",
+            "opened": "2027（计划）",
+            "role": "16 门，国际+国内",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "terminal_timeline": [
+        {
+          "year": "1973",
+          "type": "open",
+          "title": "主航站楼与首批 Airside 启用",
+          "desc": "确立「陆侧集中 + 卫星厅分散」的经典布局，后续多次扩建。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2005",
+          "type": "expand",
+          "title": "Airside C 投用",
+          "desc": "新增 16 个登机口，主要服务西南航空。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2019",
+          "type": "expand",
+          "title": "总体规划二期完成",
+          "desc": "16 条快速落客通道、租车中心与 35 英亩商业开发。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2027",
+          "type": "expand",
+          "title": "Airside D 投运（计划）",
+          "desc": "16 个国际/国内登机口 + 国际旅客处理设施 + 集中托运行李系统。",
+          "confidence": "verified"
+        }
+      ],
+      "routes": {
+        "top_destinations": [
+          "亚特兰大",
+          "纽约",
+          "芝加哥",
+          "波士顿",
+          "丹佛",
+          "底特律",
+          "费城"
+        ],
+        "international": "加拿大、墨西哥、加勒比、英国（伦敦）与欧洲季节性航线",
+        "domestic": "美国东北部与中西部高频休闲航线"
+      },
+      "airlines": [
+        {
+          "name": "Southwest Airlines",
+          "role": "最大承运人"
+        },
+        {
+          "name": "Delta Air Lines",
+          "role": "干线"
+        },
+        {
+          "name": "American Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "United Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "Breeze Airways",
+          "role": "快速增长的低成本"
+        },
+        {
+          "name": "Frontier",
+          "role": "低成本"
+        },
+        {
+          "name": "JetBlue",
+          "role": "低成本"
+        }
+      ],
+      "expansion": [
+        {
+          "start": 2024,
+          "end": 2027,
+          "status": "在建",
+          "title": "Airside D + CCBS 集中托运行李系统",
+          "budget": "≈US$1.5B（含 16 门卫星厅与行李系统）",
+          "desc": "新建 16 门国际/国内卫星厅，配套集中托运行李系统（CCBS），并把行李处理从主楼向空侧集中。",
+          "source": "https://www.businesswire.com/news/home/20261130119869/en/"
+        },
+        {
+          "start": 2025,
+          "end": 2027,
+          "status": "在建",
+          "title": "值机层扩建与现代化",
+          "budget": "含于三期总体规划",
+          "desc": "值机大厅扩容、西北过夜机位（RON）建设，目标容量 3,400 万人次/年。",
+          "source": "https://www.tampaairport.com/master-plan-phase-2"
+        }
+      ],
+      "bhs": {
+        "summary": "Airside D 项目采用集中托运行李系统（CCBS），Daifuku 为行李系统供方并组织机械/电气安装分包；总包为 Hensel Phelps，设计由 HNTB 牵头。",
+        "systems": [
+          {
+            "scope": "Airside D 集中托运行李系统（CCBS）",
+            "type": "集中式自动分拣 + 早到行李存储",
+            "vendor": "Daifuku（大福）",
+            "since": "2024—2026（在建）",
+            "status": "在建",
+            "confidence": "verified"
+          },
+          {
+            "scope": "主航站楼现役到港行李转盘",
+            "type": "行李转盘",
+            "vendor": "待核实",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "security": {
+        "checkpoint": "主航站楼集中安检区（3 层）",
+        "equipment": [
+          {
+            "type": "旅客安检 CT / AT",
+            "vendor": "TSA 统一采购",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          },
+          {
+            "type": "托运行李 EDS 安检（CBIS）",
+            "vendor": "含于 CCBS 包，供应商待核实",
+            "since": "2024—2026",
+            "status": "在建",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "supply_chain": [
+        {
+          "name": "Hensel Phelps",
+          "role": "设计建造总包（Design-Builder）",
+          "relation": "总包关系，非大福供方",
+          "period": "2024—2026",
+          "amount": "US$91,066,666",
+          "source": "https://www.tampaairport.com/sites/default/files/2026-02/2026-12%20Airside%20D%20SupC.pdf"
+        },
+        {
+          "name": "HNTB",
+          "role": "总体建筑师",
+          "relation": "同场并行，非大福供方",
+          "period": "2024—2026",
+          "amount": "未披露",
+          "source": "https://tampaairsided.henselphelps.com/wp-content/uploads/2026/01/TPA-ASD-Bid-Package-Interiors-and-Misc-.pdf"
+        },
+        {
+          "name": "GMF Steel Group",
+          "role": "钢结构（设计协助）",
+          "relation": "同场并行",
+          "period": "2025—2026",
+          "amount": "未披露",
+          "source": "同上（预投标已授标清单）"
+        },
+        {
+          "name": "BCH Mechanical, LLC",
+          "role": "机械与管道（设计协助）",
+          "relation": "同场并行",
+          "period": "2025—2026",
+          "amount": "未披露",
+          "source": "同上"
+        },
+        {
+          "name": "APG Electric, Inc.",
+          "role": "电气（设计协助）",
+          "relation": "同场并行",
+          "period": "2025—2026",
+          "amount": "未披露",
+          "source": "同上"
+        },
+        {
+          "name": "M.C. Dean, Inc.",
+          "role": "技术/低压/安防（设计协助）",
+          "relation": "同场并行",
+          "period": "2025—2026",
+          "amount": "未披露",
+          "source": "同上"
+        },
+        {
+          "name": "Jordim International, Inc.",
+          "role": "机械安装分包",
+          "relation": "拟签（大福相对方）",
+          "period": "2026（拟签）",
+          "amount": "US$24,500,000",
+          "source": "大福内部报价计划"
+        },
+        {
+          "name": "Miller Electric",
+          "role": "电气安装分包",
+          "relation": "拟签（大福相对方）",
+          "period": "2026（拟签）",
+          "amount": "US$4,750,000",
+          "source": "大福内部报价计划"
+        },
+        {
+          "name": "Kraft Fluid Systems",
+          "role": "MIT 移动检验台驱动集成",
+          "relation": "部件应用工程，多机场部署",
+          "period": "2018—2024",
+          "amount": "未披露",
+          "source": "大福供应链台账"
+        }
+      ],
+      "sources": [
+        {
+          "label": "TPA — 三期总体规划与 Airside D",
+          "url": "https://www.tampaairport.com/master-plan-phase-2"
+        },
+        {
+          "label": "KBRA：TPA 2027 系列债评级——CIP 含集中行李系统",
+          "url": "https://www.businesswire.com/news/home/20261130119869/en/"
+        },
+        {
+          "label": "大福北美机场供应链供应商清单（内部台账，2026-12）",
+          "url": ""
+        }
+      ],
+      "data_status": {
+        "level": "good",
+        "updated": "2026-12-14",
+        "note": "Airside D/CCBS 与供应链来自业主合同附件与大福台账；首批 Airside 投用年份待核实。"
+      }
+    },
+    {
+      "id": "AUS",
+      "name": "奥斯汀-伯格斯特国际机场",
+      "name_en": "Austin-Bergstrom International Airport",
+      "iata": "AUS",
+      "icao": "KAUS",
+      "city": "奥斯汀",
+      "city_en": "Austin",
+      "state": "得克萨斯州",
+      "country": "美国",
+      "country_en": "United States",
+      "iso": "USA",
+      "continent": "north-america",
+      "lat": 30.1975,
+      "lon": -97.6664,
+      "photo": "assets/img/AUS.jpg",
+      "photo_credit": "Wikimedia Commons · CC BY 4.0（行李提取大厅）",
+      "summary": "美国增速最快的机场之一，2022 年起进入数十亿美元级扩建周期：新 Concourse B（26 门）、新到达/出发大厅、Concourse M 与 Concourse A 重建，行李系统扩容是配套重点。",
+      "pax": {
+        "year": 2024,
+        "million": 21.5,
+        "basis": "美国机场客流榜单（用户提供）",
+        "note": "2019 年约 1,740 万人次，五年增长逾 20%。",
+        "history": [
+          {
+            "year": 2019,
+            "million": 17.4
+          },
+          {
+            "year": 2022,
+            "million": 21.1
+          },
+          {
+            "year": 2023,
+            "million": 22.0
+          },
+          {
+            "year": 2024,
+            "million": 21.5
+          }
+        ]
+      },
+      "terminals": {
+        "count": 2,
+        "note": "Barbara Jordan 主航站楼 + 在建 Concourse B；另有临时 Concourse M",
+        "items": [
+          {
+            "name": "Barbara Jordan Terminal",
+            "opened": "1999-05",
+            "role": "主航站楼（值机/安检/行李提取）",
+            "confidence": "verified"
+          },
+          {
+            "name": "Concourse B（在建）",
+            "opened": "2029（计划）",
+            "role": "26 门，西南 18 门/联合 5 门/3 共用",
+            "confidence": "verified"
+          },
+          {
+            "name": "Concourse M（临时）",
+            "opened": "待核实",
+            "role": "6 门，摆渡车接驳",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "terminal_timeline": [
+        {
+          "year": "1999-05",
+          "type": "open",
+          "title": "伯格斯特机场启用",
+          "desc": "由前空军基地改造，Barbara Jordan 航站楼投用。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2017",
+          "type": "expand",
+          "title": "东侧 9 门扩建完成",
+          "desc": "航站楼东扩，安检通道与商业面积同步增加。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2023-08",
+          "type": "expand",
+          "title": "West Gate 扩建开工",
+          "desc": "1.65 亿美元、8.45 万平方英尺三层扩建，12 座登机桥更换 + 3 个新登机口。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2026",
+          "type": "expand",
+          "title": "West Gate 扩建完工（计划）",
+          "desc": "为后续大规模扩建腾挪运力。",
+          "confidence": "verified"
+        }
+      ],
+      "routes": {
+        "top_destinations": [
+          "达拉斯",
+          "亚特兰大",
+          "丹佛",
+          "芝加哥",
+          "洛杉矶",
+          "纽约",
+          "西雅图"
+        ],
+        "international": "墨西哥、加拿大、加勒比、英国（伦敦）与德国（法兰克福季节）",
+        "domestic": "西南航空核心市场，全美干线网络"
+      },
+      "airlines": [
+        {
+          "name": "Southwest Airlines",
+          "role": "最大承运人（Concourse B 主力）"
+        },
+        {
+          "name": "American Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "United Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "Delta Air Lines",
+          "role": "干线"
+        },
+        {
+          "name": "Alaska Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "Frontier",
+          "role": "低成本"
+        }
+      ],
+      "expansion": [
+        {
+          "start": 2022,
+          "end": 2030,
+          "status": "在建",
+          "title": "航站楼扩建总计划（Concourse B / 新大厅 / Concourse M）",
+          "budget": "US$4B+（多期）",
+          "desc": "新增 32 个登机口：Concourse B 26 门、Concourse M 6 门，另建新到达/出发大厅与新集中安检区。",
+          "source": "https://www.flyaustin.com/news/austin-bergstrom-international-airport-and-airline-partners-finalize-historic-use-and-lease"
+        },
+        {
+          "start": 2026,
+          "end": 2029,
+          "status": "在建",
+          "title": "Concourse B 及 BHS 扩容",
+          "budget": "US$1.1—2.0B（2023 年估算）",
+          "desc": "含行李处理系统扩容、机坪扩建、地下管廊与新行李隧道。",
+          "source": "https://www.constructiondive.com/news/airport-construction-austin-denver-minneapolis/700830/"
+        }
+      ],
+      "bhs": {
+        "summary": "现役系统服务 Barbara Jordan 航站楼；Concourse B 项目包含 BHS 扩容与新地下行李隧道。集成商未公开披露。",
+        "systems": [
+          {
+            "scope": "Barbara Jordan 航站楼出港行李分拣",
+            "type": "自动分拣",
+            "vendor": "待核实",
+            "since": "1999（后经改造）",
+            "status": "在用",
+            "confidence": "pending"
+          },
+          {
+            "scope": "Concourse B 行李系统扩容",
+            "type": "扩容 + 新隧道",
+            "vendor": "待核实",
+            "since": "2026—2029（在建）",
+            "status": "在建",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "security": {
+        "checkpoint": "主航站楼集中安检区（新集中安检区规划中）",
+        "equipment": [
+          {
+            "type": "旅客安检 CT",
+            "vendor": "TSA 统一采购",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "supply_chain": [],
+      "sources": [
+        {
+          "label": "AUS — 航司使用与租赁协议，确认 32 个新登机口与 BHS 扩容（2026-01）",
+          "url": "https://www.flyaustin.com/news/austin-bergstrom-international-airport-and-airline-partners-finalize-historic-use-and-lease"
+        },
+        {
+          "label": "Construction Dive — AUS Concourse B 项目范围与预算（2023-11）",
+          "url": "https://www.constructiondive.com/news/airport-construction-austin-denver-minneapolis/700830/"
+        }
+      ],
+      "data_status": {
+        "level": "partial",
+        "updated": "2026-12-14",
+        "note": "扩建范围与预算已核实；BHS 供应商与部分投用年份待核实。"
+      }
+    },
+    {
+      "id": "MDW",
+      "name": "芝加哥中途国际机场",
+      "name_en": "Chicago Midway International Airport",
+      "iata": "MDW",
+      "icao": "KMDW",
+      "city": "芝加哥",
+      "city_en": "Chicago",
+      "state": "伊利诺伊州",
+      "country": "美国",
+      "country_en": "United States",
+      "iso": "USA",
+      "continent": "north-america",
+      "lat": 41.7868,
+      "lon": -87.7522,
+      "photo": "assets/img/MDW.jpg",
+      "photo_credit": "Wikimedia Commons（机场场区航拍）",
+      "summary": "芝加哥第二机场，距市中心约 16 公里，以西南航空为绝对主力。受场地限制无法大规模新建跑道，近年投资集中在航站楼现代化、安检整合与陆侧交通。",
+      "pax": {
+        "year": 2024,
+        "million": 18.9,
+        "basis": "美国机场客流榜单（用户提供）",
+        "note": "2023 年约 2,200 万人次，已超过 2019 年水平 5.5%。",
+        "history": [
+          {
+            "year": 2019,
+            "million": 20.8
+          },
+          {
+            "year": 2022,
+            "million": 20.0
+          },
+          {
+            "year": 2023,
+            "million": 22.0
+          },
+          {
+            "year": 2024,
+            "million": 18.9
+          }
+        ]
+      },
+      "terminals": {
+        "count": 3,
+        "note": "A/B/C 三个航站楼（Concourse A/B/C），由地下通道与廊桥连接",
+        "items": [
+          {
+            "name": "Concourse A",
+            "opened": "2001",
+            "role": "国内（西南/达美等）",
+            "confidence": "pending"
+          },
+          {
+            "name": "Concourse B",
+            "opened": "2001",
+            "role": "国内",
+            "confidence": "pending"
+          },
+          {
+            "name": "Concourse C",
+            "opened": "2001",
+            "role": "国内（西南主力）",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "terminal_timeline": [
+        {
+          "year": "1923",
+          "type": "open",
+          "title": "芝加哥空中公园（Chicago Air Park）启用",
+          "desc": "中途机场前身，最初为邮件与通用航空机场。",
+          "confidence": "pending"
+        },
+        {
+          "year": "1949",
+          "type": "renovate",
+          "title": "更名芝加哥中途机场",
+          "desc": "为纪念 1942 年中途岛海战而改名，进入喷气时代后成为芝加哥主机场。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2001",
+          "type": "open",
+          "title": "新航站楼群投用",
+          "desc": "A/B/C 三个航站楼与集中安检、行李提取设施整体更新。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2024",
+          "type": "renovate",
+          "title": "航站楼现代化与安检整合",
+          "desc": "安检通道整合、商业区更新与陆侧交通改善，配合新停车楼投用。",
+          "confidence": "pending"
+        }
+      ],
+      "routes": {
+        "top_destinations": [
+          "丹佛",
+          "拉斯维加斯",
+          "凤凰城",
+          "奥兰多",
+          "亚特兰大",
+          "达拉斯"
+        ],
+        "international": "墨西哥、加勒比（季节性）",
+        "domestic": "西南航空点对点网络为主，覆盖全美中短程休闲市场"
+      },
+      "airlines": [
+        {
+          "name": "Southwest Airlines",
+          "role": "绝对主力（约 90% 座位）"
+        },
+        {
+          "name": "Frontier",
+          "role": "低成本"
+        },
+        {
+          "name": "Delta Air Lines",
+          "role": "少量干线"
+        },
+        {
+          "name": "Porter Airlines",
+          "role": "国际（加拿大）"
+        }
+      ],
+      "expansion": [
+        {
+          "start": 2021,
+          "end": 2026,
+          "status": "在建",
+          "title": "Midway 现代化计划（航站楼 + 陆侧）",
+          "budget": "待核实",
+          "desc": "新停车楼、航站楼安检与商业区改造、道路体系优化；受场地限制以更新为主。",
+          "source": "待核实"
+        }
+      ],
+      "bhs": {
+        "summary": "现役系统服务 A/B/C 三个航站楼，出港行李经集中安检后分拣至各航班；系统集成商与投产年份未公开披露。",
+        "systems": [
+          {
+            "scope": "航站楼出港行李分拣与 CBIS",
+            "type": "自动分拣 + 托运行李安检",
+            "vendor": "待核实",
+            "since": "2001（待核实）",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "security": {
+        "checkpoint": "集中安检区（航站楼连接通道上方）",
+        "equipment": [
+          {
+            "type": "旅客安检 CT",
+            "vendor": "TSA 统一采购",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "supply_chain": [],
+      "sources": [
+        {
+          "label": "City of Chicago — 中途机场节假日客流与运营（2026-11）",
+          "url": "https://www.chicago.gov/city/en/depts/doa/provdrs/dbata/news/2026/November/11242026.html"
+        },
+        {
+          "label": "City of Chicago — 2023 年两机场客流数据",
+          "url": "https://www.chicago.gov/city/en/depts/doa/provdrs/dbata/news/2024/march/03062024.html"
+        }
+      ],
+      "data_status": {
+        "level": "low",
+        "updated": "2026-12-14",
+        "note": "仅客流与机场定位可核；航站楼年份、BHS 与安检设备供应商均待核实。"
+      }
+    },
+    {
+      "id": "DAL",
+      "name": "达拉斯爱田机场",
+      "name_en": "Dallas Love Field",
+      "iata": "DAL",
+      "icao": "KDAL",
+      "city": "达拉斯",
+      "city_en": "Dallas",
+      "state": "得克萨斯州",
+      "country": "美国",
+      "country_en": "United States",
+      "iso": "USA",
+      "continent": "north-america",
+      "lat": 32.8471,
+      "lon": -96.8517,
+      "photo": "assets/img/DAL.jpg",
+      "photo_credit": "Wikimedia Commons · CC BY 3.0（机场航拍）",
+      "summary": "西南航空总部所在地与核心基地，距达拉斯市中心约 10 公里。2014 年新航站楼把容量翻倍，近年重点是 BHS 与 CBRA（托运行李复核区）改造，大福的 MIT 移动检验台在此有部署记录。",
+      "pax": {
+        "year": 2024,
+        "million": 16.6,
+        "basis": "美国机场客流榜单（用户提供）",
+        "note": "受莱特修正案长期限制，以国内点对点为主。",
+        "history": [
+          {
+            "year": 2019,
+            "million": 16.9
+          },
+          {
+            "year": 2022,
+            "million": 15.7
+          },
+          {
+            "year": 2023,
+            "million": 16.3
+          },
+          {
+            "year": 2024,
+            "million": 16.6
+          }
+        ]
+      },
+      "terminals": {
+        "count": 1,
+        "note": "单一航站楼（2014 年新建），20 个登机口，2019 年扩至 22 个",
+        "items": [
+          {
+            "name": "Main Terminal",
+            "opened": "2014",
+            "role": "值机、安检、行李提取、全部登机口",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "terminal_timeline": [
+        {
+          "year": "1917",
+          "type": "open",
+          "title": "军事航空用地启用",
+          "desc": "一战期间作为陆军航空训练场，后转为民用。",
+          "confidence": "pending"
+        },
+        {
+          "year": "1927",
+          "type": "open",
+          "title": "Love Field 商业航空开航",
+          "desc": "以一战飞行员 Moss L. Love 命名，成为达拉斯早期门户。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2014",
+          "type": "open",
+          "title": "新航站楼投用（20 门）",
+          "desc": "5.19 亿美元重建，登机口由 14 个增至 20 个，行李系统同步更新。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2018-2024",
+          "type": "renovate",
+          "title": "BHS / CBRA 改造与 MIT 部署",
+          "desc": "托运行李复核区引入大福移动检验台（MIT），Kraft Fluid Systems 负责驱动集成。",
+          "confidence": "verified"
+        }
+      ],
+      "routes": {
+        "top_destinations": [
+          "休斯敦霍比",
+          "奥斯汀",
+          "丹佛",
+          "拉斯维加斯",
+          "凤凰城",
+          "芝加哥中途"
+        ],
+        "international": "无常态化国际定期航班（受莱特修正案与航站楼容量限制）",
+        "domestic": "西南航空国内点对点网络"
+      },
+      "airlines": [
+        {
+          "name": "Southwest Airlines",
+          "role": "基地航司（约 95% 座位）"
+        },
+        {
+          "name": "Alaska Airlines",
+          "role": "少量"
+        },
+        {
+          "name": "Delta Air Lines",
+          "role": "少量"
+        }
+      ],
+      "expansion": [
+        {
+          "start": 2018,
+          "end": 2024,
+          "status": "已完工",
+          "title": "BHS / CBRA 改造",
+          "budget": "未披露",
+          "desc": "托运行李复核区（CBRA）改造并部署大福 MIT 移动检验台，提升开包检查效率与空间利用率。",
+          "source": "https://www.aviationpros.com/ground-support-worldwide/gse/baggage-cargo/airport-baggage-handling-systems/press-release/21145002/kraft-fluid-systems-agvs-from-daifuku-airport-technologies-streamline-airport-baggage-screening"
+        },
+        {
+          "start": 2025,
+          "end": 2028,
+          "status": "规划",
+          "title": "航站楼容量与陆侧优化研究",
+          "budget": "待披露",
+          "desc": "在现址范围内提升登机口与行李处理能力的中长期方案研究。",
+          "source": "待核实"
+        }
+      ],
+      "bhs": {
+        "summary": "2014 年新航站楼配套自动行李系统；2018—2024 年实施 BHS/CBRA 改造，Daifuku（大福）提供 MIT 移动检验台，Kraft Fluid Systems 负责驱动选型与集成。",
+        "systems": [
+          {
+            "scope": "航站楼出港行李分拣与 CBIS",
+            "type": "自动分拣 + 托运行李安检",
+            "vendor": "Daifuku（大福，MIT 与输送）",
+            "since": "2014 / 改造 2018—2024",
+            "status": "在用",
+            "confidence": "verified"
+          },
+          {
+            "scope": "CBRA 托运行李复核区",
+            "type": "MIT 移动检验台（AGV）",
+            "vendor": "Daifuku（大福）",
+            "since": "2018—2024",
+            "status": "在用",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "security": {
+        "checkpoint": "单点集中安检区",
+        "equipment": [
+          {
+            "type": "托运行李 EDS（CBIS）",
+            "vendor": "待核实",
+            "since": "2014（后经改造）",
+            "status": "在用",
+            "confidence": "pending"
+          },
+          {
+            "type": "旅客安检 CT",
+            "vendor": "TSA 统一采购",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "supply_chain": [
+        {
+          "name": "Kraft Fluid Systems",
+          "role": "MIT 移动检验台驱动集成",
+          "relation": "部件应用工程（与大福共同开发）",
+          "period": "2018—2024（按项目）",
+          "amount": "未披露",
+          "source": "https://www.aviationpros.com/ground-support-worldwide/gse/baggage-cargo/airport-baggage-handling-systems/press-release/21145002/kraft-fluid-systems-agvs-from-daifuku-airport-technologies-streamline-airport-baggage-screening"
+        }
+      ],
+      "sources": [
+        {
+          "label": "AviationPros — Kraft Fluid Systems / 大福 MIT 在 DAL 部署",
+          "url": "https://www.aviationpros.com/ground-support-worldwide/gse/baggage-cargo/airport-baggage-handling-systems/press-release/21145002/kraft-fluid-systems-agvs-from-daifuku-airport-technologies-streamline-airport-baggage-screening"
+        },
+        {
+          "label": "大福北美机场供应链供应商清单（内部台账，2026-12）",
+          "url": ""
+        }
+      ],
+      "data_status": {
+        "level": "partial",
+        "updated": "2026-12-14",
+        "note": "2014 新航站楼与 MIT 部署已核实；旅客安检设备供应商待核实。"
+      }
+    },
+    {
+      "id": "STL",
+      "name": "圣路易斯兰伯特国际机场",
+      "name_en": "St. Louis Lambert International Airport",
+      "iata": "STL",
+      "icao": "KSTL",
+      "city": "圣路易斯",
+      "city_en": "St. Louis",
+      "state": "密苏里州",
+      "country": "美国",
+      "country_en": "United States",
+      "iso": "USA",
+      "continent": "north-america",
+      "lat": 38.7487,
+      "lon": -90.37,
+      "photo": "assets/img/STL.jpg",
+      "photo_credit": "Wikimedia Commons · CC BY-SA（T1 航站楼西侧）",
+      "summary": "曾为 TWA 枢纽，现为西南航空重点市场。最大变量是 30 亿美元的「单一航站楼」重构计划：把现有两座航站楼整合为 62 个登机口的单一航站楼，若按计划推进，2026 年动工、2031 年完成，将带来完整的 BHS 新建需求。",
+      "pax": {
+        "year": 2024,
+        "million": 15.1,
+        "basis": "美国机场客流榜单（用户提供）",
+        "note": "以国内客流为主，国际航线规模有限。",
+        "history": [
+          {
+            "year": 2019,
+            "million": 15.9
+          },
+          {
+            "year": 2022,
+            "million": 13.7
+          },
+          {
+            "year": 2023,
+            "million": 14.5
+          },
+          {
+            "year": 2024,
+            "million": 15.1
+          }
+        ]
+      },
+      "terminals": {
+        "count": 2,
+        "note": "Terminal 1 与 Terminal 2，共 54 个登机口（含各指廊）",
+        "items": [
+          {
+            "name": "Terminal 1",
+            "opened": "1956",
+            "role": "主航站楼（国内）",
+            "confidence": "pending"
+          },
+          {
+            "name": "Terminal 2",
+            "opened": "1985",
+            "role": "国内（原 TWA 使用）",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "terminal_timeline": [
+        {
+          "year": "1956",
+          "type": "open",
+          "title": "Terminal 1 启用",
+          "desc": "喷气时代主航站楼，后续多次扩建指廊。",
+          "confidence": "pending"
+        },
+        {
+          "year": "1985",
+          "type": "open",
+          "title": "Terminal 2 启用",
+          "desc": "为 TWA 枢纽扩张而建，TWA 衰落 thereafter 逐步转为国内使用。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2023-05",
+          "type": "renovate",
+          "title": "FAA 批准机场重构总体规划",
+          "desc": "批准把两座航站楼整合为单一航站楼（62 门）的总体方案。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2026",
+          "type": "expand",
+          "title": "单一航站楼计划开工（计划）",
+          "desc": "30 亿美元、62 个登机口、商业面积增加 60%，计划 2031 年完成。",
+          "confidence": "verified"
+        }
+      ],
+      "routes": {
+        "top_destinations": [
+          "芝加哥",
+          "亚特兰大",
+          "丹佛",
+          "达拉斯",
+          "拉斯维加斯",
+          "凤凰城"
+        ],
+        "international": "加拿大、墨西哥、加勒比与欧洲季节性航线",
+        "domestic": "西南航空重点市场，覆盖全美干线"
+      },
+      "airlines": [
+        {
+          "name": "Southwest Airlines",
+          "role": "最大承运人"
+        },
+        {
+          "name": "American Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "Delta Air Lines",
+          "role": "干线"
+        },
+        {
+          "name": "United Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "Alaska Airlines",
+          "role": "干线"
+        }
+      ],
+      "expansion": [
+        {
+          "start": 2026,
+          "end": 2031,
+          "status": "规划",
+          "title": "单一航站楼重构（STL 总体规划）",
+          "budget": "≈US$3.0B",
+          "desc": "拆除/整合两座老航站楼，新建 62 门单一航站楼，商业与零售面积增加约 60%，新增 6,000 个停车位；12 家签约航司已承诺承担 3.32 亿美元前期项目中的 75% 以上。",
+          "source": "https://www.constructiondive.com/news/airport-construction-austin-denver-minneapolis/700830/"
+        }
+      ],
+      "bhs": {
+        "summary": "现役 BHS 服务两座老航站楼，设备老化是推动重构计划的原因之一；若单一航站楼项目落地，将产生整套新建 BHS 与 CBIS 需求。现役系统供应商未公开。",
+        "systems": [
+          {
+            "scope": "T1/T2 出港行李分拣",
+            "type": "自动分拣",
+            "vendor": "待核实",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          },
+          {
+            "scope": "单一航站楼新建 BHS（规划）",
+            "type": "待定义",
+            "vendor": "未招标",
+            "since": "2026—2031（规划）",
+            "status": "规划",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "security": {
+        "checkpoint": "T1/T2 各自安检区",
+        "equipment": [
+          {
+            "type": "旅客安检 CT",
+            "vendor": "TSA 统一采购",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "supply_chain": [],
+      "sources": [
+        {
+          "label": "Construction Dive — STL 重构计划（30 亿美元 / 62 门 / 2026—2031）",
+          "url": "https://www.constructiondive.com/news/airport-construction-austin-denver-minneapolis/700830/"
+        }
+      ],
+      "data_status": {
+        "level": "partial",
+        "updated": "2026-12-14",
+        "note": "重构计划的规模与时间表已核实；现役航站楼年份与 BHS 供应商待核实。"
+      }
+    },
+    {
+      "id": "HOU",
+      "name": "休斯敦霍比机场",
+      "name_en": "William P. Hobby Airport",
+      "iata": "HOU",
+      "icao": "KHOU",
+      "city": "休斯敦",
+      "city_en": "Houston",
+      "state": "得克萨斯州",
+      "country": "美国",
+      "country_en": "United States",
+      "iso": "USA",
+      "continent": "north-america",
+      "lat": 29.6454,
+      "lon": -95.2789,
+      "photo": "assets/img/HOU.jpg",
+      "photo_credit": "Wikimedia Commons（机场航拍）",
+      "summary": "休斯敦第二大机场、西南航空重点基地。2025 年 12 月签下 Leonardo 的整套 BHS 替换合同：两条 Cross-Belt 分拣机（含 TSA 合规 CBIS）、早到行李存储与全集成软件，是本批机场中最新的 BHS 换装案例。",
+      "pax": {
+        "year": 2024,
+        "million": 13.7,
+        "basis": "美国机场客流榜单（用户提供）",
+        "note": "以国内客流为主，国际航班集中于墨西哥与加勒比。",
+        "history": [
+          {
+            "year": 2019,
+            "million": 14.0
+          },
+          {
+            "year": 2022,
+            "million": 13.1
+          },
+          {
+            "year": 2023,
+            "million": 13.5
+          },
+          {
+            "year": 2024,
+            "million": 13.7
+          }
+        ]
+      },
+      "terminals": {
+        "count": 2,
+        "note": "Central Concourse（国内）与国际航站楼（International Terminal）",
+        "items": [
+          {
+            "name": "Central Concourse",
+            "opened": "待核实",
+            "role": "国内（西南航空）",
+            "confidence": "pending"
+          },
+          {
+            "name": "International Terminal（西侧）",
+            "opened": "2015-10",
+            "role": "国际到达/出发",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "terminal_timeline": [
+        {
+          "year": "1927",
+          "type": "open",
+          "title": "Hobby 机场开航",
+          "desc": "以前州长 William P. Hobby 命名，长期为休斯敦主机场，后由 IAH 承接国际枢纽功能。",
+          "confidence": "pending"
+        },
+        {
+          "year": "2015-10",
+          "type": "expand",
+          "title": "国际航站楼投用",
+          "desc": "1.56 亿美元新建 5 门国际航站楼，恢复国际定期航班。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2025-12",
+          "type": "renovate",
+          "title": "BHS 全面替换合同签约（Leonardo）",
+          "desc": "两条 Cross-Belt 分拣机（780 英尺 CBIS + 673 英尺出港/中转）、早到行李存储、1,310 英尺进港输送与 2 公里出港系统。",
+          "confidence": "verified"
+        }
+      ],
+      "routes": {
+        "top_destinations": [
+          "达拉斯爱田",
+          "丹佛",
+          "亚特兰大",
+          "拉斯维加斯",
+          "奥兰多",
+          "凤凰城"
+        ],
+        "international": "墨西哥、加勒比、中美洲",
+        "domestic": "西南航空国内点对点网络"
+      },
+      "airlines": [
+        {
+          "name": "Southwest Airlines",
+          "role": "绝对主力"
+        },
+        {
+          "name": "American Airlines",
+          "role": "少量"
+        },
+        {
+          "name": "Delta Air Lines",
+          "role": "少量"
+        }
+      ],
+      "expansion": [
+        {
+          "start": 2025,
+          "end": 2027,
+          "status": "在建",
+          "title": "BHS 全面替换与能力升级",
+          "budget": ">US$120M（与 MLB 合计）",
+          "desc": "替换现有 BHS：两条 Cross-Belt 分拣机、早到行李存储（EBS）、行李对齐器、1,310 英尺进港输送、1.3 英里出港系统、SAC/SCADA 集成软件。",
+          "source": "https://www.webwire.com/ViewPressRel.asp?aId=348254"
+        }
+      ],
+      "bhs": {
+        "summary": "2025 年 12 月 Leonardo 中标整套 BHS 替换（含 TSA 合规 CBIS），采用 MBHS Cross-Belt 分拣技术，合同与 Melbourne Orlando（MLB）合计超过 1.2 亿美元。",
+        "systems": [
+          {
+            "scope": "出港 + 中转行李分拣",
+            "type": "Cross-Belt 分拣机（673 ft）",
+            "vendor": "Leonardo（MBHS）",
+            "since": "2025 签约，在建",
+            "status": "在建",
+            "confidence": "verified"
+          },
+          {
+            "scope": "CBIS 托运行李安检线",
+            "type": "Cross-Belt 分拣（780 ft）+ EDS",
+            "vendor": "Leonardo（MBHS）",
+            "since": "2025 签约，在建",
+            "status": "在建",
+            "confidence": "verified"
+          },
+          {
+            "scope": "早到行李存储（EBS）",
+            "type": "早到行李存储",
+            "vendor": "Leonardo",
+            "since": "2025 签约",
+            "status": "在建",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "security": {
+        "checkpoint": "集中安检区",
+        "equipment": [
+          {
+            "type": "托运行李 EDS（CBIS）",
+            "vendor": "Leonardo（系统集成，EDS 由第三方提供）",
+            "since": "2025—2027",
+            "status": "在建",
+            "confidence": "verified"
+          },
+          {
+            "type": "旅客安检 CT",
+            "vendor": "TSA 统一采购",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "supply_chain": [
+        {
+          "name": "Leonardo US Automation",
+          "role": "BHS 总包（设计—制造—安装—调试）",
+          "relation": "业主直接合同",
+          "period": "2025—2027",
+          "amount": ">US$120M（HOU + MLB 合计）",
+          "source": "https://usa.leonardo.com/en/automation"
+        }
+      ],
+      "sources": [
+        {
+          "label": "WebWire — Leonardo 获 HOU 与 MLB BHS 合同（2025-12-19）",
+          "url": "https://www.webwire.com/ViewPressRel.asp?aId=348254"
+        },
+        {
+          "label": "Leonardo 意大利语新闻稿（技术细节：780/673 英尺分拣机）",
+          "url": "https://www.leonardo.com/it/press-release-detail/-/detail/19-12-2025-leonardo-to-boost-airport-operations-in-usa-with-two-major-baggage-handling-system-contracts-valued-in-excess-of-120-million-usd"
+        }
+      ],
+      "data_status": {
+        "level": "good",
+        "updated": "2026-12-14",
+        "note": "BHS 换装与供应商已核实（厂商官方 + 通讯社）；航站楼早期年份待核实。"
+      }
+    },
+    {
+      "id": "MSY",
+      "name": "新奥尔良路易斯·阿姆斯特朗国际机场",
+      "name_en": "Louis Armstrong New Orleans International Airport",
+      "iata": "MSY",
+      "icao": "KMSY",
+      "city": "新奥尔良",
+      "city_en": "New Orleans",
+      "state": "路易斯安那州",
+      "country": "美国",
+      "country_en": "United States",
+      "iso": "USA",
+      "continent": "north-america",
+      "lat": 29.9934,
+      "lon": -90.258,
+      "photo": "assets/img/MSY.jpg",
+      "photo_credit": "Wikimedia Commons · CC BY 2.0（新北航站楼全景）",
+      "summary": "2019 年启用全新北航站楼（10.29 亿美元、35 门、三条指廊），是 2008 年以来美国首个全新建设的航站楼，配套内联式行李系统与集中安检，旧航站楼区域正在再开发。",
+      "pax": {
+        "year": 2024,
+        "million": 12.5,
+        "basis": "美国机场客流榜单（用户提供）",
+        "note": "新航站楼设计容量约 1,300 万人次/年，当前已接近饱和。",
+        "history": [
+          {
+            "year": 2019,
+            "million": 13.6
+          },
+          {
+            "year": 2022,
+            "million": 11.5
+          },
+          {
+            "year": 2023,
+            "million": 12.1
+          },
+          {
+            "year": 2024,
+            "million": 12.5
+          }
+        ]
+      },
+      "terminals": {
+        "count": 1,
+        "note": "单一北航站楼，三条指廊（A/B/C），35 个登机口",
+        "items": [
+          {
+            "name": "North Terminal",
+            "opened": "2019-11-06",
+            "role": "值机、集中安检、内联行李、全部登机口",
+            "confidence": "verified"
+          }
+        ]
+      },
+      "terminal_timeline": [
+        {
+          "year": "1959",
+          "type": "open",
+          "title": "旧航站楼启用",
+          "desc": "服役近 60 年后被新北航站楼整体替代。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2016-01",
+          "type": "expand",
+          "title": "北航站楼开工",
+          "desc": "CMAR 模式（Hunt-Gibbs-Boh-Metro 联合体），预算约 10.29 亿美元。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2019-11",
+          "type": "open",
+          "title": "新北航站楼投用",
+          "desc": "97.2 万平方英尺、35 门、三条指廊，集中安检与内联行李系统同步启用。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2026",
+          "type": "renovate",
+          "title": "新航站楼商业与安检扩容",
+          "desc": "航站楼扩容与流程优化，应对接近设计容量的客流。",
+          "confidence": "pending"
+        }
+      ],
+      "routes": {
+        "top_destinations": [
+          "亚特兰大",
+          "达拉斯",
+          "休斯敦",
+          "丹佛",
+          "芝加哥",
+          "纽约"
+        ],
+        "international": "加拿大、墨西哥、加勒比、中美洲与欧洲季节性航线",
+        "domestic": "美国南部与中西部干线，西南/达美/美航为主"
+      },
+      "airlines": [
+        {
+          "name": "Southwest Airlines",
+          "role": "最大承运人"
+        },
+        {
+          "name": "Delta Air Lines",
+          "role": "干线"
+        },
+        {
+          "name": "American Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "United Airlines",
+          "role": "干线"
+        },
+        {
+          "name": "Spirit",
+          "role": "低成本"
+        }
+      ],
+      "expansion": [
+        {
+          "start": 2026,
+          "end": 2030,
+          "status": "规划",
+          "title": "北航站楼扩容与旧航站楼区域再开发",
+          "budget": "待披露",
+          "desc": "在现址提升安检与行李处理能力，并对南侧旧航站楼地块进行再开发研究。",
+          "source": "待核实"
+        }
+      ],
+      "bhs": {
+        "summary": "新北航站楼配置内联式出港行李系统（旅客在值机柜台交付托运行李，经集中安检后直达成拣），由 AECOM Hunt 牵头建设；设备集成商未公开披露。",
+        "systems": [
+          {
+            "scope": "北航站楼内联式出港行李系统",
+            "type": "内联（inline）自动分拣 + 集中安检",
+            "vendor": "待核实（总包 AECOM Hunt）",
+            "since": "2019",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "security": {
+        "checkpoint": "集中安检区（航站楼三层）",
+        "equipment": [
+          {
+            "type": "旅客安检 CT",
+            "vendor": "TSA 统一采购",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending"
+          }
+        ]
+      },
+      "supply_chain": [],
+      "sources": [
+        {
+          "label": "MSY 官方 — 新航站楼项目（10.29 亿美元 / 35 门 / 2019-11-06 投用）",
+          "url": "https://flymsy.com/business/capital-improvements/the-new-msy/"
+        },
+        {
+          "label": "AECOM — 新奥尔良北航站楼项目（内联行李系统）",
+          "url": "https://aecom.com/projects/louis-armstrong-new-orleans-international-airport-north-terminal/"
+        }
+      ],
+      "data_status": {
+        "level": "partial",
+        "updated": "2026-12-14",
+        "note": "新航站楼规模、投资与投用日期已核实；BHS 集成商与安检设备供应商待核实。"
+      }
+    }
+  ]
+}

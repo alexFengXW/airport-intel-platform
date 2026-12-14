@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>全球机场情报平台 · Airport Intel</title>
+<meta name="description" content="全球机场、航站楼、扩建计划与 BHS／旅检设备供应链追踪平台" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- 启动遮罩 -->
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <div class="splash-ring"></div>
+    <p>Loading airport intelligence</p>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- ================= 顶栏 ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">✈</div>
+      <div>
+        <div class="brand-title">全球机场情报平台</div>
+        <div class="brand-sub">Airport Intel · BHS &amp; Screening</div>
+      </div>
+    </div>
+
+    <nav class="crumbs" id="crumbs">
+      <button class="crumb active" data-level="world">全球</button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="search-wrap">
+        <span class="icon">⌕</span>
+        <input class="search-input" id="searchInput" type="text"
+               placeholder="搜索机场 / 代码 / 城市" autocomplete="off" />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="btn" id="btnAbout"><span>数据说明</span></button>
+      <button class="btn primary" id="btnReset">回到全球</button>
+    </div>
+  </header>
+
+  <!-- ================= 地图舞台 ================= -->
+  <main class="stage">
+    <div id="map"></div>
+
+    <!-- 大洲导航 -->
+    <aside class="rail" id="rail">
+      <div class="rail-label">Region</div>
+    </aside>
+
+    <!-- 左下指标 -->
+    <div class="hud" id="hud"></div>
+
+    <!-- 右下图例 -->
+    <div class="legend">
+      <span><i style="background:#29d3e8"></i>机场（在役 BHS）</span>
+      <span><i style="background:#f7b52c"></i>BHS 在建 / 换装</span>
+      <span><i style="background:#8b7cf6"></i>数据待核实</span>
+    </div>
+
+    <!-- 机场信息页 -->
+    <aside class="panel" id="panel" aria-hidden="true">
+      <div class="panel-hero" id="panelHero">
+        <img id="heroImg" alt="" />
+        <div class="hero-code" id="heroCode">—</div>
+        <div class="hero-icao" id="heroIcao">—</div>
+        <div class="hero-badges" id="heroBadges"></div>
+        <button class="hero-close" id="panelClose" title="关闭">×</button>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+    </aside>
+  </main>
+</div>
+
+<!-- ================= 数据说明弹窗 ================= -->
+<div class="modal-mask" id="aboutModal">
+  <div class="modal">
+    <button class="close-x" id="aboutClose">×</button>
+    <h2>数据说明与使用约定</h2>
+    <div class="modal-sub">版本 <code>0.1.0</code> · 数据快照 2026-12-14 · 首批 10 个美国机场</div>
+
+    <h4>一、核实等级</h4>
+    <p>每条事实带 <code>confidence</code> 字段，平台按此显示徽标：</p>
+    <ul>
+      <li><b>已核实（verified）</b>：有公开来源可查（业主公告、政府文件、厂商新闻稿、权威媒体），条目附来源链接。</li>
+      <li><b>待核实（pending）</b>：尚未找到可靠公开来源，界面显示「待核实」，不做推测填充。</li>
+      <li><b>行业推断（estimate）</b>：基于行业惯例的推断，仅作线索，不可直接对外引用。</li>
+    </ul>
+
+    <h4>二、客流口径</h4>
+    <p>客流量采用你提供的 2024 年美国机场客流榜单（百万人次）。榜单口径与机场官方公告可能不同，因此每条记录在 <code>pax.note</code> 中保留了差异说明（例如 SLC 官方口径为 2,836 万人次）。</p>
+
+    <h4>三、BHS / 旅检设备</h4>
+    <p>只记录有公开依据的供应商与合作关系。美国机场的托运行李安检（CBIS/EDS）多由 TSA 统一采购、机场不单独披露供应商，此类字段一律标「待核实」，不做猜测。旅检（旅客安检）设备同理。</p>
+
+    <h4>四、如何更新数据</h4>
+    <p>唯一数据源为 <code>assets/data/airports.json</code>，直接编辑后运行：</p>
+    <p><code>python tools/build_bundle.py</code></p>
+    <p>该脚本会校验字段与坐标，并重新生成离线数据包 <code>assets/data/data-bundle.js</code>。改动随即在页面刷新后生效，可直接用 PyCharm 做版本控制。</p>
+
+    <h4>五、当前覆盖</h4>
+    <table>
+      <tr><th>机场</th><th>代码</th><th>客流</th><th>BHS 信息</th></tr>
+      <tbody id="aboutTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="assets/vendor/echarts.min.js"></script>
+<script src="assets/data/data-bundle.js"></script>
+<script src="assets/js/panel.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
