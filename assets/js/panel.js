@@ -186,7 +186,7 @@
         <div class="pc-desc">${esc(it.desc)}</div>
         <div class="pc-meta">
           <span>预算：${esc(it.budget || "未披露")}</span>
-          ${it.source && it.source !== "待核实" ? `<a href="${esc(it.source)}" target="_blank" rel="noopener" style="color:#1ab4cd;text-decoration:none">来源</a>` : `<span>来源：待核实</span>`}
+          ${it.source && it.source !== "待核实" ? `<a href="${esc(it.source)}" target="_blank" rel="noopener" style="color:#0b7f96;text-decoration:none">来源</a>` : `<span>来源：待核实</span>`}
         </div>
       </div>`).join("");
 
@@ -210,18 +210,18 @@
   function routesBlock(a) {
     const r = a.routes || {};
     const airlines = (a.airlines || []).map(x => {
-      const role = x.role && x.role !== "干线" ? `<span style="color:#6b8d97;font-size:10px"> · ${esc(x.role)}</span>` : "";
+      const role = x.role && x.role !== "干线" ? `<span style="color:#7d95a0;font-size:10px"> · ${esc(x.role)}</span>` : "";
       return `<span class="tag airline">${esc(x.name)}${role}</span>`;
     }).join("");
     const dests = (r.top_destinations || []).map(d => `<span class="tag">${esc(d)}</span>`).join("");
     return `
       <div class="section">
         <div class="section-head"><span class="idx">05</span><h3>航线与入驻航司</h3></div>
-        ${dests ? `<div style="font-size:10px;letter-spacing:1px;color:#6b8d97;margin-bottom:6px">主要直飞目的地</div><div class="tag-row">${dests}</div>` : ""}
-        ${airlines ? `<div style="font-size:10px;letter-spacing:1px;color:#6b8d97;margin:12px 0 6px">入驻航司</div><div class="tag-row">${airlines}</div>` : ""}
-        <div style="font-size:11.5px;color:#a4c5cd;line-height:1.7;margin-top:11px">
-          ${r.international ? `<div><b style="color:#e9f7f9;font-weight:600">国际：</b>${esc(r.international)}</div>` : ""}
-          ${r.domestic ? `<div><b style="color:#e9f7f9;font-weight:600">国内：</b>${esc(r.domestic)}</div>` : ""}
+        ${dests ? `<div style="font-size:10px;letter-spacing:1px;color:#7d95a0;margin-bottom:6px">主要直飞目的地</div><div class="tag-row">${dests}</div>` : ""}
+        ${airlines ? `<div style="font-size:10px;letter-spacing:1px;color:#7d95a0;margin:12px 0 6px">入驻航司</div><div class="tag-row">${airlines}</div>` : ""}
+        <div style="font-size:11.5px;color:#4a6672;line-height:1.7;margin-top:11px">
+          ${r.international ? `<div><b style="color:#10282f;font-weight:600">国际：</b>${esc(r.international)}</div>` : ""}
+          ${r.domestic ? `<div><b style="color:#10282f;font-weight:600">国内：</b>${esc(r.domestic)}</div>` : ""}
         </div>
       </div>`;
   }
@@ -252,9 +252,9 @@
       <div class="section">
         <div class="section-head"><span class="idx">06</span><h3>在役 BHS 与旅检设备</h3>
           <span class="hint">${(bhs.systems || []).length} 套 BHS</span></div>
-        <div style="font-size:11.5px;color:#a4c5cd;line-height:1.65;margin-bottom:12px">${esc(bhs.summary || "")}</div>
+        <div style="font-size:11.5px;color:#4a6672;line-height:1.65;margin-bottom:12px">${esc(bhs.summary || "")}</div>
         <div class="eq-list">${sysCards || '<div class="empty-note">暂无 BHS 记录</div>'}</div>
-        <div style="font-size:10px;letter-spacing:1px;color:#6b8d97;margin:16px 0 7px">旅客 / 行李安检（${esc(sec.checkpoint || "")}）</div>
+        <div style="font-size:10px;letter-spacing:1px;color:#7d95a0;margin:16px 0 7px">旅客 / 行李安检（${esc(sec.checkpoint || "")}）</div>
         <div class="eq-list">${eqCards || '<div class="empty-note">暂无安检设备记录</div>'}</div>
       </div>`;
   }
@@ -267,7 +267,7 @@
         <div class="sc-name">${esc(s.name)}</div>
         <div class="sc-amt">${esc(s.amount || "未披露")}</div>
         <div class="sc-role">${esc(s.role)} · ${esc(s.period || "")}</div>
-        <div class="sc-rel">${esc(s.relation)}${s.source ? ` · <a href="${esc(s.source)}" target="_blank" rel="noopener" style="color:#1ab4cd;text-decoration:none">来源</a>` : ""}</div>
+        <div class="sc-rel">${esc(s.relation)}${s.source ? ` · <a href="${esc(s.source)}" target="_blank" rel="noopener" style="color:#0b7f96;text-decoration:none">来源</a>` : ""}</div>
       </div>`).join("");
     return `
       <div class="section">
@@ -281,7 +281,7 @@
     const src = a.sources || [];
     const rows = src.map(s => s.url
       ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.url)}">↗ ${esc(s.label)}</a>`
-      : `<span style="font-size:11px;color:#6b8d97">· ${esc(s.label)}</span>`).join("");
+      : `<span style="font-size:11px;color:#7d95a0">· ${esc(s.label)}</span>`).join("");
     return `
       <div class="section">
         <div class="section-head"><span class="idx">08</span><h3>数据来源与核实说明</h3></div>
@@ -318,7 +318,7 @@
           <span>${esc(a.country)}</span>
           <span>${a.lat.toFixed(2)}°, ${a.lon.toFixed(2)}°</span>
         </div>
-        <div style="font-size:12px;color:#a4c5cd;line-height:1.7;margin-top:12px">${esc(a.summary)}</div>
+        <div style="font-size:12px;color:#4a6672;line-height:1.7;margin-top:12px">${esc(a.summary)}</div>
         ${kpiBlock(a)}
         ${paxChartBlock(a)}
         ${terminalTimelineBlock(a)}
@@ -328,7 +328,7 @@
         ${bhsBlock(a)}
         ${supplyChainBlock(a)}
         ${sourcesBlock(a)}
-        <div class="src-note" style="margin-top:22px;border-top:1px solid rgba(0, 168, 196,.12);padding-top:12px">
+        <div class="src-note" style="margin-top:22px;border-top:1px solid rgba(11, 127, 150,.12);padding-top:12px">
           图片来源：${esc(a.photo_credit || "Wikimedia Commons")}。本页数据仅供内部研判，未经核实条目不应用于对外报价或承诺。
         </div>`;
 
@@ -355,22 +355,22 @@
         xAxis: {
           type: "category",
           data: hist.map(h => h.year),
-          axisLine: { lineStyle: { color: "rgba(0, 168, 196,.2)" } },
-          axisLabel: { color: "#6b8d97", fontSize: 9.5 },
+          axisLine: { lineStyle: { color: "rgba(11, 127, 150,.2)" } },
+          axisLabel: { color: "#7d95a0", fontSize: 9.5 },
           axisTick: { show: false }
         },
         yAxis: {
           type: "value",
           scale: true,
-          splitLine: { lineStyle: { color: "rgba(0, 168, 196,.07)" } },
-          axisLabel: { color: "#6b8d97", fontSize: 9.5 },
+          splitLine: { lineStyle: { color: "rgba(11, 127, 150,.07)" } },
+          axisLabel: { color: "#7d95a0", fontSize: 9.5 },
           axisLine: { show: false }
         },
         tooltip: {
           trigger: "axis",
-          backgroundColor: "rgba(7, 36, 44,.96)",
-          borderColor: "rgba(0, 168, 196,.25)",
-          textStyle: { color: "#e9f7f9", fontSize: 11 },
+          backgroundColor: "rgba(255, 255, 255,.96)",
+          borderColor: "rgba(11, 127, 150,.25)",
+          textStyle: { color: "#10282f", fontSize: 11 },
           formatter: p => `${p[0].axisValue}<br/>${p[0].data} 百万人次`
         },
         series: [{
@@ -379,12 +379,12 @@
           smooth: true,
           symbol: "circle",
           symbolSize: 5,
-          lineStyle: { color: "#1ab4cd", width: 2 },
-          itemStyle: { color: "#1ab4cd" },
+          lineStyle: { color: "#0b7f96", width: 2 },
+          itemStyle: { color: "#0b7f96" },
           areaStyle: {
             color: new global.echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: "rgba(0, 168, 196,.35)" },
-              { offset: 1, color: "rgba(0, 168, 196,.02)" }
+              { offset: 0, color: "rgba(11, 127, 150,.35)" },
+              { offset: 1, color: "rgba(11, 127, 150,.02)" }
             ])
           }
         }]

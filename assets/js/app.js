@@ -9,7 +9,7 @@
   var WORLD = window.WORLD_GEO;
   if (!WORLD || !WORLD.features) {
     document.body.innerHTML =
-      '<div style="padding:60px;color:#e9f7f9;font-family:sans-serif">' +
+      '<div style="padding:60px;color:#10282f;font-family:sans-serif">' +
       "数据包缺失：请确认 assets/data/data-bundle.js 已生成（运行 python tools/build_bundle.py）。</div>";
     return;
   }
@@ -188,8 +188,8 @@
   function colorOf(a) {
     var sys = (a.bhs && a.bhs.systems) || [];
     if (sys.some(function (s) { return s.status === "在建"; })) return "#cdd620";
-    if (sys.length && sys.every(function (s) { return s.confidence !== "verified"; })) return "#5f83a3";
-    return "#1ab4cd";
+    if (sys.length && sys.every(function (s) { return s.confidence !== "verified"; })) return "#6b8fa3";
+    return "#0b7f96";
   }
 
   function sizeOf(a) {
@@ -212,7 +212,7 @@
         airport: a,
         itemStyle: {
           color: colorOf(a),
-          borderColor: "rgba(3, 21, 26,.9)",
+          borderColor: "rgba(238, 243, 246,.9)",
           borderWidth: 1.2,
           shadowBlur: 12,
           shadowColor: colorOf(a)
@@ -230,7 +230,7 @@
       if (!c) return;
       out.push({
         coords: [[a.lon, a.lat], c],
-        lineStyle: { color: "rgba(213, 220, 40,.22)", width: 0.85, curveness: 0.22, opacity: 0.75 }
+        lineStyle: { color: "rgba(168, 180, 0,.22)", width: 0.85, curveness: 0.22, opacity: 0.75 }
       });
     });
     return out;
@@ -245,8 +245,8 @@
       out.push({
         name: a.country_en,
         itemStyle: {
-          areaColor: "#0d4a72",
-          borderColor: "rgba(0, 168, 196,.45)",
+          areaColor: "#b4d7e6",
+          borderColor: "rgba(11, 127, 150,.5)",
           borderWidth: 0.9
         }
       });
@@ -276,11 +276,12 @@
       var minLat = Math.min.apply(null, lats), maxLat = Math.max.apply(null, lats);
       geoCenter = [(minLon + maxLon) / 2, (minLat + maxLat) / 2];
       var w = el.clientWidth || 1400, h = el.clientHeight || 800;
-      var lonSpan = Math.max(maxLon - minLon, 7) * 1.55;
-      var latSpan = Math.max(maxLat - minLat, 6) * 1.7;
+      var lonSpan = Math.max(maxLon - minLon, 7) * 1.15;
+      var latSpan = Math.max(maxLat - minLat, 6) * 1.25;
       var pxPerDeg = Math.min(w / 360, h / 180);
-      var z = Math.min((w * 0.62) / (lonSpan * pxPerDeg), (h * 0.56) / (latSpan * pxPerDeg));
+      var z = Math.min((w * 0.78) / (lonSpan * pxPerDeg), (h * 0.74) / (latSpan * pxPerDeg));
       geoZoom = Math.max(1.35, Math.min(z, 14));
+      if ((document.getElementById("map") || {}).clientWidth < 900) geoCenter[0] -= 2;
     }
 
     var option = {
@@ -294,16 +295,16 @@
         zoom: geoZoom,
         scaleLimit: { min: 0.7, max: 24 },
         itemStyle: {
-          areaColor: "#0d3a46",
-          borderColor: "rgba(0, 168, 196,.42)",
+          areaColor: "#e1edf3",
+          borderColor: "rgba(11, 127, 150,.32)",
           borderWidth: 0.7,
-          shadowColor: "rgba(0,0,0,.4)",
+          shadowColor: "rgba(16, 52, 66,.10)",
           shadowBlur: 6
         },
         emphasis: {
           disabled: false,
-          itemStyle: { areaColor: "#125f88" },
-          label: { show: true, color: "#d2eef3", fontSize: 11 }
+          itemStyle: { areaColor: "#9fcbdd" },
+          label: { show: true, color: "#274b58", fontSize: 11 }
         },
         select: { disabled: true },
         label: { show: false },
@@ -320,15 +321,18 @@
             show: isCountry,
             position: "right",
             formatter: "{b}",
-            color: "#a6ecf5",
+            color: "#163a46",
             fontSize: 10.5,
             fontFamily: "Consolas, monospace",
-            distance: 7
+            distance: 7,
+            textBorderColor: "rgba(255, 255, 255, 0.92)",
+            textBorderWidth: 2.5
           },
           emphasis: {
-            scale: 1.25,
-            label: { show: true, color: "#ffffff" }
+            scale: 1.3,
+            label: { show: true, color: "#0b7f96", fontSize: 11.5, fontWeight: 600 }
           },
+          labelLayout: { hideOverlap: true },
           data: points
         },
         {
@@ -338,7 +342,7 @@
           zlevel: 4,
           rippleEffect: { brushType: "stroke", scale: 2.6, period: 4 },
           symbolSize: 4,
-          itemStyle: { color: "rgba(0, 168, 196,.9)" },
+          itemStyle: { color: "rgba(11, 127, 150,.9)" },
           data: points.filter(function (p) { return p.airport && hasActiveBhs(p.airport); })
         },
         {
@@ -352,21 +356,21 @@
             trailLength: 0.18,
             symbol: "arrow",
             symbolSize: 4,
-            color: "rgba(213, 220, 40,.50)"
+            color: "rgba(168, 180, 0,.50)"
           },
-          lineStyle: { color: "rgba(213, 220, 40,.20)", width: 0.85, curveness: 0.22 },
+          lineStyle: { color: "rgba(168, 180, 0,.20)", width: 0.85, curveness: 0.22 },
           data: (isCountry && selected) ? arcsForSelected(selected) : []
         }
       ],
       tooltip: {
         trigger: "item",
         confine: true,
-        backgroundColor: "rgba(6, 32, 39,.97)",
-        borderColor: "rgba(0, 168, 196,.35)",
+        backgroundColor: "rgba(247, 250, 251,.97)",
+        borderColor: "rgba(11, 127, 150,.35)",
         borderWidth: 1,
         padding: [9, 12],
-        textStyle: { color: "#e9f7f9", fontSize: 12 },
-        extraCssText: "box-shadow:0 12px 30px rgba(0,0,0,.5);border-radius:8px",
+        textStyle: { color: "#10282f", fontSize: 12 },
+        extraCssText: "box-shadow:0 12px 30px rgba(16, 52, 66,.5);border-radius:8px",
         formatter: function (p) {
           if (p.seriesId === "routes") return "";
           if (p.seriesId === "airports" && p.data && p.data.airport) {
@@ -388,7 +392,7 @@
             var cn = cnName(p.name);
             return (
               '<div class="chart-tip">' +
-              '<div class="t-name">' + cn + (cn !== p.name ? ' <span style="color:#6b8d97;font-size:11px">' + p.name + "</span>" : "") + "</div>" +
+              '<div class="t-name">' + cn + (cn !== p.name ? ' <span style="color:#7d95a0;font-size:11px">' + p.name + "</span>" : "") + "</div>" +
               '<div class="t-row"><span>机场</span><b>' + n + " 个</b></div>" +
               '<div class="t-row"><span>点击进入</span><b>→</b></div>' +
               "</div>"
@@ -405,8 +409,8 @@
         subtext: "可在 assets/data/airports.json 中补充",
         left: "center",
         top: "44%",
-        textStyle: { color: "#7d9da7", fontSize: 14, fontWeight: 400 },
-        subtextStyle: { color: "#4c6a72", fontSize: 11 }
+        textStyle: { color: "#6f8894", fontSize: 14, fontWeight: 400 },
+        subtextStyle: { color: "#7d95a0", fontSize: 11 }
       };
     }
 
@@ -649,6 +653,24 @@
   }
 
   /* ---------------- boot ---------------- */
+  // 面板展开/收起会改变地图容器宽度，需要重新适配视野
+  (function () {
+    var host = document.getElementById("map");
+    if (!host || !window.ResizeObserver) return;
+    var lastW = host.clientWidth, timer = null;
+    new ResizeObserver(function () {
+      var w = host.clientWidth;
+      if (Math.abs(w - lastW) < 8) return;
+      lastW = w;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        chart.resize();
+        render({ zoom: opts0() });
+      }, 260);
+    }).observe(host);
+    function opts0() { return state.level === "country" ? undefined : 1.0; }
+  })();
+
   window.addEventListener("resize", function () {
     chart.resize();
     if (Panel.chart) Panel.chart.resize();
