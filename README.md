@@ -147,22 +147,31 @@ python tools/build_bundle.py
 
 ---
 
-## 6. 当前数据覆盖（v0.6.0，核实快照 2026-12-14）
+## 6. 当前数据覆盖（v0.7.0，核实快照 2026-12-14）
 
 | 机场 | 代码 | 客流（百万人次） | BHS 设备层已核实的公司 |
 | --- | --- | --- | --- |
 | 费城国际 | PHL | 30.9（官方） | **G&T Conveyor（→Five Star）** 2011—12 交付 D/E；**Daifuku Airport America** 2026-09 获 D/E 分拣扩能授标意向（$9,964,741）；**Vanderlande** 2016 交付 Terminal F 提取楼；运维 **PhiliTEC（AvAirPros）** |
 | 盐湖城国际 | SLC | 28.4（官方） | **Vanderlande** 2015 设计+集成+输送总供货（39,000+8,200 ft、2,584 台驱动）；EDS **Smiths CTX-9800 ×6**；旅客 18 条自动回筐通道亦为 Vanderlande |
-| 纳什维尔国际 | BNA | 24.6（日历年） | **Glidepath** 2009 一体化 BHS+筛查（$32M）；New Horizon 总包 **Messer Construction**（GMP $227.9M），设备分包未公开 |
+| 纳什维尔国际 | BNA | 24.6（日历年） | **Glidepath** 2009 一体化 BHS+筛查（$32M）；New Horizon 行李扩能专用系统设计 **Arora Engineers**（约 $86M），施工总包 **Messer Construction**（GMP $227.9M），设备分包未公开 |
 | 坦帕国际 | TPA | 24.8（机场口径） | **Pteris Global（中集）** 2018-04—2022-12 东侧 CPIS/CBIS 整合；**Brock** 上层控制；**SICK** 条码；旅客 CT **Analogic**；EDS **Leidos**；Airside D **Daifuku**（2029） |
 | 奥斯汀-伯格斯特 | AUS | 21.8 | **Beumer** 承担 AEDP 集成 BHS 设计建造；运维 **Vanderlande**；新出港系统 2025-12-10 投运（1.5 英里、4,000 件/小时） |
-| 芝加哥中途 | MDW | 18.9（存疑） | **Smiths Detection** 持有 O'Hare+Midway 安检设备维护合同（PO 23564）；BHS 集成商无公开记录（本批最大缺口） |
+| 芝加哥中途 | MDW | 18.9（存疑） | **Smiths Detection** 持有 O'Hare+Midway 安检设备维护合同（PO 23564）；提取侧 **Jervis B. Webb（Daifuku）** 2016—2019 承担 CBP 国际到达第二转盘及输送（与 MATCO 单签）；2007-04 启用 $42M 内联 CBIS，整场集成商未公开 |
 | 达拉斯爱田 | DAL | 16.9 | **Jervis B. Webb（Daifuku）** 2014 LFMP 整体 BHS，与 Southwest 直签；EDS **L3 660-ES ×4**；CBRA **Daifuku MIT** |
 | 圣路易斯兰伯特 | STL | 15.6 | 设计 **VTC**、安装 **The Horsley Company**（Five Star 产品线）、运维 **Vanderlande**；EDS **CTX 9800**；子系统 **Siemens** HSD/VSU + **SICK** ATR |
 | 休斯敦霍比 | HOU | 13.9 | **Leonardo** 2025-12 整套换装（>$120M）；被替换原系统 **Pteris Global**（ENR 2016）；旅客 CT **Smiths**（8 条，2024-12） |
-| 新奥尔良 | MSY | 12.5（待官方确认） | CMAR **Hunt–Gibbs–Boh–Metro**（AECOM Hunt 牵头）、调试 **Chrysalis Global Aviation**；旅客 CT **Analogic**；内联 EDS 与 BHS 设备商未公开 |
+| 新奥尔良 | MSY | 12.5（待官方确认） | BHS 设计 **BNP Associates**（内联 CBIS 4 台 EDS、2 条分拣主线、7 补码、6 提取）；CMAR **Hunt–Gibbs–Boh–Metro**（AECOM Hunt 牵头）、调试 **Chrysalis Global Aviation**；第 5 台 EDS 扩能在建；设备商未公开 |
 
-### 本轮核实说明（v0.6.0）
+### 第四轮核实（v0.7.0）
+
+- **新增 3 家可署名主体**：MDW 提取侧 **Jervis B. Webb（Daifuku）**（Epstein 项目页明确"与 MATCO 单签设计施工合同"）；BNA 扩能专用系统设计 **Arora Engineers**（约 $86M）；MSY 北航站楼 BHS 设计 **BNP Associates**（4 台 EDS 等系统配置）。
+- **修正 2 处时间口径**：BNA Grand Lobby 安检区为 **2023-01-25** 启用（原记 2024-01）；MDW 内联 CBIS 为 **2007-04** 首期投用（原记 2001，2001 实为大堂式 EDS）。
+- **补充 2 条结构性说明**：MDW 2007 年内联系统 $42M、单机 500 袋/小时、日处理 3 万袋（CDA 旧新闻稿正文已下架，仅存摘要）；MSY CBIS 现有 4 台 EDS、第 5 台扩能在建（flymsy 官方项目页）。
+- **排除性验证**：PHL A-West 既不在 G&T Conveyor 2003-01 客户清单、也不在 Vanderlande 2002-07 参考清单内，两家可排除；A-West 施工总包为 Turner Construction。PHL"全场 BHS 与公用系统强化"在 Transform PHL 官方 19 项清单与 FY2025 年报资本表中均无独立条目，属资金盘总述。
+- **SLC 2002 年 EDS**：TSA 合同 DTFA01-02-C-00023 的逐场交付地点被保密处理，InVision 2003 财报称 2002 年底完成的 EDS 第一阶段"以独立式系统为主"，故机场侧无供货方记录。
+- **结论**：待核实仍为 19 条，但性质由"未查"变为"结构性不可查"——其中 7 条为 TSA 统一采购且不逐机场公开型号。
+
+### 第三轮核实说明（v0.6.0）
 
 - **待核实条目 39 → 19**，其中 BHS 环节仅剩 8 条，全部集中在三类结构性黑箱。
 - **按角色拆分供应链**：集成商 / 设计 / 安装 / 运维 / 控制软件分列，施工总包（Hensel Phelps、Messer、AECOM Hunt、Whiting-Turner）只进供应链关系，不计为设备商。
