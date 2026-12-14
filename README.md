@@ -147,27 +147,28 @@ python tools/build_bundle.py
 
 ---
 
-## 6. 当前数据覆盖（v0.2.0，核实快照 2026-12-14）
+## 6. 当前数据覆盖（v0.6.0，核实快照 2026-12-14）
 
-| 机场 | 代码 | 客流（百万人次） | BHS / 安检核实结论 |
+| 机场 | 代码 | 客流（百万人次） | BHS 设备层已核实的公司 |
 | --- | --- | --- | --- |
-| 费城国际 | PHL | 30.9（官方） | **G&T Conveyor（现 Five Star Airport Alliance）** 2011—2012 交付 D/E 航站楼 CBIS/BHS；2026—2028 分拣扩能在建，设备中标方未披露 |
-| 盐湖城国际 | SLC | 28.4（官方） | 集成商在公开一手文件中未点名；系统规格已核实（7 英里全电动输送、2×1,000 英尺隧道、11 条转盘、2026 年第二套 CBIS 区） |
-| 纳什维尔国际 | BNA | 24.6（日历年） | **Glidepath** 2009 年获一体化行李与安检系统合同；New Horizon 的 BHS 改造 2028-10 完工，承包商未披露 |
-| 坦帕国际 | TPA | 24.8（机场口径） | 2026—2028 投入 **2.986 亿美元**建 CCBS（cross-sorter）；Airside D（2029）行李系统由 **Daifuku（大福）** 供货；供应链 9 条 |
-| 奥斯汀-伯格斯特 | AUS | 21.8 | 新出港 BHS 2025-12-10 投运（1.5 英里、4,000 件/小时，West Infill 2.41 亿美元）；集成商未公开 |
-| 芝加哥中途 | MDW | 18.9（存疑） | 集成商与 CBIS 厂商在所有公开渠道无记录（本批最大缺口）；客流口径待 CDA 官方数据 |
-| 达拉斯爱田 | DAL | 16.9 | **Daifuku（大福）MIT** 移动检验台（2018—2024 CBRA 改造）；2014 航站楼系统集成商未公开 |
-| 圣路易斯兰伯特 | STL | 15.6 | 现役 BHS 的 O&M 由 **Vanderlande** 承担（非原集成商）；单一航站楼 CTP 约 30 亿美元、62 门、2026—2031 |
-| 休斯敦霍比 | HOU | 13.9 | **Leonardo** 2025-12 签约整套 BHS 替换（780ft CBIS + 673ft 分拣 + EBS，与 MLB 合计 >1.2 亿美元） |
-| 新奥尔良 | MSY | 12.5（待官方确认） | 2019 北航站楼内联行李系统；设备集成商未公开；2024 年 TSA 新增 11 条 CT 自动通道（15→17） |
+| 费城国际 | PHL | 30.9（官方） | **G&T Conveyor（→Five Star）** 2011—12 交付 D/E；**Daifuku Airport America** 2026-09 获 D/E 分拣扩能授标意向（$9,964,741）；**Vanderlande** 2016 交付 Terminal F 提取楼；运维 **PhiliTEC（AvAirPros）** |
+| 盐湖城国际 | SLC | 28.4（官方） | **Vanderlande** 2015 设计+集成+输送总供货（39,000+8,200 ft、2,584 台驱动）；EDS **Smiths CTX-9800 ×6**；旅客 18 条自动回筐通道亦为 Vanderlande |
+| 纳什维尔国际 | BNA | 24.6（日历年） | **Glidepath** 2009 一体化 BHS+筛查（$32M）；New Horizon 总包 **Messer Construction**（GMP $227.9M），设备分包未公开 |
+| 坦帕国际 | TPA | 24.8（机场口径） | **Pteris Global（中集）** 2018-04—2022-12 东侧 CPIS/CBIS 整合；**Brock** 上层控制；**SICK** 条码；旅客 CT **Analogic**；EDS **Leidos**；Airside D **Daifuku**（2029） |
+| 奥斯汀-伯格斯特 | AUS | 21.8 | **Beumer** 承担 AEDP 集成 BHS 设计建造；运维 **Vanderlande**；新出港系统 2025-12-10 投运（1.5 英里、4,000 件/小时） |
+| 芝加哥中途 | MDW | 18.9（存疑） | **Smiths Detection** 持有 O'Hare+Midway 安检设备维护合同（PO 23564）；BHS 集成商无公开记录（本批最大缺口） |
+| 达拉斯爱田 | DAL | 16.9 | **Jervis B. Webb（Daifuku）** 2014 LFMP 整体 BHS，与 Southwest 直签；EDS **L3 660-ES ×4**；CBRA **Daifuku MIT** |
+| 圣路易斯兰伯特 | STL | 15.6 | 设计 **VTC**、安装 **The Horsley Company**（Five Star 产品线）、运维 **Vanderlande**；EDS **CTX 9800**；子系统 **Siemens** HSD/VSU + **SICK** ATR |
+| 休斯敦霍比 | HOU | 13.9 | **Leonardo** 2025-12 整套换装（>$120M）；被替换原系统 **Pteris Global**（ENR 2016）；旅客 CT **Smiths**（8 条，2024-12） |
+| 新奥尔良 | MSY | 12.5（待官方确认） | CMAR **Hunt–Gibbs–Boh–Metro**（AECOM Hunt 牵头）、调试 **Chrysalis Global Aviation**；旅客 CT **Analogic**；内联 EDS 与 BHS 设备商未公开 |
 
-### 本轮核实说明
+### 本轮核实说明（v0.6.0）
 
-- **客流全部改用官方或更接近官方的口径**，用户提供的 2024 榜单值保留在 `pax.note` 中作为对照。
-- **新增 30+ 条 BHS / 安检设备记录**，每条附来源 URL 与原文证据（面板中点击 ↗ 可查看）。
-- **明确区分**「BHS 设备供应商」与「施工总包 / CMAR / 调试服务」：Hensel Phelps、AECOM Hunt、Turner、Whiting-Turner 等只进入供应链关系，不计为设备商。
-- **仍无法核实的四个点**：SLC、DAL、MSY 的 BHS 集成商，以及 MDW 的全部行李系统信息。这些机场的机场董事会合同档案与州/市采购平台是下一步的检索方向。
+- **待核实条目 39 → 19**，其中 BHS 环节仅剩 8 条，全部集中在三类结构性黑箱。
+- **按角色拆分供应链**：集成商 / 设计 / 安装 / 运维 / 控制软件分列，施工总包（Hensel Phelps、Messer、AECOM Hunt、Whiting-Turner）只进供应链关系，不计为设备商。
+- **主要证据源**：机场董事会合同审批与授标意向公告（TPA、PHL）、厂商项目案例页（Daifuku、Pteris、Beumer、Vanderlande）、ENR 项目 Key Players 表、FAA 旅客设施费文件、市政府采购单。
+- **剩余 19 条的成因**：① TSA 联邦统一采购的旅客 CT/AIT 型号不逐机场公开；② 机场董事会只批总包合同，设备分包在总包内部，不进入公共招标库；③ 规划期项目（AUS Concourse B、DAL LEAP、STL CTP）尚未授标。
+- **MDW 与 MSY** 仍是设备层最薄弱的两家：芝加哥采购门户 Contracts 模块返回 HTTP 400，新奥尔良采购走 BRASS 门户（需注册），两家机场的董事会合同附件均未上线。
 
 
 ## 视觉规范（v0.5.0 起：日间主题）

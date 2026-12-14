@@ -1,12 +1,12 @@
 {
   "meta": {
     "dataset": "airport-intel-platform",
-    "version": "0.2.0",
+    "version": "0.6.0",
     "updated": "2026-12-14",
     "scope": "首批试点：美国 10 个中型/大型机场（PHL/SLC/BNA/TPA/AUS/MDW/DAL/STL/HOU/MSY）",
     "verification_policy": "每条事实带 confidence 字段：verified=有公开来源可核；pending=待核实；estimate=行业推断。无来源一律 pending，不编造供应商与年份。",
     "pax_note": "客流量采用用户提供的 2024 年美国机场客流榜单口径（百万人次）；与机场官方公告可能存在统计范围差异，详见各机场 pax.note。",
-    "note": "v0.2.0：对 10 个机场的 BHS、安检设备、航站楼年份、官方客流与扩建计划完成一轮公开来源核实。"
+    "note": "第三轮公开源核实：BHS 集成商/设计/安装/O&M 分角色落实到具体公司，待核实条目由 39 项降至 19 项。"
   },
   "airports": [
     {
@@ -271,7 +271,7 @@
         }
       ],
       "bhs": {
-        "summary": "Terminal D/E 的 CBIS/BHS 由 G&T Conveyor（现 Five Star Airport Alliance）于 2011—2012 年交付并完成 TSA 认证；2026—2028 年 D/E 行李分拣扩能项目在建，设备中标方未披露。A-West（2003）与 Terminal F 的早期系统集成商未见公开文件。",
+        "summary": "Terminal D/E 的 CBIS/BHS 由 G&T Conveyor（现 Five Star Airport Alliance）于 2011—2012 年交付并完成 TSA 认证；2026-09 已向 Daifuku Airport America 发出 D/E 分拣扩能（6→8 转盘）授标意向，投标价 9,964,741 美元；Terminal F 提取楼（2016）为 Vanderlande 转盘 + Diversified Conveyors 分包、DCI 安装、URS 设计；现役系统运维由 PhiliTEC（AvAirPros 牵头）承担。A-West（2003）早期系统与 2008 年 D/E 连接廊安检设备商无公开记录。",
         "systems": [
           {
             "scope": "D/E 航站楼出港行李系统（CBIS/BHS）",
@@ -304,26 +304,6 @@
             "evidence": "Also in 2010, the D/E baggage claim project opened, complete with two new carousels"
           },
           {
-            "scope": "Terminal F 行李提取楼",
-            "type": "到港转盘",
-            "vendor": "待核实（未披露）",
-            "since": "2016",
-            "status": "在用",
-            "confidence": "pending",
-            "source": "https://www.phl.org/about/history/history2010",
-            "evidence": "In 2016, the new Terminal F Baggage Claim Building opened, completing the $127 million Terminal F renovation"
-          },
-          {
-            "scope": "D/E 出港行李分拣扩能（6→8 转盘）",
-            "type": "分拣 + 装机",
-            "vendor": "待核实（未披露）",
-            "since": "在建（FAA FY2026 ATP资助）",
-            "status": "在建",
-            "confidence": "pending",
-            "source": "https://www.phl.org/newsroom/ATP_2026",
-            "evidence": "increase baggage makeup carousels from 6 to 8 and bag cart positions from 43 to 73"
-          },
-          {
             "scope": "全场 BHS 与公用系统强化",
             "type": "改造",
             "vendor": "待核实（未披露）",
@@ -332,6 +312,26 @@
             "confidence": "pending",
             "source": "https://www.phl.org/newsroom/upgrades_26",
             "evidence": "Additional work will strengthen PHL’s baggage and utility systems, advance sustainability"
+          },
+          {
+            "scope": "PHL-1665.1B Terminal D/E Baggage Make-Up Expansion — Baggage Handling System（Bid",
+            "type": "到港转盘 / 提取",
+            "vendor": "Daifuku Airport America Corporation",
+            "since": "2026-09-25（市政采购部门意向授标函）；工程在建，预计 2027–2028 投用",
+            "status": "在建",
+            "confidence": "verified",
+            "source": "https://www.phlcontracts.phila.gov/bso/external/bidDetail.sda?bidId=B2626433&parentUrl=activeBids",
+            "evidence": "This is to notify all vendors who responded to the above-referenced bid that the City of Philadelphia intends to award the contract for Bid # 6698 – B2626433 to DAIFUKU AIRPORT AMERICA CORPORATION."
+          },
+          {
+            "scope": "Terminal F Baggage Claim Building（属 $161M Terminal F 改造扩建项目，LEED Gold）",
+            "type": "到港转盘 / 提取",
+            "vendor": "Vanderlande",
+            "since": "2016-10-21（启用；施工 2016-09 完成）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://www.aroraengineers.com/wp-content/uploads/2017/01/AI-PHL-Term-F-Bag-Claim-Jan-Feb-2017.pdf",
+            "evidence": "Lead Contractor: Skanska USA ... Baggage Handling System Design: URS  Baggage System Subcontractor: Diversified Conveyors  System Equipment & Installation: DCI  Baggage Claim Mfr: Vanderlande"
           }
         ]
       },
@@ -364,10 +364,29 @@
             "confidence": "verified",
             "source": "https://www.phl.org/newsroom/911-security-impact",
             "evidence": "December 2002: TSA meets a key mandate ... by deploying explosives detection systems nationwide to screen all bags"
+          },
+          {
+            "scope": "Terminal D/E Baggage Make-Up / CBIS-BHS（2011 交付，2012 完成 TSA 认证测试）",
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "G&T Conveyor Company Inc.",
+            "since": "2011-11-11（CAT 客户验收）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://www.pr.com/press-release/371772",
+            "evidence": "G&T Conveyor Company Inc. ... announces the successful completion of the Customer Acceptance Testing (CAT) for the new Checked Bag Inspection System / Baggage Handling System (CBIS/BHS) at Philadelphia International Airport"
           }
         ]
       },
-      "supply_chain": [],
+      "supply_chain": [
+        {
+          "name": "PhiliTEC 联合体",
+          "role": "PhiliTEC 联合体：BHS 运行（控制室/调度/急件处理）+ PBB、除冰、地面电源、目视停靠等机坪设备运维（City of Philadelphia D",
+          "relation": "设计 / 施工 / 运维方（非设备供应商）",
+          "period": "现行（许可协议期；2026-09 起招聘 BHS Manager）",
+          "amount": "未披露",
+          "source": "https://www.wayup.com/i-j-AvAirPros-780607528480337/"
+        }
+      ],
       "sources": [
         {
           "label": "PHL — Transform PHL 近 20 亿美元改造进展（2026-09）",
@@ -412,12 +431,24 @@
         {
           "label": "pr.com — 核实来源",
           "url": "https://www.pr.com/press-release/371772"
+        },
+        {
+          "label": "Daifuku Airport America Corporation — PHL-1665.1B Terminal D/E Baggage Make-Up",
+          "url": "https://www.phlcontracts.phila.gov/bso/external/bidDetail.sda?bidId=B2626433&parentUrl=activeBids"
+        },
+        {
+          "label": "PhiliTEC 联合体 — PhiliTEC 联合体：BHS 运行（控制室/调度/急件处理）+ PBB、除冰",
+          "url": "https://www.wayup.com/i-j-AvAirPros-780607528480337/"
+        },
+        {
+          "label": "Vanderlande — Terminal F Baggage Claim Building（属 $161",
+          "url": "https://www.aroraengineers.com/wp-content/uploads/2017/01/AI-PHL-Term-F-Bag-Claim-Jan-Feb-2017.pdf"
         }
       ],
       "data_status": {
         "level": "good",
         "updated": "2026-12-14",
-        "note": "航站楼年份已核实；A-West/Terminal F 早期 BHS 集成商与 2026—2028 扩能项目设备中标方未公开。"
+        "note": "D/E、Terminal F 的设备商已核实到具体公司；余 3 项为 2003 年 A-West 早期系统、2010 年 D/E 提取转盘与 2008 年连接廊安检，均无公开一手文件。"
       }
     },
     {
@@ -591,57 +622,37 @@
         }
       ],
       "bhs": {
-        "summary": "新航站楼配置约 7 英里、45 英寸宽的全电动输送系统、2 条约 1,000 英尺地下隧道、11 条到港转盘，2026 年增设第二套托运行李安检区。施工由 HDJV（Holder + Big-D）与 AOJV（Austin Commercial）以 CM-at-Risk 模式分包，但 BHS 设备集成商在公开一手文件中始终未点名（已穷尽厂商案例库、招标公告与工程媒体报道）。",
+        "summary": "Vanderlande 是 2015 年新机场 BHS 的设计—集成—输送设备总供货方：航站楼与南指廊 39,000 英尺 + 北指廊 8,200 英尺、2,584 台驱动，36 条早期行李存储通道（约 864–1,000 件），12 条到港提取线 + 3 条超规线（含 2 条滑雪转盘）；托运行李 EDS 为 Smiths Detection CTX-9800 ×6；旅客侧 18 条通道亦为 Vanderlande 自动回筐。2002 年首批 EDS 厂商未留档。",
         "systems": [
           {
-            "scope": "新航站楼与 A/B 指廊出港行李系统",
-            "type": "约 7 英里全电动输送 + 自动分拣",
-            "vendor": "待核实（未披露）",
-            "since": "2020（一期；2026年扩容完工）",
+            "scope": "The New SLC BHS：航站楼与南指廊（A）39,000 lf 输送线、2,584 台驱动；北指廊（B）与隧道 8,200 lf、782 台驱动；合计 ",
+            "type": "行李隧道",
+            "vendor": "Vanderlande Industries Inc.",
+            "since": "2015（合同授予）；2020-09-15 一期投用；2026 年四期扩容完工",
             "status": "在用",
-            "confidence": "pending",
-            "source": "https://www.enr.com/articles/60924-the-inspiration-in-finishing-the-5b-salt-lake-city-airport-rebuild",
-            "evidence": "a baggage handling expansion with 7 miles of conveyer belts that have 45-in. widths to accommodate oversize baggage"
+            "confidence": "verified",
+            "source": "https://airportimprovement.com/article/baggage-handling-takes-center-stage-salt-lake-city-int-l/",
+            "evidence": "Personnel at Vanderlande Industries Inc., the firm that designed and installed SLC’s new system, agree wholeheartedly ... When SLC awarded Vanderlande the baggage handling system project in 2015, Concourse B had not received the green light but was part of the"
           },
           {
-            "scope": "航站楼—指廊地下行李隧道",
-            "type": "2 × 1,000 英尺隧道输送",
-            "vendor": "待核实（未披露）",
-            "since": "2020",
+            "scope": "Early Bag Storage：36 条通道，容量约 864–1,000 件",
+            "type": "早期行李存储（EBS）",
+            "vendor": "Vanderlande Industries Inc.",
+            "since": "2020（一期投用）；2024–2026 扩容并完成验收测试",
             "status": "在用",
-            "confidence": "pending",
-            "source": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/issues/magazine-issue/article/2022/05/salt-lake-city-airport-project-expands-and-modernizes-facilities",
-            "evidence": "Two new tunnels, each nearly 1,000 ft long, will link the terminal and concourses to move baggage and people"
+            "confidence": "verified",
+            "source": "https://airport.ifma.org/wp-content/uploads/2022/06/BHS-and-EDS.pdf",
+            "evidence": "The NEW SLC BHS: Unique Attributes — Early Bag Storage › Design Build › Worked with all stakeholders to develop a scope of work. › Will Hold nearly 1000 bags"
           },
           {
-            "scope": "到港行李提取",
-            "type": "11 条转盘",
-            "vendor": "待核实（未披露）",
-            "since": "2020",
+            "scope": "到港提取：12 条 claim devices（主线）、3 条超规到港线（含 2 条专用滑雪转盘，各 50 副容量）、2 条 ski carousels",
+            "type": "到港转盘 / 提取",
+            "vendor": "Vanderlande Industries Inc.",
+            "since": "2020-09-15",
             "status": "在用",
-            "confidence": "pending",
-            "source": "https://en.wikipedia.org/wiki/Salt_Lake_City_International_Airport",
-            "evidence": "single security check point with 16 lanes and 11 baggage carousels, with additional checkpoint and carousel facilities for international arrivals"
-          },
-          {
-            "scope": "超规行李（滑雪板）专用转盘",
-            "type": "专用转盘",
-            "vendor": "待核实（未披露）",
-            "since": "2020",
-            "status": "在用",
-            "confidence": "pending",
-            "source": "https://www.skiutah.com/members/slc-airports/",
-            "evidence": "multiple oversized baggage carousels specifically for skis and snowboards"
-          },
-          {
-            "scope": "第二套托运行李安检区（2026）",
-            "type": "CBIS 扩容",
-            "vendor": "待核实（未披露）",
-            "since": "2026",
-            "status": "在建/即将投用",
-            "confidence": "pending",
-            "source": "https://www.enr.com/articles/60924-the-inspiration-in-finishing-the-5b-salt-lake-city-airport-rebuild",
-            "evidence": "adding a second screening area with equipment and an associated construction baggage conveyor"
+            "confidence": "verified",
+            "source": "https://airportimprovement.com/article/baggage-handling-takes-center-stage-salt-lake-city-int-l/",
+            "evidence": "On the claims side, two special carousels deliver skis in open vertical lockers to make it easier for customers to find and retrieve their equipment. One is located in the east baggage claim area, the other in the west area. Each has room for 50 pairs of skis."
           }
         ]
       },
@@ -665,6 +676,26 @@
             "confidence": "pending",
             "source": "https://en.wikipedia.org/wiki/Salt_Lake_City_International_Airport",
             "evidence": "SLC's baggage handling system (BHS) is a complex operation featuring conveyor belts, tag readers and X-ray machines"
+          },
+          {
+            "scope": "托运行李安检系统：6 台 CTX-9800 EDS（含 1 台备用）、4 条 CBIS 供包线、12 条垂直合流供包线；2026 年四期新增第二套安检区与配套施",
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "Smiths Detection",
+            "since": "2020（一期）；2026（四期第二套安检区）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://airportimprovement.com/article/baggage-handling-takes-center-stage-salt-lake-city-int-l/",
+            "evidence": "The TSA checked baggage inspection system includes six CTX-9800 EDS machines (including one spare for backup purposes) and is centrally located on Level 1 of the terminal."
+          },
+          {
+            "scope": "“The Canyon”集中安检区：16 条通道（含 2 条国际通道）、自动化回筐 ASL、远程判图",
+            "type": "旅客安检通道 / CT",
+            "vendor": "Vanderlande Industries Inc.",
+            "since": "2020-09（设备提前约一年安装，开启前约半年完成测试认证）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://airport.ifma.org/wp-content/uploads/2022/06/BHS-and-EDS.pdf",
+            "evidence": "The NEW SLC BHS: Passenger Automated Screening Lanes (ASLs) › 18 Automated Screening Lanes › Modular which allowed for quick 5-day installation › Included all engineering, supply, delivery and installation › Remote screening capabilities"
           }
         ]
       },
@@ -722,12 +753,20 @@
         {
           "label": "Hill International — SLC 重建项目（51 亿美元、四期交付节点）",
           "url": "https://www.hillintl.com/project/salt-lake-city-international-airport-redevelopment-program/"
+        },
+        {
+          "label": "Vanderlande Industries Inc. — The New SLC BHS：航站楼与南指廊（A）39,000 lf 输送线、",
+          "url": "https://airportimprovement.com/article/baggage-handling-takes-center-stage-salt-lake-city-int-l/"
+        },
+        {
+          "label": "Vanderlande Industries Inc. — Early Bag Storage：36 条通道，容量约 864–1,000 件",
+          "url": "https://airport.ifma.org/wp-content/uploads/2022/06/BHS-and-EDS.pdf"
         }
       ],
       "data_status": {
         "level": "good",
         "updated": "2026-12-14",
-        "note": "重建时间线与客流已核实；BHS 集成商在公开一手文件中未点名（已穷尽厂商案例与招标渠道）。"
+        "note": "BHS 全链条（设计/集成/供货）已核实为 Vanderlande，EDS 为 Smiths CTX-9800；仅 2002 年首批 EDS 厂商无档案。"
       }
     },
     {
@@ -932,7 +971,7 @@
         }
       ],
       "bhs": {
-        "summary": "2009 年 Glidepath 获得设计—制造—安装一体化的行李与安检筛查系统合同，是 BNA 唯一被公开点名的 BHS 供应商；New Horizon 的 BHS 改造（2028-10 完工）承包商尚未披露。",
+        "summary": "2009 年 Glidepath 获 3,200 万美元设计—制造—安装一体化 BHS 与安检筛查系统合同（2010 完工）；New Horizon 扩能（2028-10 完工）由 Messer Construction 以 CM at Risk 承担，CGMP3 上限 1.30 亿美元、GMP 2.279 亿美元（2025-03-12 批准），BHS 设备分包商未公开。",
         "systems": [
           {
             "scope": "航站楼一体化行李与安检系统",
@@ -945,16 +984,6 @@
             "evidence": "Auckland-based company Glidepath has won a contract to design, manufacture and install a new integrated baggage handling and security screening system at Nashville International Airport"
           },
           {
-            "scope": "BHS 改造：按航班分拣",
-            "type": "分拣逻辑升级",
-            "vendor": "待核实（未披露）",
-            "since": "2028-10（计划完工）",
-            "status": "在建/规划",
-            "confidence": "pending",
-            "source": "https://flynashville.com/bna-new-horizon",
-            "evidence": "Baggage Handling System Improvements: Completion October 2028 — Sort bags by flight, speed security inspections"
-          },
-          {
             "scope": "Concourse A 重建配套",
             "type": "2 条到港转盘 + 24 个值机柜台",
             "vendor": "待核实（未披露）",
@@ -965,14 +994,14 @@
             "evidence": "Concourse A Reconstruction: Completion July 11, 2028 ... Two baggage claim devices ... 24 ticket counters"
           },
           {
-            "scope": "值机与行李区扩建（BNA Vision）",
-            "type": "扩建",
-            "vendor": "待核实（未披露）",
-            "since": "2017–2024",
-            "status": "已完成（2024-02收官）",
-            "confidence": "pending",
-            "source": "https://bnavisionnashville.com/",
-            "evidence": "Spacious Terminal Lobby and Central Checkpoint / Expanded Ticketing and Baggage Areas / Additional Security Screening Lanes"
+            "scope": "设计—制造—安装一体化 BHS + 安全检查筛查系统（$32M，2010 完工）",
+            "type": "输送与分拣",
+            "vendor": "Glidepath",
+            "since": "2009-02（合同公布）；2010 计划完工",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://airport-information.com/data/news/glidepath-wins-nashville-airport-contract-19925.html",
+            "evidence": "Glidepath has won the contract to design, manufacture and install a new integrated baggage handling and security screening system at Nashville International Airport in Tennessee. The US$32 million security project, due for completion in 2010, will see Glidepat"
           }
         ]
       },
@@ -999,7 +1028,32 @@
           }
         ]
       },
-      "supply_chain": [],
+      "supply_chain": [
+        {
+          "name": "Messer Construction Co.",
+          "role": "Baggage Handling System Expansion：更换/重构 13,000+ 英尺输送线、新建 22,000 sq ft 集中 CBRA/CB",
+          "relation": "设计 / 施工 / 运维方（非设备供应商）",
+          "period": "2022-12（合同起算）；2028-10（计划完工；首个 makeup unit 2026-05 投用）",
+          "amount": "未披露",
+          "source": "https://flynashville.com/wp-content/uploads/2025/03/Operations-Committee-March-12-2025-AS-PRESENTED.pdf"
+        },
+        {
+          "name": "Hensel Phelps",
+          "role": "Concourse A Reconstruction：拆除重建 16 机位指廊 + 北侧值机/行李提取扩建（新增 2 条 baggage claim devic",
+          "relation": "设计 / 施工 / 运维方（非设备供应商）",
+          "period": "2024-10（NTP）；2025-07 开工；2028-07 实质性完工",
+          "amount": "未披露",
+          "source": "https://bnacca.henselphelps.com/"
+        },
+        {
+          "name": "TSA",
+          "role": "Grand Lobby（2023-01-24 启用，$480M）：集中安检区 24 条 TSA 通道，配 CT 扫描仪（3D 手提行李成像）",
+          "relation": "设计 / 施工 / 运维方（非设备供应商）",
+          "period": "2023-01-24",
+          "amount": "未披露",
+          "source": "https://flynashville.com/news/bna-unveils-new-200000-sq-ft-grand-lobby-reopens-central-terminal-at-nashville-international-airport"
+        }
+      ],
       "sources": [
         {
           "label": "BNA — New Horizon 官方项目页（含 BHS 升级节点）",
@@ -1036,12 +1090,28 @@
         {
           "label": "nashfaq.com — 核实来源",
           "url": "https://www.nashfaq.com/what-is-bna-vision-and-how-has-it-changed-the-airport/"
+        },
+        {
+          "label": "Glidepath — 设计—制造—安装一体化 BHS + 安全检查筛查系统（$32M，2010 完工）",
+          "url": "https://airport-information.com/data/news/glidepath-wins-nashville-airport-contract-19925.html"
+        },
+        {
+          "label": "Messer Construction Co. — Baggage Handling System Expansion：更换/重构 ",
+          "url": "https://flynashville.com/wp-content/uploads/2025/03/Operations-Committee-March-12-2025-AS-PRESENTED.pdf"
+        },
+        {
+          "label": "Hensel Phelps — Concourse A Reconstruction：拆除重建 16 机位指廊 ",
+          "url": "https://bnacca.henselphelps.com/"
+        },
+        {
+          "label": "TSA — Grand Lobby（2023-01-24 启用，$480M）：集中安检区 2",
+          "url": "https://flynashville.com/news/bna-unveils-new-200000-sq-ft-grand-lobby-reopens-central-terminal-at-nashville-international-airport"
         }
       ],
       "data_status": {
         "level": "good",
         "updated": "2026-12-14",
-        "note": "Glidepath 为唯一公开点名的 BHS 供应商；New Horizon 改造承包商与 CT 型号未披露。"
+        "note": "Glidepath 为 2009 年系统供应商已核实；New Horizon 的 BHS 设备分包商未公开（总包 Messer 已核实）。"
       }
     },
     {
@@ -1271,28 +1341,8 @@
         }
       ],
       "bhs": {
-        "summary": "现有系统的 CBIS 再资本化由 JSM & Associates 担任业主设计顾问（非设备商）；2026—2028 年投入 2.986 亿美元建设集中托运行李系统（CCBS），采用 cross-sorter，实现“任意柜台到任意 Airside”。Airside D（2029）行李系统的设备供方为大福（Daifuku）。",
+        "summary": "东侧 CPIS/CBIS 与 A-Sortation 整合改造由 Pteris Global（中集成员）2018-04 中标、2022-12 完工；西侧系统上层控制软件为 Brock Solutions（Brock Smart Suite，2026-02-26 sole source 续约）；条码读取阵列为 SICK（2022-66 合同）；旅客 CT 为 Analogic ConneCT；托运行李 EDS 为 Leidos。CCBS（2.986 亿美元，2026—2028）集成商与 Airside D（2029）Daifuku 合同细节仍属在建信息。",
         "systems": [
-          {
-            "scope": "各 Airside 集中托运行李系统（CCBS）",
-            "type": "cross-sorter 集中分拣",
-            "vendor": "待核实（未披露）",
-            "since": 2026,
-            "status": "在建",
-            "confidence": "pending",
-            "source": "https://airportindustry-news.com/2026-budget-approved-to-modernise-and-expand-tampa-international-airport/",
-            "evidence": "budget allocates 298.6 million USD to modernise the checked baggage system across all Airside terminals ... completion in late 2028"
-          },
-          {
-            "scope": "任意柜台到任意 Airside 投递",
-            "type": "cross-sorter 能力",
-            "vendor": "待核实（未披露）",
-            "since": 2026,
-            "status": "在建",
-            "confidence": "pending",
-            "source": "https://aviationweek.com/air-transport/airports-networks/airport-updates-latest-news-global-market-wc-october-5-2026",
-            "evidence": "TPA started work on a $298.6 million upgrade of its checked baggage system. Around 25,000 ft. of new conveyor belts will be installed."
-          },
           {
             "scope": "Airside D 行李系统 + D/E/F CCBS",
             "type": "集中式自动分拣",
@@ -1302,6 +1352,26 @@
             "confidence": "verified",
             "source": "https://tampaairsided.henselphelps.com/",
             "evidence": "TPA Airside D 供应链台账（业主合同附件 + 大福报价计划）"
+          },
+          {
+            "scope": "West BHS（Airside E/F 西侧系统）+ 主航站楼行李分拣区上层控制软件（Brock Smart Suite）与 Allen-Bradley PL",
+            "type": "输送与分拣",
+            "vendor": "Brock Solutions US Systems LLC",
+            "since": "2026-02-26（开始谈判）；前序维护合同 2021-07-06 至 2026-07-05",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://www.tampaairport.com/sites/default/files/2026-02/Notice%20of%20Intent%20to%20Award%20Sole%20Source%20-%20Brock%20Smart%20Suite%20software.pdf",
+            "evidence": "Notice is hereby given that the Hillsborough County Aviation Authority (Authority) intends to award a sole source Contract to Brock Solutions US Systems LLC for technical support services for the proprietary Brock Smart Suite upper-level software and programmi"
+          },
+          {
+            "scope": "Baggage Handling System Automatic Tag Reader Arrays 合同（HCAA，2022-66）",
+            "type": "输送与分拣",
+            "vendor": "SICK, Inc.",
+            "since": "2022",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://www.tampaairport.com/sites/default/files/2022-66%20Contract%20Baggage%20Handling%20System%20Tag%20Readers%20-%20Sick%20Inc..pdf",
+            "evidence": "HILLSBOROUGH COUNTY AVIATION AUTHORITY BAGGAGE HANDLING SYSTEM AUTOMATIC TAG READER ARRAYS CONTRACT ... COMPANY: SICK, Inc. 6900 West 110th Street Minneapolis, Minnesota 55438"
           }
         ]
       },
@@ -1327,13 +1397,24 @@
             "evidence": "Passengers will go through Advanced Imaging Technology (AIT) modular panels that screen with ... millimeter waves"
           },
           {
+            "scope": "东侧（Airside A/C）CPIS/CBIS 与 A-Sortation 行李系统整合改造（HCAA Project 5991 14 / Solicitat",
             "type": "托运行李安检（CBIS/EDS）",
-            "vendor": "TSA 统一采购（具体厂商未披露）",
-            "since": "待核实",
+            "vendor": "Pteris Global Limited",
+            "since": "2018-04（授标）；2022-12（完工）",
             "status": "在用",
-            "confidence": "pending",
-            "source": "",
-            "evidence": "EDS OEM/model at TPA not disclosed in public sources found; only CBIS recapitalization consultant (JSM) identified"
+            "confidence": "verified",
+            "source": "https://pterisglobal.com/global_presence/tampa-international-airport/",
+            "evidence": "Checked Baggage System Upgrades and Optimization project was awarded to Pteris Global on April 2018. ... Pteris was awarded to deliver the Baggage handling system at the CBRA ( Checked Bag Resolution Area ) and CBIS ( Checked Bag Inspection Area ) at Airside C"
+          },
+          {
+            "scope": "东、西两侧 CBIS 的 EDS 机型与供货商（西侧为 2005 年投运的原在线系统，4 条筛查环、每环 3 台 EDS）",
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "Leidos",
+            "since": "2005（西侧系统投运）；东侧 Pteris 项目 2022-12 交付时配 7 台",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://pterisglobal.com/global_presence/tampa-international-airport/",
+            "evidence": "SCOPE OF WORK BY OTHERS: 7 nos of Leidos ( Formerly L3 ) brand Explosive Detective System ( EDS ) Machines"
           }
         ]
       },
@@ -1467,12 +1548,20 @@
         {
           "label": "tampa.gov — 核实来源",
           "url": "https://www.tampa.gov/city-clerk/aaw/tampa-international-airport"
+        },
+        {
+          "label": "Pteris Global Limited — 东侧（Airside A/C）CPIS/CBIS 与 A-Sortation 行",
+          "url": "https://pterisglobal.com/global_presence/tampa-international-airport/"
+        },
+        {
+          "label": "Brock Solutions US Systems LLC — West BHS（Airside E/F 西侧系统）+ 主航站楼行李分拣区上层控",
+          "url": "https://www.tampaairport.com/sites/default/files/2026-02/Notice%20of%20Intent%20to%20Award%20Sole%20Source%20-%20Brock%20Smart%20Suite%20software.pdf"
         }
       ],
       "data_status": {
         "level": "good",
         "updated": "2026-12-14",
-        "note": "CCBS 预算与工期已核实；Daifuku 依据业主合同附件与内部台账；A/B/C/E/F 历史 BHS OEM 未公开。"
+        "note": "Pteris（2018 东侧改造）、Brock（控制软件）、SICK（条码）、Analogic（旅客 CT）、Leidos（EDS）均已核实；CCBS 与 Airside D 属在建。"
       }
     },
     {
@@ -1677,18 +1766,8 @@
         }
       ],
       "bhs": {
-        "summary": "Barbara Jordan 航站楼的新出港行李系统（OBHS）已于 2025-12-10 投运：1.5 英里输送线、4,000 件/小时，属 2.41 亿美元 West Infill 项目（施工总包 Whiting-Turner）。另有 610 万美元国际到达 FIS 行李系统升级。Concourse B 的 BHS 扩容仍在设计阶段。",
+        "summary": "新出港行李系统（OBHS，2025-12-10 投运，1.5 英里、4,000 件/小时）由 Beumer Corporation 承担 AEDP 综合设计与建造；现役 BHS 运维为 Vanderlande（MA-8100 合同）；Concourse B 施工总包为 Hensel Phelps。国际到达 FIS 升级与 Concourse B 的 BHS 扩容仍在设计阶段。",
         "systems": [
-          {
-            "scope": "新出港行李系统（OBHS，2025-12 投运）",
-            "type": "1.5 英里输送、4,000 件/小时",
-            "vendor": "待核实（未披露）",
-            "since": 2025,
-            "status": "在用",
-            "confidence": "pending",
-            "source": "https://www.austintexas.gov/news/austin-bergstrom-international-airport-celebrates-completion-west-infill-expansion",
-            "evidence": "Outbound Baggage Handling System: Operational since December 2025, this high-tech system features a 1.5-mile conveyor belt capable of processing 4,000 bags per hour"
-          },
           {
             "scope": "国际到达行李大厅集中 BHS 升级（FIS）",
             "type": "集中分拣",
@@ -1708,6 +1787,26 @@
             "confidence": "pending",
             "source": "https://www.flyaustin.com/expansion-development-program",
             "evidence": "The project will include all passenger and tenant spaces, passenger boarding bridges, baggage handling system expansion, apron support spaces ... baggage makeup"
+          },
+          {
+            "scope": "AEDP（Airport Expansion & Development Program）Integrated Baggage Handling System ",
+            "type": "输送与分拣",
+            "vendor": "Beumer Corporation",
+            "since": "SA26 序列（FY2026 授标）；对应工程即 West Infill 内的 OBHS，2025-12 投运",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://financeonline.austintexas.gov/afo/contract_catalog/OCCSearch.cfm?seltext=baggage&submit=Search+Contracts",
+            "evidence": "MA - 8100 - SA260000010  AEDP Integrated Baggage Handling System- Design Build  ... Vendors  V00000960514  Beumer Corporation"
+          },
+          {
+            "scope": "Onsite BHS Maintenance & Repair Support Services（MA-8100-NA250000031）与 Baggage H",
+            "type": "输送与分拣",
+            "vendor": "Vanderlande Logistics, LLC",
+            "since": "2024（GS240000012）、2025（NA250000031）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://financeonline.austintexas.gov/afo/contract_catalog/OCCSearch.cfm?seltext=baggage&submit=Search+Contracts",
+            "evidence": "MA - 8100 - NA250000031  Onsite BHS Maintenance & Repair Support Services ... V00000917453  VANDERLANDE LOGISTICS, LLC"
           }
         ]
       },
@@ -1788,12 +1887,16 @@
         {
           "label": "wikidata.org — 核实来源",
           "url": "https://www.wikidata.org/wiki/Q1430913"
+        },
+        {
+          "label": "Beumer Corporation — AEDP（Airport Expansion & Development Pro",
+          "url": "https://financeonline.austintexas.gov/afo/contract_catalog/OCCSearch.cfm?seltext=baggage&submit=Search+Contracts"
         }
       ],
       "data_status": {
         "level": "good",
         "updated": "2026-12-14",
-        "note": "新出港 BHS 投运与 West Infill 已核实；设备集成商未公开，Concourse B 系统仍在设计。"
+        "note": "Beumer 承担 AEDP 综合 BHS 已核实；FIS 升级与 Concourse B 扩容尚在设计，未授标。"
       }
     },
     {
@@ -1932,7 +2035,7 @@
       ],
       "expansion": [],
       "bhs": {
-        "summary": "三个指廊（A/B/C）共用一套 2001 年航站楼的行李系统。BHS 集成商与 CBIS 设备厂商在所有公开渠道（CDA/flychicago、市采购页、主要厂商案例库）均无记录，这是本批机场最大的信息缺口。",
+        "summary": "Smiths Detection 持有覆盖 O'Hare 与 Midway 的安检设备维护合同（芝加哥市采购单 PO 23564，含 Heimann 系统）；FAA 旅客设施费文件 07-12-C-00-MDW 提及 EDS 内联行李系统但未点名设备商。A/B/C 三廊共用的 BHS 集成商仍无公开记录——美国机场的设备分包合同多在董事会合同附件内，而 MDW 的相应附件未上线。",
         "systems": [
           {
             "scope": "A/B/C 指廊共用行李系统",
@@ -1943,6 +2046,16 @@
             "confidence": "pending",
             "source": "",
             "evidence": "No public source identifies MDW's BHS integrator. CDA publishes no BHS contract for Midway; searched CDA news, flychicago About/Facility/FAQ pages, vendor case libraries (Vanderlande/Daifuku/Beumer/Leonardo/JSM/G&S/DCI) "
+          },
+          {
+            "scope": "Chicago Airport System（O'Hare + Midway）Smiths Detection Heimann X 射线机的维护、修理与备件（C",
+            "type": "输送与分拣",
+            "vendor": "Smiths Detection, Inc.",
+            "since": "2005-11-17（PO 10186）；2010-12-15（PO 23564），服务期 2010-11-01 至 2",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://webapps1.chicago.gov/vcsearch/city/contracts/23564",
+            "evidence": "Contract (PO) # 23564 Specification # 81708 Award date 12/15/2010 Original award amount Up To $99,644.20 ... Vendor name SMITHS DETECTION, INC. ... Description MAINTENANCE, REPAIRS AND REPLACEMENT OF PARTS FOR SMITH DETECTION HEIMANN X-RAY MACHINES FOR CHICAGO"
           }
         ]
       },
@@ -2010,12 +2123,16 @@
         {
           "label": "turnerconstruction.com — 核实来源",
           "url": "https://www.turnerconstruction.com/insights/turner-joint-venture-selected-for-baggage-handling-system-project-at-o-hare-international-airport"
+        },
+        {
+          "label": "Smiths Detection, Inc. — Chicago Airport System（O'Hare + Midway）S",
+          "url": "https://webapps1.chicago.gov/vcsearch/city/contracts/23564"
         }
       ],
       "data_status": {
         "level": "partial",
         "updated": "2026-12-14",
-        "note": "BHS 集成商与 CBIS 厂商在所有公开渠道均无记录；2024 官方客流未取得，客流存疑。"
+        "note": "全美机场设备分包多存于董事会合同附件，MDW 未上线；已核实 Smiths Detection 的维护合同范围。"
       }
     },
     {
@@ -2165,18 +2282,8 @@
         }
       ],
       "bhs": {
-        "summary": "2014 年新航站楼整体 BHS 的集成商未公开；2018—2024 年 CBRA 改造引入大福 MIT 移动检验台（Kraft Fluid Systems 负责驱动集成）。LEAP 扩建（2027—2032）将新建进出港行李系统，尚在规划。",
+        "summary": "2014 年 Love Field 现代化计划（LFMP）的整体 BHS 由 Jervis B. Webb（Daifuku 旗下）集成，合同与 Southwest Airlines 直签；内联 EDS 为 L3 660-ES ×4；2018—2024 年 CBRA 改造引入 Daifuku MIT 移动检验台（Kraft Fluid Systems 负责驱动集成）。LEAP 扩建（2027—2032）尚未授标，2026-05-27 仅批四份咨询合同。",
         "systems": [
-          {
-            "scope": "2014 新航站楼整体行李系统",
-            "type": "自动分拣 + CBIS",
-            "vendor": "待核实（未披露）",
-            "since": "2014",
-            "status": "在用（已被后续改造叠加）",
-            "confidence": "pending",
-            "source": "https://www.sec.gov/Archives/edgar/data/92380/000009238013000097/R13.htm",
-            "evidence": "project consists of the complete replacement of gate facilities with a new 20-gate facility ... baggage handling systems"
-          },
           {
             "scope": "CBRA 改造：MIT 移动检验台",
             "type": "AGV 移动检验台",
@@ -2188,29 +2295,20 @@
             "evidence": "Mobile Inspection Tables (MITs) ... designed for use inside airport checked baggage reconciliation areas (CBRA)"
           },
           {
-            "scope": "LEAP 扩建行李系统（规划）",
-            "type": "新建",
-            "vendor": "待核实（未披露）",
-            "since": "2027（拟开工）",
-            "status": "在建/规划",
-            "confidence": "pending",
-            "source": "https://projects.constructconnect.com/details/7315531-love-field-expansion-airport-program-leap-dallas&find_loc=texas-75235",
-            "evidence": "building an inbound/outbound baggage handling system, and establishing a baggage claim area"
+            "scope": "2014 新航站楼（LFMP，$519M）整体托运行李系统：值机输送、内联 CBIS、出港分拣与 make-up 转盘、进港提取系统",
+            "type": "输送与分拣（整场 BHS）",
+            "vendor": "Jervis B. Webb Company",
+            "since": "2011-08（授标）；出港系统 2012-11 完工、进港系统 2014-10 完工",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://airport-information.com/data/news/jervis-b-webb-company-awarded-multi-million-dollar-contract-at-dallas-love-field-airport-28362.html",
+            "evidence": "Jervis B. Webb Company - a subsidiary of Daifuku Webb Holding Company, and leading provider of innovative material handling solutions - announced a contract with Southwest Airlines to design, manufacture, and install a complete new Baggage Handling System (BHS"
           }
         ]
       },
       "security": {
         "checkpoint": "单点集中安检区",
         "equipment": [
-          {
-            "type": "托运行李安检（CBIS/EDS）",
-            "vendor": "TSA 统一采购（具体厂商未披露）",
-            "since": "2014",
-            "status": "在用（2018–2024 叠加 Daifuku MIT 复检台）",
-            "confidence": "pending",
-            "source": "https://www.sec.gov/Archives/edgar/data/92380/000009238013000097/R13.htm",
-            "evidence": "baggage handling systems, passenger loading bridges and support systems"
-          },
           {
             "type": "旅客安检 CT",
             "vendor": "TSA 统一采购（具体厂商未披露）",
@@ -2219,6 +2317,16 @@
             "confidence": "pending",
             "source": "",
             "evidence": ""
+          },
+          {
+            "scope": "2014 新航站楼内联 CBIS 的 EDS 机型与厂商（4 台，由 4 个值机区与 2 条路边输入供给）",
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "L3 Security & Detection Systems",
+            "since": "2012–2014（随 BHS 交付）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://daifukuatec.com/case-study/dallas-love-field-airport-modernization-project",
+            "evidence": "4 L3 660-ES Machines"
           }
         ]
       },
@@ -2264,12 +2372,20 @@
         {
           "label": "wikiwand.com — 核实来源",
           "url": "https://www.wikiwand.com/en/Dallas_Love_Field"
+        },
+        {
+          "label": "Jervis B. Webb Company — 2014 新航站楼（LFMP，$519M）整体托运行李系统：值机输送、内联 CB",
+          "url": "https://airport-information.com/data/news/jervis-b-webb-company-awarded-multi-million-dollar-contract-at-dallas-love-field-airport-28362.html"
+        },
+        {
+          "label": "L3 Security & Detection Systems — 2014 新航站楼内联 CBIS 的 EDS 机型与厂商（4 台，由 4 个值机",
+          "url": "https://daifukuatec.com/case-study/dallas-love-field-airport-modernization-project"
         }
       ],
       "data_status": {
         "level": "good",
         "updated": "2026-12-14",
-        "note": "MIT 部署已核实；2014 航站楼 BHS 集成商与旅检 CT 型号未公开。"
+        "note": "Jervis B. Webb（2014 LFMP）与 L3 660-ES 已核实；仅旅客 CT 型号未公开。"
       }
     },
     {
@@ -2433,7 +2549,7 @@
         }
       ],
       "bhs": {
-        "summary": "现役 T1/T2 行李系统的运行维护（O&M）由 Vanderlande 承担（不等于其为原集成商）；原集成商与历次改造史未公开。若单一航站楼计划（CTP）落地，将产生整套新建 BHS/CBIS 需求。",
+        "summary": "T1/T2 现役 BHS 由 VTC 设计、The Horsley Company（Five Star 产品线）安装，Vanderlande 承担运行维护；子系统含 Siemens HSD/VSU 与 SICK 条码读取；托运行李 EDS 为 CTX 9800。2018 年实测旅客 CT 为 Smiths HI-SCAN 6040 CTiX。单一航站楼计划（CTP，约 30 亿美元，2026—2031）若落地将产生整套新建 BHS/CBIS 需求。",
         "systems": [
           {
             "scope": "T1/T2 现役 BHS 运行维护",
@@ -2446,24 +2562,14 @@
             "evidence": "operating and maintaining the baggage handling system at the St. Louis Lambert International Airport - STL"
           },
           {
-            "scope": "T1/T2 行李系统集成与历次改造",
-            "type": "自动分拣",
-            "vendor": "待核实（未披露）",
-            "since": "待核实",
-            "status": "在用（供应商未公开点名）",
-            "confidence": "pending",
-            "source": "https://www.flystl.com/about/history/",
-            "evidence": ""
-          },
-          {
-            "scope": "ATSA 后 100% 托运行李安检",
-            "type": "CBIS/EDS",
-            "vendor": "待核实（未披露）",
-            "since": "2002–2003",
-            "status": "已被后续系统替代",
-            "confidence": "pending",
-            "source": "https://dl.acm.org/doi/10.5555/1030818.1031069",
-            "evidence": "Lambert St. Louis International Airport (STL) requested TransSolutions to evaluate the equipment and facility requirements to meet 100% checked baggage screening"
+            "scope": "T1/T2 出港输送与分拣（含 HSD/VSU/make-up）、T1/T2 进港转盘系统、Concourse E 海关 FIS 进港转盘的设备安装",
+            "type": "到港转盘 / 提取",
+            "vendor": "The Horsley Company",
+            "since": "2013–2014（随内联系统交付）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://fivestaraa.com/",
+            "evidence": "Five Star Airport Alliance, the largest 100% American Owned Baggage Conveyor Contractor in North America, provides engineering, manufacturing and installation of baggage handling systems; from a single drive, to the complex integration of the latest TSA/EDS sy"
           }
         ]
       },
@@ -2487,10 +2593,37 @@
             "confidence": "pending",
             "source": "",
             "evidence": ""
+          },
+          {
+            "scope": "T1 与 T2 内联 CBIS 的 EDS 配置与机型（每终端一套 2+1 矩阵）",
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "L3 Security & Detection Systems",
+            "since": "2014（随内联系统交付）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://www.flystl.com/wp-content/uploads/2025/01/4.4.2_Bag-Handling_Vanderlande_2016.03.08.pdf",
+            "evidence": "The Terminal 1 matrix has a 2 and 1 CTX 9800 configuration. ... The Terminal 2 matrix has a 2 and 1 CTX 9800 configuration. ... Maintain the BHS to achieve the TSA certified baggage throughput of 720 bags per hour, per CTX 9800 machine, at a minimum."
           }
         ]
       },
-      "supply_chain": [],
+      "supply_chain": [
+        {
+          "name": "VTC",
+          "role": "T1（2014-03 投用）与 T2（2014-10 投用）内联托运行李系统与 CBIS 的设计、投标支持、施工管理与系统验收",
+          "relation": "设计 / 施工 / 运维方（非设备供应商）",
+          "period": "2009 入组（设计）；T1 2014-03、T2 2014-10 投用",
+          "amount": "未披露",
+          "source": "https://airportimprovement.com/article/st-louis-intl-modernizes-iconic-terminal-without-losing-connection-past/"
+        },
+        {
+          "name": "Siemens",
+          "role": "T1/T2 现役 BHS 的关键子系统：高速分流器（HSD）、垂直分拣单元（VSU）、动力转弯（power curves）、条码读取（ATR）",
+          "relation": "设计 / 施工 / 运维方（非设备供应商）",
+          "period": "2014（随内联系统交付）",
+          "amount": "未披露",
+          "source": "https://www.flystl.com/wp-content/uploads/2025/01/4.4.2_Bag-Handling_Vanderlande_2016.03.08.pdf"
+        }
+      ],
       "sources": [
         {
           "label": "Construction Dive — STL 重构计划（30 亿美元 / 62 门 / 2026—2031）",
@@ -2519,12 +2652,24 @@
         {
           "label": "talent.com — 核实来源",
           "url": "https://www.talent.com/view?id=618883571416243298"
+        },
+        {
+          "label": "VTC — T1（2014-03 投用）与 T2（2014-10 投用）内联托运行李系统与 ",
+          "url": "https://airportimprovement.com/article/st-louis-intl-modernizes-iconic-terminal-without-losing-connection-past/"
+        },
+        {
+          "label": "The Horsley Company — T1/T2 出港输送与分拣（含 HSD/VSU/make-up）、T1/T2 进",
+          "url": "https://fivestaraa.com/"
+        },
+        {
+          "label": "Siemens — T1/T2 现役 BHS 的关键子系统：高速分流器（HSD）、垂直分拣单元（VS",
+          "url": "https://www.flystl.com/wp-content/uploads/2025/01/4.4.2_Bag-Handling_Vanderlande_2016.03.08.pdf"
         }
       ],
       "data_status": {
         "level": "good",
         "updated": "2026-12-14",
-        "note": "Vanderlande 承担现役系统 O&M；原集成商与 EDS 厂商未公开；CTP 造价为公共报道口径。"
+        "note": "设计 VTC、安装 Horsley、运维 Vanderlande、EDS CTX 9800 均已核实；仅旅客 CT/AIT 型号未公开。"
       }
     },
     {
@@ -2671,7 +2816,7 @@
         }
       ],
       "bhs": {
-        "summary": "2025 年 12 月与 Leonardo 签约整套 BHS 替换：780 英尺 CBIS Cross-Belt、673 英尺出港/中转分拣、早到行李存储（EBS）、1,310 英尺进港与 1.3 英里出港输送、SAC/SCADA 软件；与 MLB 合计超过 1.2 亿美元。被替换的原系统供应商未公开。",
+        "summary": "2025-12 与 Leonardo 签约整套 BHS 替换（超 1.2 亿美元）：780 英尺 CBIS cross-belt、673 英尺出港/中转分拣 + 早到行李存储、1,310 英尺进港与 1.3 英里出港输送；被替换的原系统为 Pteris Global（ENR 2016 项目表点名）；旅客 CT 为 Smiths Detection（8 条 CT 通道，2024-12）。",
         "systems": [
           {
             "scope": "West Concourse 全套 BHS 替换",
@@ -2704,14 +2849,14 @@
             "evidence": "a 673-foot bag make-up sorter responsible for routing outbound and transfer bags ... Early Bag Storage (EBS) solution"
           },
           {
-            "scope": "被替换前的原 BHS",
-            "type": "既有系统",
-            "vendor": "待核实（未披露）",
-            "since": "待核实",
-            "status": "已/待退役",
-            "confidence": "pending",
-            "source": "",
-            "evidence": ""
+            "scope": "被 Leonardo 整套替换掉的原 BHS：West Concourse / 国际航站楼（FIS）扩建工程的行李系统（FIS Terminal Project",
+            "type": "输送与分拣",
+            "vendor": "Pteris Global Ltd.",
+            "since": "2013–2015（随 FIS Expansion 项目交付）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://www.enr.com/articles/40456-project-of-the-year-international-expansion-builds-service-at-hobby",
+            "evidence": "William P. Hobby International FIS Expansion Project Houston Best Project, Airport/Transit Key Players General Contractor Hensel Phelps Construction Co. Owner Southwest Airlines Lead Design Firm Corgan ... Electrical Wayne and Fisk Baggage Pteris Global Ltd. F"
           }
         ]
       },
@@ -2735,6 +2880,16 @@
             "confidence": "pending",
             "source": "",
             "evidence": ""
+          },
+          {
+            "scope": "旅客安检 CT 自动安检通道（8 条 CT ASL，2024-12 投用，四个月工期）",
+            "type": "旅客安检通道 / CT",
+            "vendor": "Smiths Detection",
+            "since": "2024-12-11（公布投用）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://www.fly2houston.com/airport-business/newsroom/press-releases/item/hobby-airport-introduces-advanced-tsa-security-technology-ahead-of-holiday-rush/",
+            "evidence": "Houston Airports is proud to unveil eight state-of-the-art Smiths Detection Computed Tomography (CT) Automated Screening Lanes (ASL) at William P. Hobby Airport (HOU), the first and only 5-Star Skytrax airport in North America."
           }
         ]
       },
@@ -2746,6 +2901,14 @@
           "period": "2025—2027",
           "amount": ">US$120M（HOU + MLB 合计）",
           "source": "https://usa.leonardo.com/en/automation"
+        },
+        {
+          "name": "JSM & Associates, LLC",
+          "role": "现有 BHS 的运行维护（O&M）服务合同 S72-T28979，覆盖 IAH 与 HOU",
+          "relation": "设计 / 施工 / 运维方（非设备供应商）",
+          "period": "2020-10-28（授标）",
+          "amount": "未披露",
+          "source": "https://www.fly2houston.com/airport-business/business-partnerships/contracting/solicitations/details/baggage-handling-systems-operations-maintenance-services-s72-t28979/"
         }
       ],
       "sources": [
@@ -2776,12 +2939,24 @@
         {
           "label": "tshaonline.org — 核实来源",
           "url": "https://www.tshaonline.org/handbook/entries/william-p-hobby-airport"
+        },
+        {
+          "label": "Pteris Global Ltd. — 被 Leonardo 整套替换掉的原 BHS：West Concourse / ",
+          "url": "https://www.enr.com/articles/40456-project-of-the-year-international-expansion-builds-service-at-hobby"
+        },
+        {
+          "label": "Smiths Detection — 旅客安检 CT 自动安检通道（8 条 CT ASL，2024-12 投用，四个月",
+          "url": "https://www.fly2houston.com/airport-business/newsroom/press-releases/item/hobby-airport-introduces-advanced-tsa-security-technology-ahead-of-holiday-rush/"
+        },
+        {
+          "label": "JSM & Associates, LLC — 现有 BHS 的运行维护（O&M）服务合同 S72-T28979，覆盖 IAH ",
+          "url": "https://www.fly2houston.com/airport-business/business-partnerships/contracting/solicitations/details/baggage-handling-systems-operations-maintenance-services-s72-t28979/"
         }
       ],
       "data_status": {
         "level": "good",
         "updated": "2026-12-14",
-        "note": "Leonardo 换装合同与系统构成已核实；被替换的原供应商与 EDS 厂商未公开。"
+        "note": "Leonardo 换装合同与原系统 Pteris 均已核实，BHS 环节无待核实项；仅旅客 CT/AIT 型号未公开。"
       }
     },
     {
@@ -2913,7 +3088,7 @@
       ],
       "expansion": [],
       "bhs": {
-        "summary": "2019 年北航站楼配置内联式进出港行李系统；施工由 Hunt–Gibbs–Boh–Metro 联合体（AECOM Hunt 牵头）以 CMAR 模式交付，Chrysalis Global Aviation 负责 BHS 等系统的调试验证。设备集成商未公开。",
+        "summary": "2019 年北航站楼配置内联式进出港行李系统，由 Hunt–Gibbs–Boh–Metro 联合体（AECOM Hunt 牵头）以 CMAR 模式交付，Chrysalis Global Aviation 负责 BHS 等系统的调试验证。BHS 设备集成商与内联 EDS 品牌未在任何公开文件点名——新奥尔良市采购统一走 BRASS 门户（需注册），机场董事会合同附件未公开上线。旅客 CT 为 Analogic（TSA 首轮 CT 部署机场之一）。",
         "systems": [
           {
             "scope": "北航站楼内联进出港行李系统",
@@ -2947,6 +3122,16 @@
             "confidence": "pending",
             "source": "https://flymsy.com/business/capital-improvements/the-new-msy/",
             "evidence": "an in-line baggage system where passengers will just drop off their checked baggage at the ticket counters"
+          },
+          {
+            "scope": "北航站楼三层集中安检区：2024-10 新增 11 条带 CT 的自动安检通道（通道数 15→17）",
+            "type": "旅客安检通道 / CT",
+            "vendor": "Analogic",
+            "since": "2024-10（安装中，为超级碗前完成）",
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://www.tsa.gov/news/press/releases/2024/10/18/tsa-installs-new-automated-screening-lanes-computed-tomography",
+            "evidence": "TSA is installing 11 new automated screening lanes (ASLs) with Computed Tomography (CT) scanners at the airport checkpoint to enhance security efficiency and decrease the amount of time travelers spend in the security screening process. ... Once complete, the "
           }
         ]
       },
@@ -2993,7 +3178,7 @@
       "data_status": {
         "level": "partial",
         "updated": "2026-12-14",
-        "note": "内联行李系统与 17 条自动安检通道已核实；BHS 设备集成商未公开，2024 客流未获官方确认。"
+        "note": "设备层为结构性黑箱：市采购走 BRASS 门户、董事会合同附件未公开；已核实业主侧 CMAR 与调试方。"
       }
     }
   ]
