@@ -26,6 +26,12 @@
       .replace(/"/g, "&quot;");
   }
 
+  function srcLink(url, evidence) {
+    if (!url || !/^https?:/.test(url)) return "";
+    return ' <a class="src-link" href="' + esc(url) + '" target="_blank" rel="noopener" title="' +
+      esc(evidence || url) + '">↗</a>';
+  }
+
   function confBadge(c) {
     const m = CONF_LABEL[c] || CONF_LABEL.pending;
     return `<span class="badge ${m.cls}" style="font-size:9.5px;padding:1px 6px">${m.text}</span>`;
@@ -59,7 +65,7 @@
         <div class="kpi">
           <div class="k">客流 ${esc(pax.year || "")}</div>
           <div class="v">${fmtPax(pax.million)}<span class="unit">M</span></div>
-          <div class="d">${esc(pax.basis || "")}</div>
+          <div class="d">${esc(pax.basis || "")}${pax.official ? " · 官方口径" : ""}</div>
         </div>
         <div class="kpi">
           <div class="k">航站楼</div>
@@ -142,7 +148,13 @@
 
   function expansionBlock(a) {
     const items = a.expansion || [];
-    if (!items.length) return "";
+    if (!items.length) {
+      return `
+      <div class="section">
+        <div class="section-head"><span class="idx">04</span><h3>已声明的扩建 / 改造计划</h3></div>
+        <div class="empty-note">暂未检索到该机场公开披露的扩建或改造计划；如已发布，请补充到 airports.json 的 expansion 字段。</div>
+      </div>`;
+    }
     const minY = Math.min(...items.map(i => i.start)) - 1;
     const maxY = Math.max(...items.map(i => i.end)) + 1;
     const span = Math.max(maxY - minY, 1);
@@ -217,35 +229,33 @@
   function bhsBlock(a) {
     const bhs = a.bhs || {};
     const sec = a.security || {};
-    const sysRows = (bhs.systems || []).map(s => `
-      <tr>
-        <td>${esc(s.scope)}<span class="sub">${esc(s.type)}</span></td>
-        <td>${esc(s.vendor)}</td>
-        <td><span class="mono">${esc(s.since)}</span><span class="sub">${esc(s.status)}</span></td>
-        <td style="text-align:right">${confBadge(s.confidence)}</td>
-      </tr>`).join("");
-    const eqRows = (sec.equipment || []).map(e => `
-      <tr>
-        <td>${esc(e.type)}</td>
-        <td>${esc(e.vendor)}</td>
-        <td><span class="mono">${esc(e.since)}</span><span class="sub">${esc(e.status)}</span></td>
-        <td style="text-align:right">${confBadge(e.confidence)}</td>
-      </tr>`).join("");
+
+    const card = (name, scope, type, since, status, confidence, source, evidence) => `
+      <div class="eq-card">
+        <div class="eq-head">
+          <span class="eq-name">${esc(name)}${srcLink(source, evidence)}</span>
+          <span class="eq-tag ${status === "在建" ? "building" : ""}">${esc(status || "")}</span>
+        </div>
+        <div class="eq-scope">${esc(scope)}${type && type !== "—" ? ` <span class="eq-type">· ${esc(type)}</span>` : ""}</div>
+        <div class="eq-foot"><span>采用时间 ${esc(since || "待核实")}</span>${confBadge(confidence)}</div>
+      </div>`;
+
+    const sysCards = (bhs.systems || []).map(s =>
+      card(s.vendor, s.scope, s.type, s.since, s.status, s.confidence, s.source, s.evidence)
+    ).join("");
+
+    const eqCards = (sec.equipment || []).map(e =>
+      card(e.vendor, e.type, "旅客 / 行李安检", e.since, e.status, e.confidence, e.source, e.evidence)
+    ).join("");
 
     return `
       <div class="section">
-        <div class="section-head"><span class="idx">06</span><h3>在役 BHS 与旅检设备</h3></div>
-        <div style="font-size:11.5px;color:#a9c2d8;line-height:1.65;margin-bottom:11px">${esc(bhs.summary || "")}</div>
-        <table class="eq-table">
-          <thead><tr><th>环节</th><th>供应商</th><th>采用时间</th><th></th></tr></thead>
-          <tbody>${sysRows || `<tr><td colspan="4" style="color:#6d8aa4">暂无记录</td></tr>`}</tbody>
-        </table>
-        ${eqRows ? `
-        <div style="font-size:10px;letter-spacing:1px;color:#6d8aa4;margin:16px 0 6px">旅客 / 行李安检（${esc(sec.checkpoint || "")}）</div>
-        <table class="eq-table">
-          <thead><tr><th>设备</th><th>供应商</th><th>采用时间</th><th></th></tr></thead>
-          <tbody>${eqRows}</tbody>
-        </table>` : ""}
+        <div class="section-head"><span class="idx">06</span><h3>在役 BHS 与旅检设备</h3>
+          <span class="hint">${(bhs.systems || []).length} 套 BHS</span></div>
+        <div style="font-size:11.5px;color:#a9c2d8;line-height:1.65;margin-bottom:12px">${esc(bhs.summary || "")}</div>
+        <div class="eq-list">${sysCards || '<div class="empty-note">暂无 BHS 记录</div>'}</div>
+        <div style="font-size:10px;letter-spacing:1px;color:#6d8aa4;margin:16px 0 7px">旅客 / 行李安检（${esc(sec.checkpoint || "")}）</div>
+        <div class="eq-list">${eqCards || '<div class="empty-note">暂无安检设备记录</div>'}</div>
       </div>`;
   }
 

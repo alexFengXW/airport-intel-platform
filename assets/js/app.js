@@ -672,7 +672,7 @@
   goWorld();
 
   // ---- deep link: #a/PHL  #k/United%20States  #c/north-america
-  (function bootFromHash() {
+  function applyHash() {
     var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
     if (!h) return;
     var parts = h.split("/");
@@ -682,7 +682,9 @@
       var a = AIRPORTS.filter(function (x) { return x.iata === parts[1]; })[0];
       if (a) openAirport(a);
     }
-  })();
+  }
+  applyHash();
+  window.addEventListener("hashchange", applyHash);
 
   setTimeout(function () {
     var sp = document.getElementById("splash");

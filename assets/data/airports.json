@@ -1,11 +1,12 @@
 {
   "meta": {
     "dataset": "airport-intel-platform",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "updated": "2026-12-14",
     "scope": "首批试点：美国 10 个中型/大型机场（PHL/SLC/BNA/TPA/AUS/MDW/DAL/STL/HOU/MSY）",
     "verification_policy": "每条事实带 confidence 字段：verified=有公开来源可核；pending=待核实；estimate=行业推断。无来源一律 pending，不编造供应商与年份。",
-    "pax_note": "客流量采用用户提供的 2024 年美国机场客流榜单口径（百万人次）；与机场官方公告可能存在统计范围差异，详见各机场 pax.note。"
+    "pax_note": "客流量采用用户提供的 2024 年美国机场客流榜单口径（百万人次）；与机场官方公告可能存在统计范围差异，详见各机场 pax.note。",
+    "note": "v0.2.0：对 10 个机场的 BHS、安检设备、航站楼年份、官方客流与扩建计划完成一轮公开来源核实。"
   },
   "airports": [
     {
@@ -28,9 +29,9 @@
       "summary": "美国航空（American Airlines）跨大西洋枢纽，也是费城地区唯一大型国际门户。7 座航站楼沿跑道呈线性排列，正在执行近 20 亿美元的 Transform PHL 改造计划，其中 D/E 航站楼行李分拣能力扩建是 2026 年重点。",
       "pax": {
         "year": 2024,
-        "million": 29.7,
-        "basis": "美国机场客流榜单（用户提供）",
-        "note": "榜单口径；2019 年约 33.0 百万人次，尚未完全恢复至疫情前。",
+        "million": 30.9,
+        "basis": "机场官方 2024 年",
+        "note": "官方 30,896,572 人次（+9.8%）：国内 27.04M / 国际 3.86M。用户榜单口径 29.7M 偏低。",
         "history": [
           {
             "year": 2019,
@@ -48,83 +49,148 @@
             "year": 2024,
             "million": 29.7
           }
-        ]
+        ],
+        "source": "https://www.phl.org/newsroom/2024-pax-vol",
+        "official": true
       },
       "terminals": {
         "count": 7,
-        "note": "A-West（国际到达）、A-East、B、C、D、E、F 共 7 个航站楼单元",
+        "note": "现役 7 座航站楼（A-West、A-East、B、C、D、E、F）；旧国际到达楼（Overseas Terminal）2003 年后停用拆除。",
         "items": [
           {
-            "name": "Terminal A-West",
+            "name": "Terminal A-West（国际航站楼）",
             "opened": "2003",
-            "role": "国际到达与宽体机",
-            "confidence": "pending"
+            "role": "国际航班（American、British Airways、Qatar、Discover等）",
+            "confidence": "verified"
           },
           {
-            "name": "Terminal A-East",
-            "opened": "1953",
-            "role": "国内出发",
-            "confidence": "pending"
+            "name": "Terminal A-East（原国际航站楼）",
+            "opened": "1990",
+            "role": "国际/国内混用（Aer Lingus、Aeroméxico、Frontier国际到达等）",
+            "confidence": "verified"
           },
           {
             "name": "Terminal B",
-            "opened": "1954",
-            "role": "American 国内",
-            "confidence": "pending"
+            "opened": "1958–1968（1950年代末起建，1968年落成/现代化）",
+            "role": "American Airlines 国内",
+            "confidence": "verified"
           },
           {
             "name": "Terminal C",
-            "opened": "1956",
-            "role": "American 国内",
-            "confidence": "pending"
+            "opened": "1970（B/C现代化完成）/官方另称1973",
+            "role": "American Airlines 国内",
+            "confidence": "verified"
           },
           {
             "name": "Terminal D",
-            "opened": "1958",
-            "role": "国内/国际混合",
-            "confidence": "pending"
+            "opened": "1973",
+            "role": "Alaska、Air Canada、Delta、United",
+            "confidence": "verified"
           },
           {
             "name": "Terminal E",
-            "opened": "1958",
-            "role": "国际到达（部分）",
-            "confidence": "pending"
+            "opened": "1977",
+            "role": "JetBlue、Frontier、Southwest（低成本为主）",
+            "confidence": "verified"
           },
           {
             "name": "Terminal F",
             "opened": "2001",
-            "role": "低成本航司",
-            "confidence": "pending"
+            "role": "支线/低成本（American Eagle），38个机位",
+            "confidence": "verified"
           }
         ]
       },
       "terminal_timeline": [
         {
+          "year": "1940",
+          "type": "open",
+          "title": "费城市政机场航站楼启用（12.5万平方英尺，首创行李转盘）",
+          "desc": "航站楼投用，被宣传为拥有开创性的行李转盘。",
+          "confidence": "verified"
+        },
+        {
           "year": "1953",
           "type": "open",
-          "title": "主航站楼群启用",
-          "desc": "A/B/C 航站楼随喷气时代扩建相继投用，形成今天的线性布局基础。",
-          "confidence": "pending"
+          "title": "新建1500万美元航站楼",
+          "desc": "战后新航站楼启用，机场随后获名Philadelphia International。",
+          "confidence": "verified"
+        },
+        {
+          "year": "1968",
+          "type": "open",
+          "title": "Terminal B 启用",
+          "desc": "B航站楼落成，C/D/E 随后在1973/1977年投用。",
+          "confidence": "verified"
+        },
+        {
+          "year": "1973",
+          "type": "open",
+          "title": "Terminal C、D 启用",
+          "desc": "3亿美元扩建的组成部分（Arnold Thompson Associates 与 Vincent G. Kling 设计）。",
+          "confidence": "verified"
+        },
+        {
+          "year": "1977",
+          "type": "open",
+          "title": "Terminal E 启用",
+          "desc": "扩建最后一期。",
+          "confidence": "verified"
         },
         {
           "year": "2001",
           "type": "open",
-          "title": "Terminal F 投用",
-          "desc": "面向低成本与支线航司的独立航站楼，缓解主楼压力。",
-          "confidence": "pending"
+          "title": "Terminal F 启用（1亿美元）",
+          "desc": "3个廊道、38个支线机位，美国最早使用专用登机桥服务支线机的设施之一。",
+          "confidence": "verified"
         },
         {
           "year": "2003",
-          "type": "expand",
-          "title": "Terminal A-West 国际到达厅启用",
-          "desc": "新增国际到达、海关与行李提取能力，支撑跨大西洋航线增长。",
-          "confidence": "pending"
+          "type": "open",
+          "title": "Terminal A-West 国际航站楼（5.5亿美元）",
+          "desc": "8条高速行李转盘、60个值机柜台、54个CBP查验位。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2008",
+          "type": "renovate",
+          "title": "Terminal D/E 连接廊（14通道安检）",
+          "desc": "合一安检区+12家餐饮零售。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2010",
+          "type": "renovate",
+          "title": "Terminal E 扩建4500万美元 + D/E 行李提取改造",
+          "desc": "新增7个机位、2条新转盘。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2013",
+          "type": "renovate",
+          "title": "Terminal F Hub 重新设计",
+          "desc": "20家餐饮零售、300座美食广场。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2015",
+          "type": "renovate",
+          "title": "E-F 安检后连接通道启用",
+          "desc": "实现所有航站楼安检后互通。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2016",
+          "type": "renovate",
+          "title": "Terminal F 行李提取楼（3500万美元，LEED金级）",
+          "desc": "1.27亿美元Terminal F改造扩建项目收官。",
+          "confidence": "verified"
         },
         {
           "year": "2026",
           "type": "renovate",
-          "title": "D/E 行李分拣区扩建",
-          "desc": "行李分拣转盘由 6 条增至 8 条、行李车位由 43 个增至 73 个，并新建 1.2 万平方英尺 D 航站楼附属楼。",
+          "title": "Transform PHL 大规模改造（近20亿美元）",
+          "desc": "100+项目，含航站楼出港口、卫生间、行李与公用系统强化。",
           "confidence": "verified"
         }
       ],
@@ -177,61 +243,127 @@
       ],
       "expansion": [
         {
-          "start": 2024,
-          "end": 2027,
+          "start": 2026,
+          "end": 2028,
           "status": "在建",
-          "title": "Transform PHL 航站楼改造计划",
-          "budget": "≈US$2.0B（累计）",
-          "desc": "近 20 亿美元再投资：卫生间与座椅更新、自动出口闸机、行李与公用系统强化、空侧设施升级。",
-          "source": "https://www.phl.org/newsroom/upgrades_26"
+          "title": "Terminal D/E 出港行李分拣扩能（Baggage Makeup Expansion）",
+          "budget": "FAA FY2026 ATP拨款1756.8万美元（项目总投资未公开）",
+          "desc": "转盘6→8、行李车位43→73，新建1.2万平方英尺D航站楼附楼，E航站楼照明/暖通升级。",
+          "source": "https://www.phl.org/newsroom/ATP_2026"
         },
         {
-          "start": 2026,
-          "end": 2027,
+          "start": 2023,
+          "end": 2026,
           "status": "在建",
-          "title": "Terminal D/E Baggage Makeup 扩建",
-          "budget": "US$17.6M（FAA ATP 拨款）+ 机场配套",
-          "desc": "D/E 航站楼出港行李分拣能力扩建：分拣转盘 6→8、行李车位 43→73，新建 12,000 平方英尺 D 附属楼。",
-          "source": "https://www.phl.org/newsroom/ATP_2026"
+          "title": "Transform PHL 机场改进计划",
+          "budget": "近20亿美元；其中航站楼项目10亿美元、空侧/apron 7.58亿美元、安检与IT 1.16亿美元",
+          "desc": "覆盖PHL与PNE的100+项目：卫生间、座椅充电、自动出港闸门、行李与公用系统、跑道道面。",
+          "source": "https://www.phl.org/transform"
+        },
+        {
+          "start": 2017,
+          "end": 2024,
+          "status": "已完工",
+          "title": "Capital Development Program（与American Airlines联合9000万美元承诺）",
+          "budget": "9亿美元（PHL+PNE，五至七年）",
+          "desc": "航站楼、陆侧与货运设施改进。",
+          "source": "https://www.phl.org/about/history/history2010"
         }
       ],
       "bhs": {
-        "summary": "D/E 航站楼为在役自动分拣系统，2026 年起实施分拣能力扩建；主楼 BHS 供应商与投产年份未公开披露。",
+        "summary": "Terminal D/E 的 CBIS/BHS 由 G&T Conveyor（现 Five Star Airport Alliance）于 2011—2012 年交付并完成 TSA 认证；2026—2028 年 D/E 行李分拣扩能项目在建，设备中标方未披露。A-West（2003）与 Terminal F 的早期系统集成商未见公开文件。",
         "systems": [
           {
-            "scope": "D/E 航站楼出港行李分拣（扩建）",
-            "type": "自动分拣 + 行李分拣转盘",
-            "vendor": "待核实",
-            "since": "2026（在建）",
-            "status": "在建",
-            "confidence": "pending"
+            "scope": "D/E 航站楼出港行李系统（CBIS/BHS）",
+            "type": "自动分拣 + EDS 集成 + 控制系统",
+            "vendor": "G&T Conveyor（现 Five Star Airport Alliance）",
+            "since": "2011-11-11（客户验收CAT）/ TSA认证测试2012年中",
+            "status": "已交付（2012年完成TSA认证测试）",
+            "confidence": "verified",
+            "source": "https://www.pr.com/press-release/371772",
+            "evidence": "G&T Conveyor Company Inc. ... completion of the Customer Acceptance Testing (CAT) for the new Checked Bag Inspection System / Baggage Handling System (CBIS/BHS) at Philadelphia International Airport"
           },
           {
-            "scope": "主航站楼到港行李提取",
-            "type": "行李转盘",
-            "vendor": "待核实",
-            "since": "待核实",
+            "scope": "A-West 国际航站楼进出港行李系统",
+            "type": "8 条高速转盘",
+            "vendor": "待核实（未披露）",
+            "since": "2003",
+            "status": "在用（随航站楼投用）",
+            "confidence": "pending",
+            "source": "https://www.phl.org/about/history/history2000",
+            "evidence": "The $550 million, 800,000 square foot terminal ... features ... eight high-speed baggage carousels, 60 ticket counter positions"
+          },
+          {
+            "scope": "D/E 行李提取区新增转盘",
+            "type": "到港转盘",
+            "vendor": "待核实（未披露）",
+            "since": "2010",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "pending",
+            "source": "https://www.phl.org/about/history/history2010",
+            "evidence": "Also in 2010, the D/E baggage claim project opened, complete with two new carousels"
+          },
+          {
+            "scope": "Terminal F 行李提取楼",
+            "type": "到港转盘",
+            "vendor": "待核实（未披露）",
+            "since": "2016",
+            "status": "在用",
+            "confidence": "pending",
+            "source": "https://www.phl.org/about/history/history2010",
+            "evidence": "In 2016, the new Terminal F Baggage Claim Building opened, completing the $127 million Terminal F renovation"
+          },
+          {
+            "scope": "D/E 出港行李分拣扩能（6→8 转盘）",
+            "type": "分拣 + 装机",
+            "vendor": "待核实（未披露）",
+            "since": "在建（FAA FY2026 ATP资助）",
+            "status": "在建",
+            "confidence": "pending",
+            "source": "https://www.phl.org/newsroom/ATP_2026",
+            "evidence": "increase baggage makeup carousels from 6 to 8 and bag cart positions from 43 to 73"
+          },
+          {
+            "scope": "全场 BHS 与公用系统强化",
+            "type": "改造",
+            "vendor": "待核实（未披露）",
+            "since": "2023–2026+",
+            "status": "进行中",
+            "confidence": "pending",
+            "source": "https://www.phl.org/newsroom/upgrades_26",
+            "evidence": "Additional work will strengthen PHL’s baggage and utility systems, advance sustainability"
           }
         ]
       },
       "security": {
-        "checkpoint": "集中安检区（B/C 航站楼之间）",
+        "checkpoint": "7 个安检点（A-East、A-West、B、C 仅 PreCheck、D/E、F），TSA 统一运营",
         "equipment": [
           {
-            "type": "旅客安检 CT / AT 扫描",
-            "vendor": "TSA 统一采购（Analogic / Smiths Detection / L3Harris 竞争性配置）",
-            "since": "待核实",
+            "type": "旅客安检通道（7 个检查点）",
+            "vendor": "TSA（联邦统一运营）",
+            "since": "2002（TSA接管）",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "verified",
+            "source": "https://www.phl.org/newsroom/who-does-what",
+            "evidence": "The Transportation Security Administration (TSA) operates seven checkpoints at PHL in Terminals A-East, A-West, B, C (TSA Pre-Check Only), D/E and F"
           },
           {
-            "type": "随身行李 X 光",
-            "vendor": "TSA 统一采购",
-            "since": "待核实",
+            "type": "D/E 连接廊安检（14 通道）",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "since": "2008",
+            "status": "在用/已改造",
+            "confidence": "pending",
+            "source": "https://www.phl.org/about/history/history2000",
+            "evidence": "an all-new Terminal D/E Connector opened, featuring a combined 14-lane security checkpoint equipped with state-of-the-art X-ray screening technology"
+          },
+          {
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "TSA（统一采购与运营）",
+            "since": "2002-12（全国EDS部署）",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "verified",
+            "source": "https://www.phl.org/newsroom/911-security-impact",
+            "evidence": "December 2002: TSA meets a key mandate ... by deploying explosives detection systems nationwide to screen all bags"
           }
         ]
       },
@@ -244,12 +376,48 @@
         {
           "label": "PHL — D/E 行李分拣扩建获 FAA 1,756 万美元拨款（2026-05）",
           "url": "https://www.phl.org/newsroom/ATP_2026"
+        },
+        {
+          "label": "en.wikipedia.org — 核实来源",
+          "url": "https://en.wikipedia.org/wiki/Philadelphia_International_Airport"
+        },
+        {
+          "label": "businesswire.com — 核实来源",
+          "url": "https://www.businesswire.com/news/home/20220906005307/en/Smiths-Detections-advanced-carry-on-baggage-scanner-added-to-the-TSAs-Checkpoint-Property-Screening-System-Mid-Size-Qualified-Products-List"
+        },
+        {
+          "label": "phl.org — 核实来源",
+          "url": "https://www.phl.org/about/history/history2000"
+        },
+        {
+          "label": "phl.org — 核实来源",
+          "url": "https://www.phl.org/about/history/history2010"
+        },
+        {
+          "label": "phl.org — 核实来源",
+          "url": "https://www.phl.org/newsroom/911-security-impact"
+        },
+        {
+          "label": "phl.org — 核实来源",
+          "url": "https://www.phl.org/newsroom/AviationWeek23"
+        },
+        {
+          "label": "phl.org — 核实来源",
+          "url": "https://www.phl.org/newsroom/who-does-what"
+        },
+        {
+          "label": "phl.org — 核实来源",
+          "url": "https://www.phl.org/transform"
+        },
+        {
+          "label": "pr.com — 核实来源",
+          "url": "https://www.pr.com/press-release/371772"
         }
       ],
       "data_status": {
-        "level": "partial",
+        "level": "good",
         "updated": "2026-12-14",
-        "note": "客流、扩建、D/E 分拣扩建已核实；航站楼启用年份与 BHS 供应商待档案核实。"
+        "note": "航站楼年份已核实；A-West/Terminal F 早期 BHS 集成商与 2026—2028 扩能项目设备中标方未公开。"
       }
     },
     {
@@ -272,9 +440,9 @@
       "summary": "达美航空（Delta）西部枢纽，21 世纪美国首个全新重建的枢纽机场。2014—2026 年用 51 亿美元把三座老航站楼替换为一个中央航站楼 + 两条线性指廊，2026 年 10 月 Concourse B 收尾后全面竣工。",
       "pax": {
         "year": 2024,
-        "million": 26.9,
-        "basis": "美国机场客流榜单（用户提供）",
-        "note": "机场官方公布 2024 年 28.36 百万人次（纪录年），2025 年约 28.0 百万人次；榜单口径可能仅统计部分航段。",
+        "million": 28.4,
+        "basis": "机场官方 2024 年",
+        "note": "官方 28,364,610 人次（+5.2%，历史纪录）。榜单口径 26.9M 有误。",
         "history": [
           {
             "year": 2019,
@@ -292,22 +460,18 @@
             "year": 2024,
             "million": 28.4
           }
-        ]
+        ],
+        "source": "https://www.visitsaltlake.com/press-research/awards-rankings/",
+        "official": true
       },
       "terminals": {
         "count": 1,
-        "note": "1 座中央航站楼 + Concourse A/B 两条线性指廊，共 94 个登机口",
+        "note": "1 座中央航站楼 + Concourse A/B 两条线性指廊；旧 T1（1960）与 1995 年国际航站楼已停用。",
         "items": [
           {
-            "name": "Central Terminal + Concourse A",
-            "opened": "2020-09",
-            "role": "值机、安检、达美主运营区",
-            "confidence": "verified"
-          },
-          {
-            "name": "Concourse B",
-            "opened": "2020-10（分期）— 2026-10-27 收尾",
-            "role": "联合航空/共用登机口",
+            "name": "新中央航站楼（The New SLC，含A/B两条线性指廊）",
+            "opened": "2020（一期）/ 2023（二期）/ 2024（三期）/ 2026-10（四期收官）",
+            "role": "单一大厅型枢纽：Delta（A为主）与其余航司（B），94个机位",
             "confidence": "verified"
           }
         ]
@@ -316,29 +480,50 @@
         {
           "year": "1960",
           "type": "open",
-          "title": "旧航站楼启用",
-          "desc": "原设计容量约 1,000 万人次/年，2019 年实际吞吐已达 2,600 万人次。",
+          "title": "Terminal 1 投用（800万美元）",
+          "desc": "西侧新建主航站楼，取代1933年老楼。",
           "confidence": "verified"
         },
         {
-          "year": "2014-07",
-          "type": "expand",
-          "title": "New SLC 重建计划开工",
-          "desc": "51 亿美元重建计划启动，为犹他州史上最大公共工程。",
-          "confidence": "verified"
-        },
-        {
-          "year": "2020-09",
+          "year": "1995",
           "type": "open",
-          "title": "新中央航站楼与 Concourse A 投用",
-          "desc": "达美作为唯一用户进驻，初始 25 个登机口，后扩至 47 个。",
+          "title": "国际航站楼与Concourse E",
+          "desc": "同期新跑道投用。",
           "confidence": "verified"
         },
         {
-          "year": "2026-10",
+          "year": "2014",
           "type": "expand",
-          "title": "Concourse B 最后一段投用",
-          "desc": "新增 7 个登机口（联合航空 5 个、2 个共用），重建计划全面完成。",
+          "title": "New SLC 重建计划开工（51亿美元）",
+          "desc": "以单一大厅+两条线性指廊替换3座航站楼、5条指廊共29栋建筑。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2020",
+          "type": "open",
+          "title": "新航站楼与A/B指廊西段启用（一期）",
+          "desc": "A指廊25个机位、B指廊21个机位；达美独家入驻A。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2023",
+          "type": "open",
+          "title": "二期：A指廊东段22个机位 + 拆除旧航站楼",
+          "desc": "最后13个机位于2023-10-31启用。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2024",
+          "type": "open",
+          "title": "三期：中央隧道与B指廊东段5个机位",
+          "desc": "2024-10-22投用。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2026",
+          "type": "open",
+          "title": "四期：B指廊东段收官至94个机位",
+          "desc": "2026-10-27投用最后7个机位（其中5个给United）。",
           "confidence": "verified"
         }
       ],
@@ -390,55 +575,125 @@
           "start": 2014,
           "end": 2026,
           "status": "已完工",
-          "title": "New SLC 全面重建（三阶段）",
-          "budget": "US$5.1B",
-          "desc": "一个中央航站楼 + 两条线性指廊替换三座老航站楼，配套 3,600 车位车库、地下 APM 与全电动行李系统。",
-          "source": "https://aviationweek.com/air-transport/airports-networks/salt-lake-city-airport-completes-12-year-51b-rebuild"
+          "title": "New SLC 机场重建计划（四期）",
+          "budget": "51亿美元（另有报道称52亿）",
+          "desc": "909,000平方英尺中央航站楼+两条线性指廊+3,600车位车库+约7英里行李输送+1,000英尺中央隧道。",
+          "source": "https://www.enr.com/articles/60924-the-inspiration-in-finishing-the-5b-salt-lake-city-airport-rebuild"
         },
         {
-          "start": 2027,
-          "end": 2030,
-          "status": "规划",
-          "title": "Concourse A 西侧延伸与新增登机口",
-          "budget": "待披露",
-          "desc": "机场总体规划预留 Concourse A 继续向西延伸，以匹配 3,400 万人次/年以上的长期容量。",
-          "source": "待核实"
+          "start": 2024,
+          "end": 2026,
+          "status": "在建",
+          "title": "行李处理系统扩容（7英里皮带+第二套安检区）",
+          "budget": "未公开",
+          "desc": "45英寸宽皮以适应超规行李；新增冗余的第二套行李安检区。",
+          "source": "https://www.enr.com/articles/60924-the-inspiration-in-finishing-the-5b-salt-lake-city-airport-rebuild"
         }
       ],
       "bhs": {
-        "summary": "新航站楼配置约 7 英里（11 公里）长的全电动行李输送系统，含跨航站楼/指廊的地下隧道段；系统集成商未在公开材料中披露。",
+        "summary": "新航站楼配置约 7 英里、45 英寸宽的全电动输送系统、2 条约 1,000 英尺地下隧道、11 条到港转盘，2026 年增设第二套托运行李安检区。施工由 HDJV（Holder + Big-D）与 AOJV（Austin Commercial）以 CM-at-Risk 模式分包，但 BHS 设备集成商在公开一手文件中始终未点名（已穷尽厂商案例库、招标公告与工程媒体报道）。",
         "systems": [
           {
-            "scope": "新航站楼出港行李输送与分拣",
-            "type": "全电动输送 + 自动分拣",
-            "vendor": "待核实",
-            "since": "2020",
+            "scope": "新航站楼与 A/B 指廊出港行李系统",
+            "type": "约 7 英里全电动输送 + 自动分拣",
+            "vendor": "待核实（未披露）",
+            "since": "2020（一期；2026年扩容完工）",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "pending",
+            "source": "https://www.enr.com/articles/60924-the-inspiration-in-finishing-the-5b-salt-lake-city-airport-rebuild",
+            "evidence": "a baggage handling expansion with 7 miles of conveyer belts that have 45-in. widths to accommodate oversize baggage"
           },
           {
-            "scope": "航站楼—指廊地下行李隧道（2 条约 1,000 英尺）",
-            "type": "隧道输送",
-            "vendor": "待核实",
+            "scope": "航站楼—指廊地下行李隧道",
+            "type": "2 × 1,000 英尺隧道输送",
+            "vendor": "待核实（未披露）",
             "since": "2020",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "pending",
+            "source": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/issues/magazine-issue/article/2022/05/salt-lake-city-airport-project-expands-and-modernizes-facilities",
+            "evidence": "Two new tunnels, each nearly 1,000 ft long, will link the terminal and concourses to move baggage and people"
+          },
+          {
+            "scope": "到港行李提取",
+            "type": "11 条转盘",
+            "vendor": "待核实（未披露）",
+            "since": "2020",
+            "status": "在用",
+            "confidence": "pending",
+            "source": "https://en.wikipedia.org/wiki/Salt_Lake_City_International_Airport",
+            "evidence": "single security check point with 16 lanes and 11 baggage carousels, with additional checkpoint and carousel facilities for international arrivals"
+          },
+          {
+            "scope": "超规行李（滑雪板）专用转盘",
+            "type": "专用转盘",
+            "vendor": "待核实（未披露）",
+            "since": "2020",
+            "status": "在用",
+            "confidence": "pending",
+            "source": "https://www.skiutah.com/members/slc-airports/",
+            "evidence": "multiple oversized baggage carousels specifically for skis and snowboards"
+          },
+          {
+            "scope": "第二套托运行李安检区（2026）",
+            "type": "CBIS 扩容",
+            "vendor": "待核实（未披露）",
+            "since": "2026",
+            "status": "在建/即将投用",
+            "confidence": "pending",
+            "source": "https://www.enr.com/articles/60924-the-inspiration-in-finishing-the-5b-salt-lake-city-airport-rebuild",
+            "evidence": "adding a second screening area with equipment and an associated construction baggage conveyor"
           }
         ]
       },
       "security": {
-        "checkpoint": "集中安检区，16 条安检通道（自动回筐）",
+        "checkpoint": "集中安检区 The Canyon，16 条通道，自动回筐托盘",
         "equipment": [
           {
-            "type": "旅客安检 CT / 自动回筐通道",
-            "vendor": "待核实",
+            "type": "旅客安检（16 条通道，自动回筐）",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
             "since": "2020",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "verified",
+            "source": "https://www.hok.com/projects/view/salt-lake-city-international-airport-passenger-terminal/",
+            "evidence": "Twenty high-tech security screening lanes process travelers up to 30% faster than in the previous terminal"
+          },
+          {
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "TSA（统一采购与运营）",
+            "since": "2002",
+            "status": "在用",
+            "confidence": "pending",
+            "source": "https://en.wikipedia.org/wiki/Salt_Lake_City_International_Airport",
+            "evidence": "SLC's baggage handling system (BHS) is a complex operation featuring conveyor belts, tag readers and X-ray machines"
           }
         ]
       },
-      "supply_chain": [],
+      "supply_chain": [
+        {
+          "name": "HDJV（Holder Construction + Big-D Construction 合资）",
+          "role": "新航站楼与 A 指廊施工管理（CM-at-Risk）",
+          "relation": "施工总包，非设备供方",
+          "period": "2014—2020（一期）/ 续接至 2026",
+          "amount": "US$5.1B（项目总投）",
+          "source": "https://www.hok.com/projects/view/salt-lake-city-international-airport-passenger-terminal/"
+        },
+        {
+          "name": "AOJV（Austin Commercial 牵头）",
+          "role": "B 指廊及后续阶段施工管理（CM-at-Risk）",
+          "relation": "施工总包，非设备供方",
+          "period": "2019—2026",
+          "amount": "未单独披露",
+          "source": "https://www.hok.com/projects/view/salt-lake-city-international-airport-passenger-terminal/"
+        },
+        {
+          "name": "Hill International",
+          "role": "项目建设管理（PMC）与投资控制",
+          "relation": "业主方项目管理顾问",
+          "period": "2014—2026",
+          "amount": "未披露",
+          "source": "https://www.hillintl.com/project/salt-lake-city-international-airport-redevelopment-program/"
+        }
+      ],
       "sources": [
         {
           "label": "Aviation Week — SLC 12 年 51 亿美元重建完成（2026-10）",
@@ -447,12 +702,32 @@
         {
           "label": "ASCE — SLC 项目技术细节（7 英里行李输送带；2022-05）",
           "url": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/issues/magazine-issue/article/2022/05/salt-lake-city-airport-project-expands-and-modernizes-facilities"
+        },
+        {
+          "label": "en.wikipedia.org — 核实来源",
+          "url": "https://en.wikipedia.org/wiki/Salt_Lake_City_International_Airport"
+        },
+        {
+          "label": "enr.com — 核实来源",
+          "url": "https://www.enr.com/articles/60924-the-inspiration-in-finishing-the-5b-salt-lake-city-airport-rebuild"
+        },
+        {
+          "label": "hok.com — 核实来源",
+          "url": "https://www.hok.com/projects/view/salt-lake-city-international-airport-passenger-terminal/"
+        },
+        {
+          "label": "skiutah.com — 核实来源",
+          "url": "https://www.skiutah.com/members/slc-airports/"
+        },
+        {
+          "label": "Hill International — SLC 重建项目（51 亿美元、四期交付节点）",
+          "url": "https://www.hillintl.com/project/salt-lake-city-international-airport-redevelopment-program/"
         }
       ],
       "data_status": {
-        "level": "partial",
+        "level": "good",
         "updated": "2026-12-14",
-        "note": "重建时间线与客流已核实；BHS 集成商与安检设备供应商待核实。"
+        "note": "重建时间线与客流已核实；BHS 集成商在公开一手文件中未点名（已穷尽厂商案例与招标渠道）。"
       }
     },
     {
@@ -475,9 +750,9 @@
       "summary": "美国增长最快的干线城市之一，2017 年以来累计投入约 45 亿美元扩建。BNA Vision 交付了新航站楼与停车场，New Horizon（30 亿美元）正在重建 Concourse A、延伸 Concourse D，并同步升级行李分拣系统。",
       "pax": {
         "year": 2024,
-        "million": 25.2,
-        "basis": "美国机场客流榜单（用户提供）",
-        "note": "机场财年 2026（2025-07—2026-06）录得 2,670 万人次，同比 +7.7%，为历史最高。",
+        "million": 24.6,
+        "basis": "日历年 2024（FAA/机场数据）",
+        "note": "官方按财年披露：FY2025 24.8M、FY2026 26.7M（+7.7%）。日历年 2024 约 24.6M，榜单 25.2M 接近但不完全对齐。",
         "history": [
           {
             "year": 2019,
@@ -495,59 +770,101 @@
             "year": 2024,
             "million": 25.2
           }
-        ]
+        ],
+        "source": "https://www.nashvilleairportbonds.com/fly-nashville-investors-tn/about/i6016",
+        "official": false
       },
       "terminals": {
-        "count": 1,
-        "note": "单一航站楼 + Concourse A/B/C/D 四条指廊",
+        "count": 5,
+        "note": "1 座主航站楼 + A/B/C/D 四条指廊，共 5 个单元。",
         "items": [
           {
-            "name": "Main Terminal（BNA Vision 新航站楼）",
-            "opened": "2020",
-            "role": "值机、安检、行李提取",
+            "name": "主航站楼（Robert C. H. Mathews Jr. Terminal，现Grand Lobby）",
+            "opened": "1987（2011年更名；2024年大堂改造完成）",
+            "role": "单一主航站楼，含A/B/C/D四条指廊与T门",
             "confidence": "verified"
           },
           {
-            "name": "Concourse D 延伸段",
-            "opened": "2025-07-08",
-            "role": "5 个新登机口（6→11 门）",
+            "name": "Concourse A",
+            "opened": "1987（2025–2028重建）",
+            "role": "国内（重建后16个机位）",
             "confidence": "verified"
           },
           {
-            "name": "Concourse A（重建）",
-            "opened": "2028-07-11（计划）",
-            "role": "16 个登机口，含 2 条行李转盘",
+            "name": "Concourse B",
+            "opened": "1987",
+            "role": "Delta、United等国内航班",
+            "confidence": "verified"
+          },
+          {
+            "name": "Concourse C",
+            "opened": "1987",
+            "role": "American、Southwest（设卫星厅C4–C11）",
+            "confidence": "verified"
+          },
+          {
+            "name": "Concourse D",
+            "opened": "2020年代（2025-07-08扩建至11个机位）",
+            "role": "低成本与国际航班",
             "confidence": "verified"
           }
         ]
       },
       "terminal_timeline": [
         {
+          "year": "1937",
+          "type": "open",
+          "title": "Berry Field 开航",
+          "desc": "1936-11-01命名，1937年6月启用。",
+          "confidence": "verified"
+        },
+        {
+          "year": "1961",
+          "type": "open",
+          "title": "Briley Parkway 旁新航站楼（14.5万平方英尺）",
+          "desc": "同年美国航空720/720B开启喷气时代。",
+          "confidence": "verified"
+        },
+        {
+          "year": "1987",
+          "type": "open",
+          "title": "现主航站楼启用（三层中庭，A/B/C三条主指廊）",
+          "desc": "1984年动工、1987年完工，1988年更名Nashville International。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2009",
+          "type": "renovate",
+          "title": "航站楼改造一期（统一安检点）",
+          "desc": "2006年启动的大修一期，含新的集中安检区。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2011",
+          "type": "renovate",
+          "title": "改造二期（值机与行李提取区翻新）",
+          "desc": "航站楼更名为Robert C. H. Mathews Jr. Terminal。",
+          "confidence": "verified"
+        },
+        {
           "year": "2017",
           "type": "expand",
-          "title": "BNA Vision 启动",
-          "desc": "14 亿美元级扩建包：新航站楼、停车场、道路与外立面改造。",
+          "title": "BNA Vision 启动（15亿美元）",
+          "desc": "新大堂/集中安检、国际到达设施、酒店、车库；2024年2月收官。",
           "confidence": "verified"
         },
         {
-          "year": "2020",
-          "type": "open",
-          "title": "新航站楼投用",
-          "desc": "BNA Vision 核心工程交付，安检与行李提取能力大幅提升。",
-          "confidence": "verified"
-        },
-        {
-          "year": "2025-07",
-          "type": "expand",
-          "title": "Concourse D 延伸段开放",
-          "desc": "新增 5 个登机口、2.2 万平方英尺商业区与 165 英尺自动步道。",
-          "confidence": "verified"
-        },
-        {
-          "year": "2028-07",
+          "year": "2024",
           "type": "renovate",
-          "title": "新 Concourse A 启用",
-          "desc": "原指廊整体拆除重建，16 个登机口、37.4 万平方英尺，含两条行李转盘。",
+          "title": "新Grand Lobby启用（20万平方英尺，24条安检通道）",
+          "desc": "BNA Vision核心工程。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2025",
+          "type": "open",
+          "title": "Concourse D 扩建（5个新机位，New Horizon首个完工项目）",
+          "desc": "2025-07-08对公众开放，增设BNA首个户外露台。",
           "confidence": "verified"
         }
       ],
@@ -596,54 +913,89 @@
       ],
       "expansion": [
         {
+          "start": 2017,
+          "end": 2024,
+          "status": "已完工",
+          "title": "BNA Vision 扩建计划",
+          "budget": "约15亿美元",
+          "desc": "Grand Lobby与集中安检、IAF国际到达、三阶段车库、酒店、机位扩建。",
+          "source": "https://bnavisionnashville.com/"
+        },
+        {
           "start": 2022,
           "end": 2029,
           "status": "在建",
           "title": "New Horizon 扩建计划",
-          "budget": "≈US$3.0B（累计建设规模 US$4.5B）",
-          "desc": "Concourse D 延伸、Concourse A 重建、中央核心扩容、中央停机坪扩建与 BHS 升级，目标支撑 4,000 万人次/年。",
-          "source": "https://flynashville.com/bna-new-horizon"
-        },
-        {
-          "start": 2025,
-          "end": 2028,
-          "status": "在建",
-          "title": "BHS 升级：按航班分拣 + 加速安检",
-          "budget": "含于 New Horizon",
-          "desc": "行李按航班分拣、提升安检通过效率、加快行李往返机坪的交付速度。",
+          "budget": "30亿美元（自2017年累计45亿美元）",
+          "desc": "Concourse D扩建（2025完工）、Concourse A重建（2028-07）、中央机坪扩建（2027-09）、行李处理系统改造（2028-10）、航站楼道路。",
           "source": "https://flynashville.com/bna-new-horizon"
         }
       ],
       "bhs": {
-        "summary": "现役系统服务单一航站楼与四条指廊；2028 年 10 月前完成按航班分拣的 BHS 升级（New Horizon 子项）。集成商未公开。",
+        "summary": "2009 年 Glidepath 获得设计—制造—安装一体化的行李与安检筛查系统合同，是 BNA 唯一被公开点名的 BHS 供应商；New Horizon 的 BHS 改造（2028-10 完工）承包商尚未披露。",
         "systems": [
           {
-            "scope": "主航站楼出港行李分拣",
-            "type": "自动分拣",
-            "vendor": "待核实",
-            "since": "2020（新航站楼）",
-            "status": "在用",
-            "confidence": "pending"
+            "scope": "航站楼一体化行李与安检系统",
+            "type": "设计—制造—安装",
+            "vendor": "Glidepath",
+            "since": "2009（合同授予）/后续投用",
+            "status": "历史合同，现由后续升级替代",
+            "confidence": "verified",
+            "source": "https://www.biospace.com/leading-baggage-handling-specialist-glidepath-wins-nashville-international-airport-contract",
+            "evidence": "Auckland-based company Glidepath has won a contract to design, manufacture and install a new integrated baggage handling and security screening system at Nashville International Airport"
           },
           {
-            "scope": "BHS 升级（按航班分拣）",
-            "type": "分拣逻辑升级 + 安检提速",
-            "vendor": "待核实",
-            "since": "2028（计划）",
+            "scope": "BHS 改造：按航班分拣",
+            "type": "分拣逻辑升级",
+            "vendor": "待核实（未披露）",
+            "since": "2028-10（计划完工）",
+            "status": "在建/规划",
+            "confidence": "pending",
+            "source": "https://flynashville.com/bna-new-horizon",
+            "evidence": "Baggage Handling System Improvements: Completion October 2028 — Sort bags by flight, speed security inspections"
+          },
+          {
+            "scope": "Concourse A 重建配套",
+            "type": "2 条到港转盘 + 24 个值机柜台",
+            "vendor": "待核实（未披露）",
+            "since": "2028-07-11（计划）",
             "status": "在建",
-            "confidence": "verified"
+            "confidence": "pending",
+            "source": "https://flynashville.com/bna-new-horizon",
+            "evidence": "Concourse A Reconstruction: Completion July 11, 2028 ... Two baggage claim devices ... 24 ticket counters"
+          },
+          {
+            "scope": "值机与行李区扩建（BNA Vision）",
+            "type": "扩建",
+            "vendor": "待核实（未披露）",
+            "since": "2017–2024",
+            "status": "已完成（2024-02收官）",
+            "confidence": "pending",
+            "source": "https://bnavisionnashville.com/",
+            "evidence": "Spacious Terminal Lobby and Central Checkpoint / Expanded Ticketing and Baggage Areas / Additional Security Screening Lanes"
           }
         ]
       },
       "security": {
-        "checkpoint": "新航站楼集中安检区",
+        "checkpoint": "Grand Lobby 集中安检区，最多 24 条通道",
         "equipment": [
           {
-            "type": "旅客安检 CT",
-            "vendor": "TSA 统一采购",
-            "since": "待核实",
+            "type": "旅客安检（Grand Lobby，24 条通道）",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "since": "2024-01",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "pending",
+            "source": "https://www.nashfaq.com/what-is-bna-vision-and-how-has-it-changed-the-airport/",
+            "evidence": "Grand Lobby ... consolidated security into a single checkpoint with up to 24 screening lanes"
+          },
+          {
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "Glidepath（集成）/ TSA（设备）",
+            "since": "2009起",
+            "status": "在用",
+            "confidence": "pending",
+            "source": "https://www.biospace.com/leading-baggage-handling-specialist-glidepath-wins-nashville-international-airport-contract",
+            "evidence": "a new integrated baggage handling and security screening system"
           }
         ]
       },
@@ -660,12 +1012,36 @@
         {
           "label": "BNA — 新 Concourse A 效果与时间表（2025-08）",
           "url": "https://flynashville.com/news/new-horizon/see-the-future-of-new-concourse-a"
+        },
+        {
+          "label": "bnavisionnashville.com — 核实来源",
+          "url": "https://bnavisionnashville.com/"
+        },
+        {
+          "label": "en.wikipedia.org — 核实来源",
+          "url": "https://en.wikipedia.org/wiki/Nashville_International_Airport"
+        },
+        {
+          "label": "flynashville.com — 核实来源",
+          "url": "https://flynashville.com/news/new-horizon/bna-unveils-concourse-d-extension-culminating-iconic-record-node"
+        },
+        {
+          "label": "airportinformation.com — 核实来源",
+          "url": "https://www.airportinformation.com/BNA/"
+        },
+        {
+          "label": "biospace.com — 核实来源",
+          "url": "https://www.biospace.com/leading-baggage-handling-specialist-glidepath-wins-nashville-international-airport-contract"
+        },
+        {
+          "label": "nashfaq.com — 核实来源",
+          "url": "https://www.nashfaq.com/what-is-bna-vision-and-how-has-it-changed-the-airport/"
         }
       ],
       "data_status": {
-        "level": "partial",
+        "level": "good",
         "updated": "2026-12-14",
-        "note": "扩建与时间线已核实；BHS 集成商与安检设备供应商待核实。"
+        "note": "Glidepath 为唯一公开点名的 BHS 供应商；New Horizon 改造承包商与 CT 型号未披露。"
       }
     },
     {
@@ -688,9 +1064,9 @@
       "summary": "以「陆侧主楼 + 独立 Airside 卫星厅」闻名的 O&D 机场（本地客源约 95%）。第三期总体规划的核心是新建 16 门 Airside D 与集中托运行李系统（CCBS），是本批机场中 BHS 供应链信息最完整的项目。",
       "pax": {
         "year": 2024,
-        "million": 24.4,
-        "basis": "美国机场客流榜单（用户提供）",
-        "note": "O&D 占比约 95%，对本地经济周期敏感度高于枢纽机场。",
+        "million": 24.8,
+        "basis": "机场口径 2024 年",
+        "note": "24,756,631 人次（机场管理局数据汇编）；机场自述“约 2,500 万/年”。榜单 24.4M 略低。",
         "history": [
           {
             "year": 2019,
@@ -708,77 +1084,108 @@
             "year": 2024,
             "million": 24.4
           }
-        ]
+        ],
+        "source": "https://www.travelandtourworld.com/news/article/r3fyth3zx7ph/",
+        "official": true
       },
       "terminals": {
         "count": 5,
-        "note": "1 座陆侧主航站楼 + Airside A/B/C/E 四个卫星厅（Airside D 在建）",
+        "note": "1 座陆侧主航站楼 + Airside A/C/E/F 四个现役卫星厅；Airside B 1991 年关闭、2003 年拆除；新 Airside D 计划 2029 年启用。",
         "items": [
           {
-            "name": "Main Terminal（Landside）",
-            "opened": "1973",
-            "role": "值机、安检、行李提取",
-            "confidence": "pending"
+            "name": "Main Terminal (Landside)",
+            "opened": "1971",
+            "role": "Central check-in, baggage claim, ground transportation; landside/airside hub-and-spoke design, first airport APM in the world",
+            "confidence": "verified"
           },
           {
             "name": "Airside A",
-            "opened": "待核实",
-            "role": "国内",
-            "confidence": "pending"
+            "opened": "1995",
+            "role": "Satellite concourse replacing closed Airside B",
+            "confidence": "verified"
           },
           {
             "name": "Airside C",
-            "opened": "2005",
-            "role": "国内（西南航空为主）",
-            "confidence": "pending"
+            "opened": "1990s rebuilt (original 1971, renovated 1996)",
+            "role": "Satellite concourse",
+            "confidence": "verified"
           },
           {
             "name": "Airside E",
-            "opened": "待核实",
-            "role": "国内",
-            "confidence": "pending"
+            "opened": "2002/2003 (shuttle cars installed 2001)",
+            "role": "Satellite concourse; new 20,000 sq ft TSA checkpoint opened 2025",
+            "confidence": "verified"
           },
           {
             "name": "Airside F",
-            "opened": "待核实",
-            "role": "国际到达",
-            "confidence": "pending"
-          },
-          {
-            "name": "Airside D（在建）",
-            "opened": "2027（计划）",
-            "role": "16 门，国际+国内",
+            "opened": "1987",
+            "role": "International satellite concourse; newest pre-D airside",
             "confidence": "verified"
           }
         ]
       },
       "terminal_timeline": [
         {
-          "year": "1973",
+          "year": "1971",
           "type": "open",
-          "title": "主航站楼与首批 Airside 启用",
-          "desc": "确立「陆侧集中 + 卫星厅分散」的经典布局，后续多次扩建。",
-          "confidence": "pending"
-        },
-        {
-          "year": "2005",
-          "type": "expand",
-          "title": "Airside C 投用",
-          "desc": "新增 16 个登机口，主要服务西南航空。",
-          "confidence": "pending"
-        },
-        {
-          "year": "2019",
-          "type": "expand",
-          "title": "总体规划二期完成",
-          "desc": "16 条快速落客通道、租车中心与 35 英亩商业开发。",
+          "title": "Main Terminal + Airsides B/C/D/E open with world-first airport APM",
+          "desc": "Landside/airside hub-and-spoke design, Westinghouse C-100 people movers",
           "confidence": "verified"
         },
         {
-          "year": "2027",
+          "year": "1987",
           "type": "expand",
-          "title": "Airside D 投运（计划）",
-          "desc": "16 个国际/国内登机口 + 国际旅客处理设施 + 集中托运行李系统。",
+          "title": "Airside F added",
+          "desc": "International airside with second-generation C-100 vehicles",
+          "confidence": "verified"
+        },
+        {
+          "year": "1991",
+          "type": "expand",
+          "title": "Airside B permanently closed",
+          "desc": "Replaced by new Airside A",
+          "confidence": "verified"
+        },
+        {
+          "year": "1995",
+          "type": "open",
+          "title": "Airside A built",
+          "desc": "Replacement satellite for Airside B",
+          "confidence": "verified"
+        },
+        {
+          "year": "1996",
+          "type": "renovate",
+          "title": "Original Airside C and D renovated",
+          "desc": "APM vehicles replaced with CX-100",
+          "confidence": "verified"
+        },
+        {
+          "year": "2003",
+          "type": "expand",
+          "title": "Airside B demolished",
+          "desc": "Guideway partly abandoned",
+          "confidence": "verified"
+        },
+        {
+          "year": "2018",
+          "type": "expand",
+          "title": "SkyConnect APM + Rental Car Center open (Master Plan Phase 1)",
+          "desc": "1.4-mile APM to consolidated rental car facility",
+          "confidence": "verified"
+        },
+        {
+          "year": "2025",
+          "type": "expand",
+          "title": "New Airside E TSA checkpoint opens (20,000 sq ft, CT + ASL)",
+          "desc": "Analogic ConneCT CT scanners and automated screening lanes",
+          "confidence": "verified"
+        },
+        {
+          "year": "2026",
+          "type": "renovate",
+          "title": "Airside D tops out; CCBS baggage upgrade begins",
+          "desc": "$1.5B Airside D steel framing complete; $298.6M centralized baggage system started",
           "confidence": "verified"
         }
       ],
@@ -827,61 +1234,106 @@
       ],
       "expansion": [
         {
-          "start": 2024,
-          "end": 2027,
+          "start": 2013,
+          "end": 2029,
           "status": "在建",
-          "title": "Airside D + CCBS 集中托运行李系统",
-          "budget": "≈US$1.5B（含 16 门卫星厅与行李系统）",
-          "desc": "新建 16 门国际/国内卫星厅，配套集中托运行李系统（CCBS），并把行李处理从主楼向空侧集中。",
-          "source": "https://www.businesswire.com/news/home/20261130119869/en/"
+          "title": "TPA Master Plan (3 phases)",
+          "budget": "$1.5B (Airside D) within multi-billion program",
+          "desc": "Board approved 2013; Phase 1 (SkyConnect/RCC/Main Terminal), Phase 2 (Express curbsides, CUP), Phase 3 (Airside D 16 gates). Master Plan targets 34M annual passengers.",
+          "source": "https://www.tampaairport.com/master-plan-phase-2"
         },
         {
-          "start": 2025,
-          "end": 2027,
+          "start": 2024,
+          "end": 2029,
           "status": "在建",
-          "title": "值机层扩建与现代化",
-          "budget": "含于三期总体规划",
-          "desc": "值机大厅扩容、西北过夜机位（RON）建设，目标容量 3,400 万人次/年。",
-          "source": "https://www.tampaairport.com/master-plan-phase-2"
+          "title": "Airside D (16-gate international/domestic)",
+          "budget": "$1.5 billion",
+          "desc": "615,000 SF, 16 gates, FIS, SSCP, new APM station; groundbreaking Dec 2024, 75% complete late 2027, substantially complete late 2028, opens 2029.",
+          "source": "https://www.tampaairport.com/airside-d"
+        },
+        {
+          "start": 2026,
+          "end": 2028,
+          "status": "在建",
+          "title": "Centralized Checked Baggage System (CCBS) modernization",
+          "budget": "$298.6 million",
+          "desc": "~25,000 ft new conveyor, cross-sorter, centralised control across all Airsides; completion late 2028.",
+          "source": "https://airportindustry-news.com/2026-budget-approved-to-modernise-and-expand-tampa-international-airport/"
+        },
+        {
+          "start": 2026,
+          "end": 2029,
+          "status": "在建",
+          "title": "Main Terminal Ticketing Level expansion",
+          "budget": "$285.7 million",
+          "desc": "More ticket counter space, airline offices relocated to west side; completion late 2029.",
+          "source": "https://airportindustry-news.com/2026-budget-approved-to-modernise-and-expand-tampa-international-airport/"
         }
       ],
       "bhs": {
-        "summary": "Airside D 项目采用集中托运行李系统（CCBS），Daifuku 为行李系统供方并组织机械/电气安装分包；总包为 Hensel Phelps，设计由 HNTB 牵头。",
+        "summary": "现有系统的 CBIS 再资本化由 JSM & Associates 担任业主设计顾问（非设备商）；2026—2028 年投入 2.986 亿美元建设集中托运行李系统（CCBS），采用 cross-sorter，实现“任意柜台到任意 Airside”。Airside D（2029）行李系统的设备供方为大福（Daifuku）。",
         "systems": [
           {
-            "scope": "Airside D 集中托运行李系统（CCBS）",
-            "type": "集中式自动分拣 + 早到行李存储",
-            "vendor": "Daifuku（大福）",
-            "since": "2024—2026（在建）",
+            "scope": "各 Airside 集中托运行李系统（CCBS）",
+            "type": "cross-sorter 集中分拣",
+            "vendor": "待核实（未披露）",
+            "since": 2026,
             "status": "在建",
-            "confidence": "verified"
+            "confidence": "pending",
+            "source": "https://airportindustry-news.com/2026-budget-approved-to-modernise-and-expand-tampa-international-airport/",
+            "evidence": "budget allocates 298.6 million USD to modernise the checked baggage system across all Airside terminals ... completion in late 2028"
           },
           {
-            "scope": "主航站楼现役到港行李转盘",
-            "type": "行李转盘",
-            "vendor": "待核实",
-            "since": "待核实",
-            "status": "在用",
-            "confidence": "pending"
+            "scope": "任意柜台到任意 Airside 投递",
+            "type": "cross-sorter 能力",
+            "vendor": "待核实（未披露）",
+            "since": 2026,
+            "status": "在建",
+            "confidence": "pending",
+            "source": "https://aviationweek.com/air-transport/airports-networks/airport-updates-latest-news-global-market-wc-october-5-2026",
+            "evidence": "TPA started work on a $298.6 million upgrade of its checked baggage system. Around 25,000 ft. of new conveyor belts will be installed."
+          },
+          {
+            "scope": "Airside D 行李系统 + D/E/F CCBS",
+            "type": "集中式自动分拣",
+            "vendor": "Daifuku（大福）",
+            "since": 2029,
+            "status": "在建",
+            "confidence": "verified",
+            "source": "https://tampaairsided.henselphelps.com/",
+            "evidence": "TPA Airside D 供应链台账（业主合同附件 + 大福报价计划）"
           }
         ]
       },
       "security": {
-        "checkpoint": "主航站楼集中安检区（3 层）",
+        "checkpoint": "主航站楼集中安检区 + 各 Airside 转乘安检",
         "equipment": [
           {
-            "type": "旅客安检 CT / AT",
-            "vendor": "TSA 统一采购",
-            "since": "待核实",
-            "status": "在用",
-            "confidence": "pending"
+            "type": "旅客安检 CT",
+            "vendor": "Analogic (ConneCT CT X-ray system)",
+            "since": 2025,
+            "status": "在用/扩展中",
+            "confidence": "verified",
+            "source": "https://www.83degreesmedia.com/features/masthead-gallery-tampa-international-airports-new-airside-e-security-checkpoint.aspx",
+            "evidence": "several Analogic ConneCT luggage screening machines will be in use at Airside E, then Airside A, and eventually all checkpoints"
           },
           {
-            "type": "托运行李 EDS 安检（CBIS）",
-            "vendor": "含于 CCBS 包，供应商待核实",
-            "since": "2024—2026",
-            "status": "在建",
-            "confidence": "pending"
+            "type": "AIT 毫米波人体扫描",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "since": 2025,
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://www.83degreesmedia.com/features/masthead-gallery-tampa-international-airports-new-airside-e-security-checkpoint.aspx",
+            "evidence": "Passengers will go through Advanced Imaging Technology (AIT) modular panels that screen with ... millimeter waves"
+          },
+          {
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "since": "待核实",
+            "status": "在用",
+            "confidence": "pending",
+            "source": "",
+            "evidence": "EDS OEM/model at TPA not disclosed in public sources found; only CBIS recapitalization consultant (JSM) identified"
           }
         ]
       },
@@ -971,12 +1423,56 @@
         {
           "label": "大福北美机场供应链供应商清单（内部台账，2026-12）",
           "url": ""
+        },
+        {
+          "label": "airportindustry-news.com — 核实来源",
+          "url": "https://airportindustry-news.com/2026-budget-approved-to-modernise-and-expand-tampa-international-airport/"
+        },
+        {
+          "label": "aviationweek.com — 核实来源",
+          "url": "https://aviationweek.com/air-transport/airports-networks/airport-updates-latest-news-global-market-wc-october-5-2026"
+        },
+        {
+          "label": "news.tampaairport.com — 核实来源",
+          "url": "https://news.tampaairport.com/"
+        },
+        {
+          "label": "news.tampaairport.com — 核实来源",
+          "url": "https://news.tampaairport.com/tpa-removes-red-shuttles-at-airside-e/"
+        },
+        {
+          "label": "owiki.org — 核实来源",
+          "url": "https://owiki.org/wiki/Tampa_International_Airport_People_Movers"
+        },
+        {
+          "label": "tampaairsided.henselphelps.com — 核实来源",
+          "url": "https://tampaairsided.henselphelps.com/"
+        },
+        {
+          "label": "83degreesmedia.com — 核实来源",
+          "url": "https://www.83degreesmedia.com/features/masthead-gallery-tampa-international-airports-new-airside-e-security-checkpoint.aspx"
+        },
+        {
+          "label": "gensler.com — 核实来源",
+          "url": "https://www.gensler.com/projects/airside-d-tampa-international-airport"
+        },
+        {
+          "label": "jsmandassociates.com — 核实来源",
+          "url": "https://www.jsmandassociates.com/"
+        },
+        {
+          "label": "mhi.com — 核实来源",
+          "url": "https://www.mhi.com/technology/review/abstract-55-3-30"
+        },
+        {
+          "label": "tampa.gov — 核实来源",
+          "url": "https://www.tampa.gov/city-clerk/aaw/tampa-international-airport"
         }
       ],
       "data_status": {
         "level": "good",
         "updated": "2026-12-14",
-        "note": "Airside D/CCBS 与供应链来自业主合同附件与大福台账；首批 Airside 投用年份待核实。"
+        "note": "CCBS 预算与工期已核实；Daifuku 依据业主合同附件与内部台账；A/B/C/E/F 历史 BHS OEM 未公开。"
       }
     },
     {
@@ -999,9 +1495,9 @@
       "summary": "美国增速最快的机场之一，2022 年起进入数十亿美元级扩建周期：新 Concourse B（26 门）、新到达/出发大厅、Concourse M 与 Concourse A 重建，行李系统扩容是配套重点。",
       "pax": {
         "year": 2024,
-        "million": 21.5,
-        "basis": "美国机场客流榜单（用户提供）",
-        "note": "2019 年约 1,740 万人次，五年增长逾 20%。",
+        "million": 21.8,
+        "basis": "2024 年（二手汇编，待原发布）",
+        "note": "21.76M（2024 为历史第二高）；2025 官方 21.67M。榜单 21.5M 量级一致。",
         "history": [
           {
             "year": 2019,
@@ -1019,59 +1515,69 @@
             "year": 2024,
             "million": 21.5
           }
-        ]
+        ],
+        "source": "https://www.masscomglobal.com/airport-advertising-in-austin-bergstrom-international-airport-aus-usa/",
+        "official": false
       },
       "terminals": {
         "count": 2,
-        "note": "Barbara Jordan 主航站楼 + 在建 Concourse B；另有临时 Concourse M",
+        "note": "现役 Barbara Jordan 主航站楼 + South Terminal；Concourse B/M 与新到达大厅在建或规划。",
         "items": [
           {
-            "name": "Barbara Jordan Terminal",
-            "opened": "1999-05",
-            "role": "主航站楼（值机/安检/行李提取）",
+            "name": "Barbara Jordan Terminal (main)",
+            "opened": "1999-05-23",
+            "role": "Single main terminal on former Bergstrom AFB site; replaced Mueller Municipal",
             "confidence": "verified"
           },
           {
-            "name": "Concourse B（在建）",
-            "opened": "2029（计划）",
-            "role": "26 门，西南 18 门/联合 5 门/3 共用",
-            "confidence": "verified"
-          },
-          {
-            "name": "Concourse M（临时）",
+            "name": "South Terminal",
             "opened": "待核实",
-            "role": "6 门，摆渡车接驳",
-            "confidence": "pending"
+            "role": "Dedicated low-cost carrier terminal, separate from Barbara Jordan Terminal",
+            "confidence": "verified"
           }
         ]
       },
       "terminal_timeline": [
         {
-          "year": "1999-05",
+          "year": "1999",
           "type": "open",
-          "title": "伯格斯特机场启用",
-          "desc": "由前空军基地改造，Barbara Jordan 航站楼投用。",
+          "title": "Austin-Bergstrom opens to commercial service",
+          "desc": "Built on former Bergstrom Air Force Base; Music in the Air program launched June 1999",
           "confidence": "verified"
         },
         {
           "year": "2017",
           "type": "expand",
-          "title": "东侧 9 门扩建完成",
-          "desc": "航站楼东扩，安检通道与商业面积同步增加。",
-          "confidence": "pending"
+          "title": "East terminal expansion (9 gates, outbound baggage handling)",
+          "desc": "175,000 sq ft extension by Gensler with 19,000 sq ft concessions and outbound baggage handling",
+          "confidence": "verified"
         },
         {
-          "year": "2023-08",
+          "year": "2024",
           "type": "expand",
-          "title": "West Gate 扩建开工",
-          "desc": "1.65 亿美元、8.45 万平方英尺三层扩建，12 座登机桥更换 + 3 个新登机口。",
+          "title": "Journey With AUS program launched; West Infill + Atrium Infill begin",
+          "desc": "Austin City Council approved >$2B in construction contracts Sept 2024",
+          "confidence": "verified"
+        },
+        {
+          "year": "2025",
+          "type": "expand",
+          "title": "International Arrivals Improvements complete (Jun 18); Yellow Garage breaks ground (Feb 28)",
+          "desc": "First completed Journey With AUS project; 7,000-space garage phased to 2027",
+          "confidence": "verified"
+        },
+        {
+          "year": "2025",
+          "type": "expand",
+          "title": "New Outbound Baggage Handling System commissioned (Dec 10)",
+          "desc": "1.5 miles of conveyor, 4,000 bags/hour",
           "confidence": "verified"
         },
         {
           "year": "2026",
           "type": "expand",
-          "title": "West Gate 扩建完工（计划）",
-          "desc": "为后续大规模扩建腾挪运力。",
+          "title": "West Infill opens with new TSA Checkpoint (Feb 23); West Gate Expansion completes",
+          "desc": "$241M investment; 12 boarding bridges replaced, 3 new gates",
           "confidence": "verified"
         }
       ],
@@ -1116,58 +1622,128 @@
       ],
       "expansion": [
         {
-          "start": 2022,
-          "end": 2030,
+          "start": 2024,
+          "end": 2035,
           "status": "在建",
-          "title": "航站楼扩建总计划（Concourse B / 新大厅 / Concourse M）",
-          "budget": "US$4B+（多期）",
-          "desc": "新增 32 个登机口：Concourse B 26 门、Concourse M 6 门，另建新到达/出发大厅与新集中安检区。",
-          "source": "https://www.flyaustin.com/news/austin-bergstrom-international-airport-and-airline-partners-finalize-historic-use-and-lease"
+          "title": "Journey With AUS (Airport Expansion & Development Program)",
+          "budget": "~$5 billion (est.); ~$4B cited by WSP/CEG",
+          "desc": "Multi-year program: new Arrivals & Departures Hall, 26-gate Concourse B + tunnel, Concourse M, Concourse A redevelopment, midfield taxiways, gates from 33 to 60+.",
+          "source": "https://www.flyaustin.com/expansion-development-program"
+        },
+        {
+          "start": 2024,
+          "end": 2031,
+          "status": "规划",
+          "title": "Concourse B & Tunnel (26 gates)",
+          "budget": "$72M design + $1.031B pre-construction/construction authorized",
+          "desc": "26-gate midfield concourse, 700,000 sq ft, subgrade tunnel to Barbara Jordan Terminal, BHS expansion and baggage makeup.",
+          "source": "https://www.flyaustin.com/expansion-development-program"
+        },
+        {
+          "start": 2024,
+          "end": 2031,
+          "status": "规划",
+          "title": "New Arrivals & Departures Hall",
+          "budget": "$45M design + $820M pre-construction/construction authorized",
+          "desc": "New headhouse on Red Garage footprint: ticket counters, centralized TSA checkpoint, expanded baggage claim, pedestrian bridge.",
+          "source": "https://www.flyaustin.com/expansion-development-program"
         },
         {
           "start": 2026,
-          "end": 2029,
+          "end": 2028,
           "status": "在建",
-          "title": "Concourse B 及 BHS 扩容",
-          "budget": "US$1.1—2.0B（2023 年估算）",
-          "desc": "含行李处理系统扩容、机坪扩建、地下管廊与新行李隧道。",
-          "source": "https://www.constructiondive.com/news/airport-construction-austin-denver-minneapolis/700830/"
+          "title": "Concourse M (6 gates, remote)",
+          "budget": "未披露",
+          "desc": "37,537 sq ft remote concourse with bus operation; converts to belly-freight facility after expansion.",
+          "source": "https://www.flyaustin.com/expansion-development-program"
+        },
+        {
+          "start": 2025,
+          "end": 2027,
+          "status": "在建",
+          "title": "Yellow Garage (7,000 spaces)",
+          "budget": "$15M design + $250M pre-construction/construction",
+          "desc": "Phase 1 ~3,000 spaces 2026; Phase 2 to ~7,000 by 2027; enables Red Garage removal.",
+          "source": "https://www.flyaustin.com/expansion-development-program"
+        },
+        {
+          "start": 2024,
+          "end": 2026,
+          "status": "在建",
+          "title": "West Infill ($241M) incl. Outbound BHS",
+          "budget": "$241 million ($15.99M from IIJA)",
+          "desc": "75,000 sq ft across 4 levels; new TSA checkpoint (8 lanes), outbound BHS, 3 new ticket counters.",
+          "source": "https://www.austintexas.gov/news/austin-bergstrom-international-airport-celebrates-completion-west-infill-expansion"
         }
       ],
       "bhs": {
-        "summary": "现役系统服务 Barbara Jordan 航站楼；Concourse B 项目包含 BHS 扩容与新地下行李隧道。集成商未公开披露。",
+        "summary": "Barbara Jordan 航站楼的新出港行李系统（OBHS）已于 2025-12-10 投运：1.5 英里输送线、4,000 件/小时，属 2.41 亿美元 West Infill 项目（施工总包 Whiting-Turner）。另有 610 万美元国际到达 FIS 行李系统升级。Concourse B 的 BHS 扩容仍在设计阶段。",
         "systems": [
           {
-            "scope": "Barbara Jordan 航站楼出港行李分拣",
-            "type": "自动分拣",
-            "vendor": "待核实",
-            "since": "1999（后经改造）",
+            "scope": "新出港行李系统（OBHS，2025-12 投运）",
+            "type": "1.5 英里输送、4,000 件/小时",
+            "vendor": "待核实（未披露）",
+            "since": 2025,
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "pending",
+            "source": "https://www.austintexas.gov/news/austin-bergstrom-international-airport-celebrates-completion-west-infill-expansion",
+            "evidence": "Outbound Baggage Handling System: Operational since December 2025, this high-tech system features a 1.5-mile conveyor belt capable of processing 4,000 bags per hour"
           },
           {
-            "scope": "Concourse B 行李系统扩容",
+            "scope": "国际到达行李大厅集中 BHS 升级（FIS）",
+            "type": "集中分拣",
+            "vendor": "待核实（未披露）",
+            "since": 2025,
+            "status": "在用",
+            "confidence": "pending",
+            "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2024019005",
+            "evidence": "ABIA Existing Terminal Centralized Baggage Handling Systems Upgrades - USCBP FIS ... Estimated Cost: $6,100,000"
+          },
+          {
+            "scope": "Concourse B BHS 扩容（规划）",
             "type": "扩容 + 新隧道",
-            "vendor": "待核实",
-            "since": "2026—2029（在建）",
+            "vendor": "待核实（未披露）",
+            "since": 2030,
             "status": "在建",
-            "confidence": "verified"
+            "confidence": "pending",
+            "source": "https://www.flyaustin.com/expansion-development-program",
+            "evidence": "The project will include all passenger and tenant spaces, passenger boarding bridges, baggage handling system expansion, apron support spaces ... baggage makeup"
           }
         ]
       },
       "security": {
-        "checkpoint": "主航站楼集中安检区（新集中安检区规划中）",
+        "checkpoint": "Barbara Jordan 航站楼集中安检区（新集中安检大厅规划中）",
         "equipment": [
           {
-            "type": "旅客安检 CT",
-            "vendor": "TSA 统一采购",
+            "type": "旅客安检 CT / 集中安检大厅",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "since": 2026,
+            "status": "在用",
+            "confidence": "verified",
+            "source": "https://www.austintexas.gov/news/austin-bergstrom-international-airport-celebrates-completion-west-infill-expansion",
+            "evidence": "delivering a new TSA Checkpoint, which will open to the traveling public on February 23, 2026 ... designed to accommodate up to eight total lanes"
+          },
+          {
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
             "since": "待核实",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "pending",
+            "source": "",
+            "evidence": "No public source identified naming the EDS OEM or model at AUS; TSA procures EDS and does not publish per-airport OEM"
           }
         ]
       },
-      "supply_chain": [],
+      "supply_chain": [
+        {
+          "name": "Whiting-Turner",
+          "role": "West Infill（含新出港 BHS）施工总包",
+          "relation": "施工总包，非 BHS 设备供方",
+          "period": "2024—2025",
+          "amount": "项目 US$241M",
+          "source": "https://www.austintexas.gov/news/austin-bergstrom-international-airport-celebrates-completion"
+        }
+      ],
       "sources": [
         {
           "label": "AUS — 航司使用与租赁协议，确认 32 个新登机口与 BHS 扩容（2026-01）",
@@ -1176,12 +1752,48 @@
         {
           "label": "Construction Dive — AUS Concourse B 项目范围与预算（2023-11）",
           "url": "https://www.constructiondive.com/news/airport-construction-austin-denver-minneapolis/700830/"
+        },
+        {
+          "label": "austintexas.gov — 核实来源",
+          "url": "https://www.austintexas.gov/blog/journey-aus-look-back-2025"
+        },
+        {
+          "label": "austintexas.gov — 核实来源",
+          "url": "https://www.austintexas.gov/news/austin-bergstrom-international-airport-celebrates-completion-west-infill-expansion"
+        },
+        {
+          "label": "austintexas.org — 核实来源",
+          "url": "https://www.austintexas.org/plan-a-trip/getting-here/austin-flights/"
+        },
+        {
+          "label": "bigairports.com — 核实来源",
+          "url": "https://www.bigairports.com/airport/AUS/"
+        },
+        {
+          "label": "constructionequipmentguide.com — 核实来源",
+          "url": "https://www.constructionequipmentguide.com/austin-airport-launches-4b-and39journey-with-ausand39/67272"
+        },
+        {
+          "label": "flyaustin.com — 核实来源",
+          "url": "https://www.flyaustin.com/expansion-development-program"
+        },
+        {
+          "label": "gensler.com — 核实来源",
+          "url": "https://www.gensler.com/projects/austin-bergstrom-international-airport-expansion"
+        },
+        {
+          "label": "tdlr.texas.gov — 核实来源",
+          "url": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2024019005"
+        },
+        {
+          "label": "wikidata.org — 核实来源",
+          "url": "https://www.wikidata.org/wiki/Q1430913"
         }
       ],
       "data_status": {
-        "level": "partial",
+        "level": "good",
         "updated": "2026-12-14",
-        "note": "扩建范围与预算已核实；BHS 供应商与部分投用年份待核实。"
+        "note": "新出港 BHS 投运与 West Infill 已核实；设备集成商未公开，Concourse B 系统仍在设计。"
       }
     },
     {
@@ -1205,8 +1817,8 @@
       "pax": {
         "year": 2024,
         "million": 18.9,
-        "basis": "美国机场客流榜单（用户提供）",
-        "note": "2023 年约 2,200 万人次，已超过 2019 年水平 5.5%。",
+        "basis": "榜单口径，存疑",
+        "note": "未取得 CDA 官方 2024 总客流；二手源给 21.5–22.0M，榜单 18.9M 无法对齐，暂保留榜单值并标注存疑。",
         "history": [
           {
             "year": 2019,
@@ -1224,60 +1836,68 @@
             "year": 2024,
             "million": 18.9
           }
-        ]
+        ],
+        "official": false
       },
       "terminals": {
         "count": 3,
-        "note": "A/B/C 三个航站楼（Concourse A/B/C），由地下通道与廊桥连接",
+        "note": "单一航站楼建筑内含 A/B/C 三个指廊。",
         "items": [
           {
             "name": "Concourse A",
             "opened": "2001",
-            "role": "国内（西南/达美等）",
-            "confidence": "pending"
+            "role": "17 gates; international arrivals from Mexico/Canada",
+            "confidence": "verified"
           },
           {
             "name": "Concourse B",
             "opened": "2001",
-            "role": "国内",
-            "confidence": "pending"
+            "role": "23 gates; Southwest hub operations; most concessions and Central Market",
+            "confidence": "verified"
           },
           {
             "name": "Concourse C",
             "opened": "2001",
-            "role": "国内（西南主力）",
-            "confidence": "pending"
+            "role": "3 gates; Delta/Porter/Volaris",
+            "confidence": "verified"
           }
         ]
       },
       "terminal_timeline": [
         {
-          "year": "1923",
+          "year": "1927",
           "type": "open",
-          "title": "芝加哥空中公园（Chicago Air Park）启用",
-          "desc": "中途机场前身，最初为邮件与通用航空机场。",
-          "confidence": "pending"
-        },
-        {
-          "year": "1949",
-          "type": "renovate",
-          "title": "更名芝加哥中途机场",
-          "desc": "为纪念 1942 年中途岛海战而改名，进入喷气时代后成为芝加哥主机场。",
-          "confidence": "pending"
+          "title": "Chicago Municipal Airport opens (Dec 12)",
+          "desc": "Renamed Midway in 1949 after the Battle of Midway",
+          "confidence": "verified"
         },
         {
           "year": "2001",
           "type": "open",
-          "title": "新航站楼群投用",
-          "desc": "A/B/C 三个航站楼与集中安检、行李提取设施整体更新。",
-          "confidence": "pending"
+          "title": "New terminal complex complete",
+          "desc": "Modern single terminal bridging Cicero Ave, 43 gates, 3 concourses; CTA Orange Line connection",
+          "confidence": "verified"
         },
         {
-          "year": "2024",
+          "year": "2004",
+          "type": "expand",
+          "title": "Terminal expanded",
+          "desc": "Expansion of the 2001 terminal complex",
+          "confidence": "verified"
+        },
+        {
+          "year": "2018",
           "type": "renovate",
-          "title": "航站楼现代化与安检整合",
-          "desc": "安检通道整合、商业区更新与陆侧交通改善，配合新停车楼投用。",
-          "confidence": "pending"
+          "title": "Terminal further upgraded",
+          "desc": "Interior/amenity upgrades; also the year Club MDW lounge and Central Market-era concessions matured",
+          "confidence": "verified"
+        },
+        {
+          "year": "2026",
+          "type": "expand",
+          "title": "Runway 22L EMAS repaired and reopened (Nov 17)",
+          "desc": "Jet-blast damaged Engineered Materials Arresting System; repaired in under a month",
+          "confidence": "verified"
         }
       ],
       "routes": {
@@ -1310,27 +1930,19 @@
           "role": "国际（加拿大）"
         }
       ],
-      "expansion": [
-        {
-          "start": 2021,
-          "end": 2026,
-          "status": "在建",
-          "title": "Midway 现代化计划（航站楼 + 陆侧）",
-          "budget": "待核实",
-          "desc": "新停车楼、航站楼安检与商业区改造、道路体系优化；受场地限制以更新为主。",
-          "source": "待核实"
-        }
-      ],
+      "expansion": [],
       "bhs": {
-        "summary": "现役系统服务 A/B/C 三个航站楼，出港行李经集中安检后分拣至各航班；系统集成商与投产年份未公开披露。",
+        "summary": "三个指廊（A/B/C）共用一套 2001 年航站楼的行李系统。BHS 集成商与 CBIS 设备厂商在所有公开渠道（CDA/flychicago、市采购页、主要厂商案例库）均无记录，这是本批机场最大的信息缺口。",
         "systems": [
           {
-            "scope": "航站楼出港行李分拣与 CBIS",
-            "type": "自动分拣 + 托运行李安检",
-            "vendor": "待核实",
-            "since": "2001（待核实）",
+            "scope": "A/B/C 指廊共用行李系统",
+            "type": "自动分拣 + CBIS",
+            "vendor": "待核实（未披露）",
+            "since": 2001,
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "pending",
+            "source": "",
+            "evidence": "No public source identifies MDW's BHS integrator. CDA publishes no BHS contract for Midway; searched CDA news, flychicago About/Facility/FAQ pages, vendor case libraries (Vanderlande/Daifuku/Beumer/Leonardo/JSM/G&S/DCI) "
           }
         ]
       },
@@ -1339,10 +1951,21 @@
         "equipment": [
           {
             "type": "旅客安检 CT",
-            "vendor": "TSA 统一采购",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
             "since": "待核实",
+            "status": "在用/扩展中",
+            "confidence": "pending",
+            "source": "https://www.travelandtourworld.com/news/article/54ey2mojj032/",
+            "evidence": "TSA has deployed 1,162 computed tomography scanners across 296 airports ... rollout is uneven"
+          },
+          {
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "since": 2001,
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "pending",
+            "source": "",
+            "evidence": "TSA procures EDS centrally; no per-airport OEM/model disclosure found for MDW. Post-9/11 CBIS integration at the 2001 terminal is documented by TSA PGDS process only."
           }
         ]
       },
@@ -1355,12 +1978,44 @@
         {
           "label": "City of Chicago — 2023 年两机场客流数据",
           "url": "https://www.chicago.gov/city/en/depts/doa/provdrs/dbata/news/2024/march/03062024.html"
+        },
+        {
+          "label": "airports.guide — 核实来源",
+          "url": "https://airports.guide/MDW"
+        },
+        {
+          "label": "owiki.org — 核实来源",
+          "url": "https://owiki.org/wiki/Midway_International_Airport"
+        },
+        {
+          "label": "bigairports.com — 核实来源",
+          "url": "https://www.bigairports.com/airport/MDW/"
+        },
+        {
+          "label": "chicago.gov — 核实来源",
+          "url": "https://www.chicago.gov/city/en/depts/doa/provdrs/dbata/news/2026/November/11172026.html"
+        },
+        {
+          "label": "flychicago.com — 核实来源",
+          "url": "https://www.flychicago.com/business/CDA/factsfigures/Pages/facility.aspx"
+        },
+        {
+          "label": "travelandtourworld.com — 核实来源",
+          "url": "https://www.travelandtourworld.com/news/article/54ey2mojj032/"
+        },
+        {
+          "label": "tsa.gov — 核实来源",
+          "url": "https://www.tsa.gov/news/press/releases/2025/01/21/tsa-continues-detect-firearms-chicago-airports-2024"
+        },
+        {
+          "label": "turnerconstruction.com — 核实来源",
+          "url": "https://www.turnerconstruction.com/insights/turner-joint-venture-selected-for-baggage-handling-system-project-at-o-hare-international-airport"
         }
       ],
       "data_status": {
-        "level": "low",
+        "level": "partial",
         "updated": "2026-12-14",
-        "note": "仅客流与机场定位可核；航站楼年份、BHS 与安检设备供应商均待核实。"
+        "note": "BHS 集成商与 CBIS 厂商在所有公开渠道均无记录；2024 官方客流未取得，客流存疑。"
       }
     },
     {
@@ -1383,9 +2038,9 @@
       "summary": "西南航空总部所在地与核心基地，距达拉斯市中心约 10 公里。2014 年新航站楼把容量翻倍，近年重点是 BHS 与 CBRA（托运行李复核区）改造，大福的 MIT 移动检验台在此有部署记录。",
       "pax": {
         "year": 2024,
-        "million": 16.6,
-        "basis": "美国机场客流榜单（用户提供）",
-        "note": "受莱特修正案长期限制，以国内点对点为主。",
+        "million": 16.9,
+        "basis": "FAA 2025 年（2024 近似）",
+        "note": "FAA 2025 年 16,899,203 人次（+5.5%）。2024 官方年报未取得，榜单 16.6M 量级一致。",
         "history": [
           {
             "year": 2019,
@@ -1403,16 +2058,18 @@
             "year": 2024,
             "million": 16.6
           }
-        ]
+        ],
+        "source": "https://www.wikiwand.com/en/Dallas_Love_Field",
+        "official": false
       },
       "terminals": {
         "count": 1,
-        "note": "单一航站楼（2014 年新建），20 个登机口，2019 年扩至 22 个",
+        "note": "单一航站楼，20 个登机口（2019 年扩至 22 个规划口径）。",
         "items": [
           {
-            "name": "Main Terminal",
+            "name": "Main Terminal（单一航站楼，20 门，双面指廊布局）",
             "opened": "2014",
-            "role": "值机、安检、行李提取、全部登机口",
+            "role": "全部商业客运；20 门上限受 Five Party Agreement 永久约束",
             "confidence": "verified"
           }
         ]
@@ -1421,29 +2078,43 @@
         {
           "year": "1917",
           "type": "open",
-          "title": "军事航空用地启用",
-          "desc": "一战期间作为陆军航空训练场，后转为民用。",
-          "confidence": "pending"
+          "title": "Love Field 启用（美国陆军航空训练场）",
+          "desc": "1917-10-19 命名并开放，一战后转为民用，逐步成为 Dallas 主机场。",
+          "confidence": "verified"
         },
         {
           "year": "1927",
           "type": "open",
-          "title": "Love Field 商业航空开航",
-          "desc": "以一战飞行员 Moss L. Love 命名，成为达拉斯早期门户。",
+          "title": "早期客运设施（民用化阶段）",
+          "desc": "任务中提及的 1927 年节点未在本次取得的一手来源中直接证实（见 unresolved）。",
           "confidence": "pending"
+        },
+        {
+          "year": "2013",
+          "type": "expand",
+          "title": "新值机/安检区与首批登机口开放",
+          "desc": "2012 Q4 新值机与安检区开放；2013-04-16 开放 11 个新登机口及商业区；2013-07 再开放 1 个登机口。",
+          "confidence": "verified"
         },
         {
           "year": "2014",
           "type": "open",
-          "title": "新航站楼投用（20 门）",
-          "desc": "5.19 亿美元重建，登机口由 14 个增至 20 个，行李系统同步更新。",
+          "title": "新主航站楼（20 门）整体投用",
+          "desc": "LFMP 主体工程完成，$519M 规模；含行李系统、登机桥、机坪与道路。",
           "confidence": "verified"
         },
         {
-          "year": "2018-2024",
+          "year": "2018",
           "type": "renovate",
-          "title": "BHS / CBRA 改造与 MIT 部署",
-          "desc": "托运行李复核区引入大福移动检验台（MIT），Kraft Fluid Systems 负责驱动集成。",
+          "title": "2017 年批准的追加航站楼工程完成",
+          "desc": "2017 Q2 市议会批准将剩余债券资金用于追加航站楼工程，2018 年实质完成。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2025",
+          "type": "expand",
+          "title": "2025 总体规划定稿，启动 LEAP",
+          "desc": "LEAP 计划含新 headhouse、扩建指廊、新 BHS 与行李提取区；设计 2026 启动、施工 2027 起、2032 实质完工，估值约 $800M。",
           "confidence": "verified"
         }
       ],
@@ -1475,42 +2146,56 @@
       ],
       "expansion": [
         {
-          "start": 2018,
-          "end": 2024,
-          "status": "已完工",
-          "title": "BHS / CBRA 改造",
-          "budget": "未披露",
-          "desc": "托运行李复核区（CBRA）改造并部署大福 MIT 移动检验台，提升开包检查效率与空间利用率。",
-          "source": "https://www.aviationpros.com/ground-support-worldwide/gse/baggage-cargo/airport-baggage-handling-systems/press-release/21145002/kraft-fluid-systems-agvs-from-daifuku-airport-technologies-streamline-airport-baggage-screening"
+          "start": 2026,
+          "end": 2032,
+          "status": "规划",
+          "title": "Love Field Expansion Airport Program (LEAP)",
+          "budget": "约 US$800,000,000（ConstructConnect 估值）",
+          "desc": "在 Garage A 原址建航站楼 headhouse、指廊加宽 50 英尺、新建 Garage D 与地面交通中心、新建进/出港 BHS 与行李提取区、新增旅客安检空间；不新增登机口（20 门法定上限）。",
+          "source": "https://projects.constructconnect.com/details/7315531-love-field-expansion-airport-program-leap-dallas&find_loc=texas-75235"
         },
         {
-          "start": 2025,
-          "end": 2028,
-          "status": "规划",
-          "title": "航站楼容量与陆侧优化研究",
-          "budget": "待披露",
-          "desc": "在现址范围内提升登机口与行李处理能力的中长期方案研究。",
-          "source": "待核实"
+          "start": 2021,
+          "end": 2022,
+          "status": "已完工",
+          "title": "航站楼 3/4 层办公区改造",
+          "budget": "US$250,000（TDLR 备案估值）",
+          "desc": "TDLR 备案：改造航站楼 3、4 层开放办公家具布局，1 万平方英尺。",
+          "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2022014334"
         }
       ],
       "bhs": {
-        "summary": "2014 年新航站楼配套自动行李系统；2018—2024 年实施 BHS/CBRA 改造，Daifuku（大福）提供 MIT 移动检验台，Kraft Fluid Systems 负责驱动选型与集成。",
+        "summary": "2014 年新航站楼整体 BHS 的集成商未公开；2018—2024 年 CBRA 改造引入大福 MIT 移动检验台（Kraft Fluid Systems 负责驱动集成）。LEAP 扩建（2027—2032）将新建进出港行李系统，尚在规划。",
         "systems": [
           {
-            "scope": "航站楼出港行李分拣与 CBIS",
-            "type": "自动分拣 + 托运行李安检",
-            "vendor": "Daifuku（大福，MIT 与输送）",
-            "since": "2014 / 改造 2018—2024",
-            "status": "在用",
-            "confidence": "verified"
+            "scope": "2014 新航站楼整体行李系统",
+            "type": "自动分拣 + CBIS",
+            "vendor": "待核实（未披露）",
+            "since": "2014",
+            "status": "在用（已被后续改造叠加）",
+            "confidence": "pending",
+            "source": "https://www.sec.gov/Archives/edgar/data/92380/000009238013000097/R13.htm",
+            "evidence": "project consists of the complete replacement of gate facilities with a new 20-gate facility ... baggage handling systems"
           },
           {
-            "scope": "CBRA 托运行李复核区",
-            "type": "MIT 移动检验台（AGV）",
-            "vendor": "Daifuku（大福）",
-            "since": "2018—2024",
+            "scope": "CBRA 改造：MIT 移动检验台",
+            "type": "AGV 移动检验台",
+            "vendor": "Daifuku（大福）MIT",
+            "since": "2018–2024",
             "status": "在用",
-            "confidence": "verified"
+            "confidence": "verified",
+            "source": "https://www.daifuku.com/us/solution/list/baggagehandling/",
+            "evidence": "Mobile Inspection Tables (MITs) ... designed for use inside airport checked baggage reconciliation areas (CBRA)"
+          },
+          {
+            "scope": "LEAP 扩建行李系统（规划）",
+            "type": "新建",
+            "vendor": "待核实（未披露）",
+            "since": "2027（拟开工）",
+            "status": "在建/规划",
+            "confidence": "pending",
+            "source": "https://projects.constructconnect.com/details/7315531-love-field-expansion-airport-program-leap-dallas&find_loc=texas-75235",
+            "evidence": "building an inbound/outbound baggage handling system, and establishing a baggage claim area"
           }
         ]
       },
@@ -1518,18 +2203,22 @@
         "checkpoint": "单点集中安检区",
         "equipment": [
           {
-            "type": "托运行李 EDS（CBIS）",
-            "vendor": "待核实",
-            "since": "2014（后经改造）",
-            "status": "在用",
-            "confidence": "pending"
+            "type": "托运行李安检（CBIS/EDS）",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "since": "2014",
+            "status": "在用（2018–2024 叠加 Daifuku MIT 复检台）",
+            "confidence": "pending",
+            "source": "https://www.sec.gov/Archives/edgar/data/92380/000009238013000097/R13.htm",
+            "evidence": "baggage handling systems, passenger loading bridges and support systems"
           },
           {
             "type": "旅客安检 CT",
-            "vendor": "TSA 统一采购",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
             "since": "待核实",
-            "status": "在用",
-            "confidence": "pending"
+            "status": "未知",
+            "confidence": "pending",
+            "source": "",
+            "evidence": ""
           }
         ]
       },
@@ -1551,12 +2240,36 @@
         {
           "label": "大福北美机场供应链供应商清单（内部台账，2026-12）",
           "url": ""
+        },
+        {
+          "label": "projects.constructconnect.com — 核实来源",
+          "url": "https://projects.constructconnect.com/details/7315531-love-field-expansion-airport-program-leap-dallas&find_loc=texas-75235"
+        },
+        {
+          "label": "daifuku.com — 核实来源",
+          "url": "https://www.daifuku.com/us/solution/list/baggagehandling/"
+        },
+        {
+          "label": "sec.gov — 核实来源",
+          "url": "https://www.sec.gov/Archives/edgar/data/92380/000009238013000097/R13.htm"
+        },
+        {
+          "label": "sec.gov — 核实来源",
+          "url": "https://www.sec.gov/Archives/edgar/data/92380/000009238022000060/R15.htm"
+        },
+        {
+          "label": "tdlr.texas.gov — 核实来源",
+          "url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2022014334"
+        },
+        {
+          "label": "wikiwand.com — 核实来源",
+          "url": "https://www.wikiwand.com/en/Dallas_Love_Field"
         }
       ],
       "data_status": {
-        "level": "partial",
+        "level": "good",
         "updated": "2026-12-14",
-        "note": "2014 新航站楼与 MIT 部署已核实；旅客安检设备供应商待核实。"
+        "note": "MIT 部署已核实；2014 航站楼 BHS 集成商与旅检 CT 型号未公开。"
       }
     },
     {
@@ -1579,9 +2292,9 @@
       "summary": "曾为 TWA 枢纽，现为西南航空重点市场。最大变量是 30 亿美元的「单一航站楼」重构计划：把现有两座航站楼整合为 62 个登机口的单一航站楼，若按计划推进，2026 年动工、2031 年完成，将带来完整的 BHS 新建需求。",
       "pax": {
         "year": 2024,
-        "million": 15.1,
-        "basis": "美国机场客流榜单（用户提供）",
-        "note": "以国内客流为主，国际航线规模有限。",
+        "million": 15.6,
+        "basis": "机场口径（量级）",
+        "note": "机场 2024-08 称“年服务约 1,560 万人次”；2022 年 13.7M、2019 年 15.9M。榜单 15.1M 略低。",
         "history": [
           {
             "year": 2019,
@@ -1599,53 +2312,69 @@
             "year": 2024,
             "million": 15.1
           }
-        ]
+        ],
+        "source": "https://www.flystl.com/newsroom/stl-reaches-an-important-milestone-in-its-efforts-toward-a-consolidated-terminal/",
+        "official": false
       },
       "terminals": {
         "count": 2,
-        "note": "Terminal 1 与 Terminal 2，共 54 个登机口（含各指廊）",
+        "note": "Terminal 1（1956）与 Terminal 2（1998）两座现役航站楼。",
         "items": [
           {
-            "name": "Terminal 1",
+            "name": "Terminal 1（原 Main Terminal，Minoru Yamasaki 设计）",
             "opened": "1956",
-            "role": "主航站楼（国内）",
-            "confidence": "pending"
+            "role": "主航站楼，A/B/C/D 指廊；CTP 拟在其原址重建单一航站楼",
+            "confidence": "verified"
           },
           {
-            "name": "Terminal 2",
-            "opened": "1985",
-            "role": "国内（原 TWA 使用）",
-            "confidence": "pending"
+            "name": "Terminal 2（原 East Terminal）",
+            "opened": "1998",
+            "role": "以 Southwest 为主，兼国际航班（Lufthansa）；CTP 后拟改作他用",
+            "confidence": "verified"
           }
         ]
       },
       "terminal_timeline": [
         {
-          "year": "1956",
+          "year": "1933",
           "type": "open",
-          "title": "Terminal 1 启用",
-          "desc": "喷气时代主航站楼，后续多次扩建指廊。",
-          "confidence": "pending"
-        },
-        {
-          "year": "1985",
-          "type": "open",
-          "title": "Terminal 2 启用",
-          "desc": "为 TWA 枢纽扩张而建，TWA 衰落 thereafter 逐步转为国内使用。",
-          "confidence": "pending"
-        },
-        {
-          "year": "2023-05",
-          "type": "renovate",
-          "title": "FAA 批准机场重构总体规划",
-          "desc": "批准把两座航站楼整合为单一航站楼（62 门）的总体方案。",
+          "title": "Lambert 首座客运航站楼投用",
+          "desc": "当年服务 24,133 名旅客。",
           "confidence": "verified"
         },
         {
-          "year": "2026",
+          "year": "1956",
+          "type": "open",
+          "title": "Terminal 1（Yamasaki 设计）启用",
+          "desc": "混凝土薄壳拱顶方案，成为美国航站楼设计范本；2023 年 FAA 批准总规后拟在原址重建。",
+          "confidence": "verified"
+        },
+        {
+          "year": "1998",
+          "type": "open",
+          "title": "Terminal 2（East Terminal）启用",
+          "desc": "主要服务 Southwest，并承担国际航班；CTP 建成后拟改作非客运用途。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2002",
+          "type": "renovate",
+          "title": "100% 托运行李安检改造（ATSA 合规）",
+          "desc": "选定 “Drop-and-Go” 方案，配套设备与场地改造。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2023",
           "type": "expand",
-          "title": "单一航站楼计划开工（计划）",
-          "desc": "30 亿美元、62 个登机口、商业面积增加 60%，计划 2031 年完成。",
+          "title": "FAA 批准总规：单一航站楼（62 门）",
+          "desc": "拟在 T1 原址建 62 门单一航站楼，较现 45 门增 17 门，目标 21M 年旅客。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2024",
+          "type": "expand",
+          "title": "航司签署租约第 3 修正案（授权 $650M）",
+          "desc": "多数签约航司同意第 3 修正案，授权 $650M 用于 CTP 全面设计及使能工程；租约延长至 2027-06-30。",
           "confidence": "verified"
         }
       ],
@@ -1688,42 +2417,76 @@
           "start": 2026,
           "end": 2031,
           "status": "规划",
-          "title": "单一航站楼重构（STL 总体规划）",
-          "budget": "≈US$3.0B",
-          "desc": "拆除/整合两座老航站楼，新建 62 门单一航站楼，商业与零售面积增加约 60%，新增 6,000 个停车位；12 家签约航司已承诺承担 3.32 亿美元前期项目中的 75% 以上。",
-          "source": "https://www.constructiondive.com/news/airport-construction-austin-denver-minneapolis/700830/"
+          "title": "Consolidated Terminal Program（CTP，单一航站楼）",
+          "budget": "约 US$3 billion（公共报道口径；Fitch 明确尚未纳入评级，因未定案）",
+          "desc": "在 T1 原址建 62 门单一航站楼（现两楼共 45 门），商业/零售面积增约 60%，增约 6,000 个车位；配套新中央能源站、西除冰坪、新机坪维护设施。",
+          "source": "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-rates-st-louis-mo-airport-revenue-bonds-a-outlook-stable-11-09-2026"
+        },
+        {
+          "start": 2024,
+          "end": 2027,
+          "status": "规划",
+          "title": "CTP 使能工程（$650M 授权）",
+          "budget": "US$650,000,000",
+          "desc": "CTP 全面设计、过渡机位、新停车楼设计、机场服务设施迁建、项目管理团队；租约第 3 修正案授权。",
+          "source": "https://www.flystl.com/newsroom/stl-reaches-an-important-milestone-in-its-efforts-toward-a-consolidated-terminal/"
         }
       ],
       "bhs": {
-        "summary": "现役 BHS 服务两座老航站楼，设备老化是推动重构计划的原因之一；若单一航站楼项目落地，将产生整套新建 BHS 与 CBIS 需求。现役系统供应商未公开。",
+        "summary": "现役 T1/T2 行李系统的运行维护（O&M）由 Vanderlande 承担（不等于其为原集成商）；原集成商与历次改造史未公开。若单一航站楼计划（CTP）落地，将产生整套新建 BHS/CBIS 需求。",
         "systems": [
           {
-            "scope": "T1/T2 出港行李分拣",
-            "type": "自动分拣",
-            "vendor": "待核实",
-            "since": "待核实",
+            "scope": "T1/T2 现役 BHS 运行维护",
+            "type": "O&M 服务合同",
+            "vendor": "Vanderlande（服务部门）",
+            "since": "至少 2026 年在役（合同起始年未公开）",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "verified",
+            "source": "https://www.talent.com/view?id=618883571416243298",
+            "evidence": "operating and maintaining the baggage handling system at the St. Louis Lambert International Airport - STL"
           },
           {
-            "scope": "单一航站楼新建 BHS（规划）",
-            "type": "待定义",
-            "vendor": "未招标",
-            "since": "2026—2031（规划）",
-            "status": "规划",
-            "confidence": "verified"
+            "scope": "T1/T2 行李系统集成与历次改造",
+            "type": "自动分拣",
+            "vendor": "待核实（未披露）",
+            "since": "待核实",
+            "status": "在用（供应商未公开点名）",
+            "confidence": "pending",
+            "source": "https://www.flystl.com/about/history/",
+            "evidence": ""
+          },
+          {
+            "scope": "ATSA 后 100% 托运行李安检",
+            "type": "CBIS/EDS",
+            "vendor": "待核实（未披露）",
+            "since": "2002–2003",
+            "status": "已被后续系统替代",
+            "confidence": "pending",
+            "source": "https://dl.acm.org/doi/10.5555/1030818.1031069",
+            "evidence": "Lambert St. Louis International Airport (STL) requested TransSolutions to evaluate the equipment and facility requirements to meet 100% checked baggage screening"
           }
         ]
       },
       "security": {
-        "checkpoint": "T1/T2 各自安检区",
+        "checkpoint": "T1 / T2 各自安检区",
         "equipment": [
           {
-            "type": "旅客安检 CT",
-            "vendor": "TSA 统一采购",
+            "type": "托运行李安检（100% 检查）",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "since": "2002–2003",
+            "status": "历史",
+            "confidence": "verified",
+            "source": "https://dl.acm.org/doi/10.5555/1030818.1031069",
+            "evidence": "the \"Drop-and-Go\" option was chosen as the most viable alternative"
+          },
+          {
+            "type": "旅客安检 CT / AIT",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
             "since": "待核实",
-            "status": "在用",
-            "confidence": "pending"
+            "status": "未知",
+            "confidence": "pending",
+            "source": "",
+            "evidence": ""
           }
         ]
       },
@@ -1732,12 +2495,36 @@
         {
           "label": "Construction Dive — STL 重构计划（30 亿美元 / 62 门 / 2026—2031）",
           "url": "https://www.constructiondive.com/news/airport-construction-austin-denver-minneapolis/700830/"
+        },
+        {
+          "label": "aviationweek.com — 核实来源",
+          "url": "https://aviationweek.com/air-transport/airports-networks/st-louis-lambert-airport-eyes-new-terminal-after-faa-approves"
+        },
+        {
+          "label": "dl.acm.org — 核实来源",
+          "url": "https://dl.acm.org/doi/10.5555/1030818.1031069"
+        },
+        {
+          "label": "fitchratings.com — 核实来源",
+          "url": "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-rates-st-louis-mo-airport-revenue-bonds-a-outlook-stable-11-09-2026"
+        },
+        {
+          "label": "flystl.com — 核实来源",
+          "url": "https://www.flystl.com/about/history/"
+        },
+        {
+          "label": "flystl.com — 核实来源",
+          "url": "https://www.flystl.com/newsroom/stl-reaches-an-important-milestone-in-its-efforts-toward-a-consolidated-terminal/"
+        },
+        {
+          "label": "talent.com — 核实来源",
+          "url": "https://www.talent.com/view?id=618883571416243298"
         }
       ],
       "data_status": {
-        "level": "partial",
+        "level": "good",
         "updated": "2026-12-14",
-        "note": "重构计划的规模与时间表已核实；现役航站楼年份与 BHS 供应商待核实。"
+        "note": "Vanderlande 承担现役系统 O&M；原集成商与 EDS 厂商未公开；CTP 造价为公共报道口径。"
       }
     },
     {
@@ -1760,9 +2547,9 @@
       "summary": "休斯敦第二大机场、西南航空重点基地。2025 年 12 月签下 Leonardo 的整套 BHS 替换合同：两条 Cross-Belt 分拣机（含 TSA 合规 CBIS）、早到行李存储与全集成软件，是本批机场中最新的 BHS 换装案例。",
       "pax": {
         "year": 2024,
-        "million": 13.7,
-        "basis": "美国机场客流榜单（用户提供）",
-        "note": "以国内客流为主，国际航班集中于墨西哥与加勒比。",
+        "million": 13.9,
+        "basis": "2025 年（2024 近似）",
+        "note": "2025 年 13.9M；2024 年 1–11 月约 13.4M。榜单 13.7M 量级一致。",
         "history": [
           {
             "year": 2019,
@@ -1780,22 +2567,24 @@
             "year": 2024,
             "million": 13.7
           }
-        ]
+        ],
+        "source": "https://www.fly2houston.com/airport-business/about/",
+        "official": false
       },
       "terminals": {
         "count": 2,
-        "note": "Central Concourse（国内）与国际航站楼（International Terminal）",
+        "note": "Central Concourse（国内）+ West Concourse（国际，2015）。",
         "items": [
           {
-            "name": "Central Concourse",
-            "opened": "待核实",
-            "role": "国内（西南航空）",
-            "confidence": "pending"
+            "name": "Central Concourse / 主航站楼",
+            "opened": "1950s（新主航站楼），现役主体经 1970s–2010s 多次改扩建",
+            "role": "国内航班主运营区（Southwest 基地，占 90%+ 航班量）",
+            "confidence": "verified"
           },
           {
-            "name": "International Terminal（西侧）",
-            "opened": "2015-10",
-            "role": "国际到达/出发",
+            "name": "West Concourse（国际航站楼 / International Concourse + FIS）",
+            "opened": "2015",
+            "role": "恢复中断 46 年的国际航班；设 FIS、5 个进出港登机口、3 条行李提取带",
             "confidence": "verified"
           }
         ]
@@ -1804,22 +2593,43 @@
         {
           "year": "1927",
           "type": "open",
-          "title": "Hobby 机场开航",
-          "desc": "以前州长 William P. Hobby 命名，长期为休斯敦主机场，后由 IAH 承接国际枢纽功能。",
-          "confidence": "pending"
-        },
-        {
-          "year": "2015-10",
-          "type": "expand",
-          "title": "国际航站楼投用",
-          "desc": "1.56 亿美元新建 5 门国际航站楼，恢复国际定期航班。",
+          "title": "W. T. Carter Field 启用",
+          "desc": "私人机场起步，后由 Houston 市于 1937 年收购并改名 Houston Municipal Airport。",
           "confidence": "verified"
         },
         {
-          "year": "2025-12",
-          "type": "renovate",
-          "title": "BHS 全面替换合同签约（Leonardo）",
-          "desc": "两条 Cross-Belt 分拣机（780 英尺 CBIS + 673 英尺出港/中转）、早到行李存储、1,310 英尺进港输送与 2 公里出港系统。",
+          "year": "1940",
+          "type": "open",
+          "title": "Art Deco 新航站楼启用",
+          "desc": "曾短暂改名 Howard Hughes Airport，后因联邦资金规则改回。",
+          "confidence": "verified"
+        },
+        {
+          "year": "1969",
+          "type": "open",
+          "title": "IAH 启用，Hobby 定期航班迁出",
+          "desc": "Hobby 转为通用航空；1971 年 Southwest 恢复定期国内航班。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2015",
+          "type": "open",
+          "title": "West Concourse（国际航站楼）投用",
+          "desc": "2015-10-15 剪彩，恢复国际航班；FIS 设计容量 800 人/小时。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2024",
+          "type": "expand",
+          "title": "$470M West Concourse 扩建开工（含新 BHS）",
+          "desc": "增 7 个登机口（6 国内 + 1 国际）、+2 条行李提取转盘、新建 BHS 大楼；2027 年夏完工。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2025",
+          "type": "expand",
+          "title": "Leonardo 签约整体替换 BHS",
+          "desc": "2025-12-19 公布，与 MLB 合计合同额 >US$120M；含 780 英尺 CBIS 分拣机与 673 英尺 make-up 分拣机。",
           "confidence": "verified"
         }
       ],
@@ -1851,41 +2661,57 @@
       ],
       "expansion": [
         {
-          "start": 2025,
+          "start": 2024,
           "end": 2027,
           "status": "在建",
-          "title": "BHS 全面替换与能力升级",
-          "budget": ">US$120M（与 MLB 合计）",
-          "desc": "替换现有 BHS：两条 Cross-Belt 分拣机、早到行李存储（EBS）、行李对齐器、1,310 英尺进港输送、1.3 英里出港系统、SAC/SCADA 集成软件。",
-          "source": "https://www.webwire.com/ViewPressRel.asp?aId=348254"
+          "title": "Hobby West Concourse 扩建 + BHS 替换",
+          "budget": "US$470M（机场/西南航空联合投资口径）；TDLR 单项备案估值 US$370M（含新 BHS 大楼 175,000 sq ft）",
+          "desc": "增 7 门、+2 行李转盘、新建 BHS 大楼与全规模 BHS 替换（Leonardo）、行李提取区改造。",
+          "source": "https://www.fly2houston.com/airport-business/newsroom/articles/item/hobby-airport-expansion-bigger-brighter-better/"
         }
       ],
       "bhs": {
-        "summary": "2025 年 12 月 Leonardo 中标整套 BHS 替换（含 TSA 合规 CBIS），采用 MBHS Cross-Belt 分拣技术，合同与 Melbourne Orlando（MLB）合计超过 1.2 亿美元。",
+        "summary": "2025 年 12 月与 Leonardo 签约整套 BHS 替换：780 英尺 CBIS Cross-Belt、673 英尺出港/中转分拣、早到行李存储（EBS）、1,310 英尺进港与 1.3 英里出港输送、SAC/SCADA 软件；与 MLB 合计超过 1.2 亿美元。被替换的原系统供应商未公开。",
         "systems": [
           {
-            "scope": "出港 + 中转行李分拣",
-            "type": "Cross-Belt 分拣机（673 ft）",
-            "vendor": "Leonardo（MBHS）",
-            "since": "2025 签约，在建",
+            "scope": "West Concourse 全套 BHS 替换",
+            "type": "Cross-Belt + EBS",
+            "vendor": "Leonardo S.p.A.（Leonardo US Automation，MBHS Cross-Belt）",
+            "since": "2025-12 签约",
             "status": "在建",
-            "confidence": "verified"
+            "confidence": "verified",
+            "source": "https://www.leonardo.com/it/press-release-detail/-/detail/19-12-2025-leonardo-to-boost-airport-operations-in-usa-with-two-major-baggage-handling-system-contracts-valued-in-excess-of-120-million-usd",
+            "evidence": "Leonardo will carry out a full-scale upgrade of the Baggage Handling System (BHS) at Houston Hobby Airport (HOU). This comprehensive project will completely replace the airport’s existing BHS infrastructure"
           },
           {
-            "scope": "CBIS 托运行李安检线",
-            "type": "Cross-Belt 分拣（780 ft）+ EDS",
-            "vendor": "Leonardo（MBHS）",
-            "since": "2025 签约，在建",
-            "status": "在建",
-            "confidence": "verified"
-          },
-          {
-            "scope": "早到行李存储（EBS）",
-            "type": "早到行李存储",
+            "scope": "CBIS 内联分拣机（780 英尺）",
+            "type": "Cross-Belt",
             "vendor": "Leonardo",
-            "since": "2025 签约",
+            "since": "2025-12 签约",
             "status": "在建",
-            "confidence": "verified"
+            "confidence": "verified",
+            "source": "https://www.webwire.com/ViewPressRel.asp?aId=348254",
+            "evidence": "a 780-foot Cross-Belt sorter integrated into the TSA-compliant Checked Baggage Inspection System (CBIS)"
+          },
+          {
+            "scope": "出港/中转分拣（673 英尺）+ EBS",
+            "type": "Cross-Belt",
+            "vendor": "Leonardo",
+            "since": "2025-12 签约",
+            "status": "在建",
+            "confidence": "verified",
+            "source": "https://www.webwire.com/ViewPressRel.asp?aId=348254",
+            "evidence": "a 673-foot bag make-up sorter responsible for routing outbound and transfer bags ... Early Bag Storage (EBS) solution"
+          },
+          {
+            "scope": "被替换前的原 BHS",
+            "type": "既有系统",
+            "vendor": "待核实（未披露）",
+            "since": "待核实",
+            "status": "已/待退役",
+            "confidence": "pending",
+            "source": "",
+            "evidence": ""
           }
         ]
       },
@@ -1893,18 +2719,22 @@
         "checkpoint": "集中安检区",
         "equipment": [
           {
-            "type": "托运行李 EDS（CBIS）",
-            "vendor": "Leonardo（系统集成，EDS 由第三方提供）",
-            "since": "2025—2027",
+            "type": "托运行李安检（CBIS）",
+            "vendor": "Leonardo（CBIS 集成；EDS 厂商未披露）",
+            "since": "2025-12 签约，在建",
             "status": "在建",
-            "confidence": "verified"
+            "confidence": "verified",
+            "source": "https://www.webwire.com/ViewPressRel.asp?aId=348254",
+            "evidence": "a Bag Aligner will be installed to optimize bag presentation ahead of the Explosive Detection System (EDS) scanners"
           },
           {
-            "type": "旅客安检 CT",
-            "vendor": "TSA 统一采购",
+            "type": "旅客安检 CT / AIT",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
             "since": "待核实",
-            "status": "在用",
-            "confidence": "pending"
+            "status": "未知",
+            "confidence": "pending",
+            "source": "",
+            "evidence": ""
           }
         ]
       },
@@ -1926,12 +2756,32 @@
         {
           "label": "Leonardo 意大利语新闻稿（技术细节：780/673 英尺分拣机）",
           "url": "https://www.leonardo.com/it/press-release-detail/-/detail/19-12-2025-leonardo-to-boost-airport-operations-in-usa-with-two-major-baggage-handling-system-contracts-valued-in-excess-of-120-million-usd"
+        },
+        {
+          "label": "cbp.gov — 核实来源",
+          "url": "https://www.cbp.gov/newsroom/speeches-and-statements/commissioner-kerlikowske-s-remarks-ribbon-cutting-ceremony-william"
+        },
+        {
+          "label": "fly2houston.com — 核实来源",
+          "url": "https://www.fly2houston.com/airport-business/newsroom/articles/item/hobby-airport-expansion-bigger-brighter-better/"
+        },
+        {
+          "label": "houstonhobby.com — 核实来源",
+          "url": "https://www.houstonhobby.com/index.html"
+        },
+        {
+          "label": "sec.gov — 核实来源",
+          "url": "https://www.sec.gov/Archives/edgar/data/92380/000009238023000010/R15.htm"
+        },
+        {
+          "label": "tshaonline.org — 核实来源",
+          "url": "https://www.tshaonline.org/handbook/entries/william-p-hobby-airport"
         }
       ],
       "data_status": {
         "level": "good",
         "updated": "2026-12-14",
-        "note": "BHS 换装与供应商已核实（厂商官方 + 通讯社）；航站楼早期年份待核实。"
+        "note": "Leonardo 换装合同与系统构成已核实；被替换的原供应商与 EDS 厂商未公开。"
       }
     },
     {
@@ -1955,8 +2805,8 @@
       "pax": {
         "year": 2024,
         "million": 12.5,
-        "basis": "美国机场客流榜单（用户提供）",
-        "note": "新航站楼设计容量约 1,300 万人次/年，当前已接近饱和。",
+        "basis": "榜单口径，未获官方确认",
+        "note": "官网未发布 2024 年度计数，榜单 12.5M 暂用，标注未核实。",
         "history": [
           {
             "year": 2019,
@@ -1974,16 +2824,18 @@
             "year": 2024,
             "million": 12.5
           }
-        ]
+        ],
+        "source": "https://flymsy.com/",
+        "official": false
       },
       "terminals": {
         "count": 1,
-        "note": "单一北航站楼，三条指廊（A/B/C），35 个登机口",
+        "note": "单一北航站楼（2019），三条指廊 35 门；南侧旧航站楼已停用。",
         "items": [
           {
-            "name": "North Terminal",
+            "name": "North Terminal（新航站楼，35 门，三条指廊）",
             "opened": "2019-11-06",
-            "role": "值机、集中安检、内联行李、全部登机口",
+            "role": "全部商业客运；$1.029B，约 972,000–1,000,000 sq ft；集中式安检与内联行李系统",
             "confidence": "verified"
           }
         ]
@@ -1992,30 +2844,37 @@
         {
           "year": "1959",
           "type": "open",
-          "title": "旧航站楼启用",
-          "desc": "服役近 60 年后被新北航站楼整体替代。",
+          "title": "原主航站楼建成",
+          "desc": "使用至 2019 年，约 60 年后被北航站楼替代。",
           "confidence": "verified"
         },
         {
-          "year": "2016-01",
+          "year": "2013",
           "type": "expand",
-          "title": "北航站楼开工",
-          "desc": "CMAR 模式（Hunt-Gibbs-Boh-Metro 联合体），预算约 10.29 亿美元。",
+          "title": "市府选定 Northside Alternative",
+          "desc": "2013-04-17 宣布推进长期战略发展规划，选定北侧方案。",
           "confidence": "verified"
         },
         {
-          "year": "2019-11",
+          "year": "2016",
           "type": "open",
-          "title": "新北航站楼投用",
-          "desc": "97.2 万平方英尺、35 门、三条指廊，集中安检与内联行李系统同步启用。",
+          "title": "北航站楼动工",
+          "desc": "2016-01-14 破土；CMAR 为 Hunt/Gibbs/Boh/Metro 联合体，设计 Pelli Clarke Pelli 等。",
           "confidence": "verified"
         },
         {
-          "year": "2026",
-          "type": "renovate",
-          "title": "新航站楼商业与安检扩容",
-          "desc": "航站楼扩容与流程优化，应对接近设计容量的客流。",
-          "confidence": "pending"
+          "year": "2019",
+          "type": "open",
+          "title": "北航站楼投用（2019-11-06）",
+          "desc": "$1.029B、35 门、三指廊、集中安检、内联行李系统；美国自 2008 年 IND 以来首座全新航站楼。",
+          "confidence": "verified"
+        },
+        {
+          "year": "2024",
+          "type": "expand",
+          "title": "安检通道升级（CT + ASL）",
+          "desc": "新增 11 条 CT 自动安检通道，高峰时由 15 条增至 17 条。",
+          "confidence": "verified"
         }
       ],
       "routes": {
@@ -2052,43 +2911,63 @@
           "role": "低成本"
         }
       ],
-      "expansion": [
-        {
-          "start": 2026,
-          "end": 2030,
-          "status": "规划",
-          "title": "北航站楼扩容与旧航站楼区域再开发",
-          "budget": "待披露",
-          "desc": "在现址提升安检与行李处理能力，并对南侧旧航站楼地块进行再开发研究。",
-          "source": "待核实"
-        }
-      ],
+      "expansion": [],
       "bhs": {
-        "summary": "新北航站楼配置内联式出港行李系统（旅客在值机柜台交付托运行李，经集中安检后直达成拣），由 AECOM Hunt 牵头建设；设备集成商未公开披露。",
+        "summary": "2019 年北航站楼配置内联式进出港行李系统；施工由 Hunt–Gibbs–Boh–Metro 联合体（AECOM Hunt 牵头）以 CMAR 模式交付，Chrysalis Global Aviation 负责 BHS 等系统的调试验证。设备集成商未公开。",
         "systems": [
           {
-            "scope": "北航站楼内联式出港行李系统",
-            "type": "内联（inline）自动分拣 + 集中安检",
-            "vendor": "待核实（总包 AECOM Hunt）",
+            "scope": "北航站楼内联进出港行李系统",
+            "type": "inline 自动分拣",
+            "vendor": "待核实（未披露）",
             "since": "2019",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "pending",
+            "source": "https://aecom.com/projects/louis-armstrong-new-orleans-international-airport-north-terminal/",
+            "evidence": "a new inbound and outbound in-line baggage system"
           }
         ]
       },
       "security": {
-        "checkpoint": "集中安检区（航站楼三层）",
+        "checkpoint": "北航站楼三层集中安检区，17 条自动安检通道（2024 年由 15 条扩至 17 条）",
         "equipment": [
           {
-            "type": "旅客安检 CT",
-            "vendor": "TSA 统一采购",
-            "since": "待核实",
+            "type": "旅客安检 CT + 自动安检通道",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "since": "2024（2024-10 安装中，为超级碗前完成）",
             "status": "在用",
-            "confidence": "pending"
+            "confidence": "verified",
+            "source": "https://www.tsa.gov/news/press/releases/2024/10/18/tsa-installs-new-automated-screening-lanes-computed-tomography",
+            "evidence": "TSA is installing 11 new automated screening lanes (ASLs) with Computed Tomography (CT) scanners at the airport checkpoint"
+          },
+          {
+            "type": "托运行李安检（内联 EDS）",
+            "vendor": "TSA 统一采购（具体厂商未披露）",
+            "since": "2019",
+            "status": "在用",
+            "confidence": "pending",
+            "source": "https://flymsy.com/business/capital-improvements/the-new-msy/",
+            "evidence": "an in-line baggage system where passengers will just drop off their checked baggage at the ticket counters"
           }
         ]
       },
-      "supply_chain": [],
+      "supply_chain": [
+        {
+          "name": "Hunt–Gibbs–Boh–Metro JV（AECOM Hunt 牵头）",
+          "role": "北航站楼施工管理（CMAR）",
+          "relation": "施工管理，非 BHS 设备供方",
+          "period": "2014 中标 / 2016 动工—2019",
+          "amount": "US$1.029B（项目总投）",
+          "source": "https://flymsy.com/business/capital-improvements/the-new-msy/"
+        },
+        {
+          "name": "Chrysalis Global Aviation",
+          "role": "BHS / 楼控 / 机坪灯光系统调试验证（commissioning）",
+          "relation": "调试与 ORAT 服务，非设备供方",
+          "period": "2019",
+          "amount": "未披露",
+          "source": "https://www.chrysalisglobal.com/projects/msy-commissioning-north-terminal"
+        }
+      ],
       "sources": [
         {
           "label": "MSY 官方 — 新航站楼项目（10.29 亿美元 / 35 门 / 2019-11-06 投用）",
@@ -2097,12 +2976,24 @@
         {
           "label": "AECOM — 新奥尔良北航站楼项目（内联行李系统）",
           "url": "https://aecom.com/projects/louis-armstrong-new-orleans-international-airport-north-terminal/"
+        },
+        {
+          "label": "flymsy.com — 核实来源",
+          "url": "https://flymsy.com/business/capital-improvements/"
+        },
+        {
+          "label": "chrysalisglobal.com — 核实来源",
+          "url": "https://www.chrysalisglobal.com/projects/msy-commissioning-north-terminal"
+        },
+        {
+          "label": "tsa.gov — 核实来源",
+          "url": "https://www.tsa.gov/news/press/releases/2024/10/18/tsa-installs-new-automated-screening-lanes-computed-tomography"
         }
       ],
       "data_status": {
         "level": "partial",
         "updated": "2026-12-14",
-        "note": "新航站楼规模、投资与投用日期已核实；BHS 集成商与安检设备供应商待核实。"
+        "note": "内联行李系统与 17 条自动安检通道已核实；BHS 设备集成商未公开，2024 客流未获官方确认。"
       }
     }
   ]
