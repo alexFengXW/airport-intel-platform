@@ -12,6 +12,7 @@
 <!-- 启动遮罩 -->
 <div class="splash" id="splash">
   <div class="splash-inner">
+    <img class="splash-logo" src="assets/img/logo-pteris.png" alt="CIMC | Pteris" />
     <div class="splash-ring"></div>
     <p>Loading airport intelligence</p>
   </div>
@@ -22,7 +23,7 @@
   <!-- ================= 顶栏 ================= -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">✈</div>
+      <img class="brand-logo" src="assets/img/logo-pteris.png" alt="CIMC | Pteris" />
       <div>
         <div class="brand-title">全球机场情报平台</div>
         <div class="brand-sub">Airport Intel · BHS &amp; Screening</div>
@@ -59,9 +60,9 @@
 
     <!-- 右下图例 -->
     <div class="legend">
-      <span><i style="background:#29d3e8"></i>机场（在役 BHS）</span>
-      <span><i style="background:#f7b52c"></i>BHS 在建 / 换装</span>
-      <span><i style="background:#8b7cf6"></i>数据待核实</span>
+      <span><i style="background:#1ab4cd"></i>机场（在役 BHS）</span>
+      <span><i style="background:#d5dc28"></i>BHS 在建 / 换装</span>
+      <span><i style="background:#5f83a3"></i>数据待核实</span>
     </div>
 
     <!-- 机场信息页 -->
@@ -82,8 +83,9 @@
 <div class="modal-mask" id="aboutModal">
   <div class="modal">
     <button class="close-x" id="aboutClose">×</button>
+    <img class="modal-logo" src="assets/img/logo-pteris.png" alt="CIMC | Pteris" />
     <h2>数据说明与使用约定</h2>
-    <div class="modal-sub">版本 <code>0.1.0</code> · 数据快照 2026-12-14 · 首批 10 个美国机场</div>
+    <div class="modal-sub">界面 <code>0.3.0</code> · 数据 <code>0.2.0</code> · 快照 2026-12-14 · 首批 10 个美国机场</div>
 
     <h4>一、核实等级</h4>
     <p>每条事实带 <code>confidence</code> 字段，平台按此显示徽标：</p>
@@ -94,10 +96,11 @@
     </ul>
 
     <h4>二、客流口径</h4>
-    <p>客流量采用你提供的 2024 年美国机场客流榜单（百万人次）。榜单口径与机场官方公告可能不同，因此每条记录在 <code>pax.note</code> 中保留了差异说明（例如 SLC 官方口径为 2,836 万人次）。</p>
+    <p>客流量优先采用机场或 FAA 官方口径（百万人次），并标注统计年度与日历/财年口径。第三方榜单值保留在 <code>pax.note</code> 中作为对照，界面显示官方值。目前 PHL、SLC、TPA 已确认为官方公告值。</p>
 
     <h4>三、BHS / 旅检设备</h4>
-    <p>只记录有公开依据的供应商与合作关系。美国机场的托运行李安检（CBIS/EDS）多由 TSA 统一采购、机场不单独披露供应商，此类字段一律标「待核实」，不做猜测。旅检（旅客安检）设备同理。</p>
+    <p>只记录有公开依据的供应商与合作关系，每条附来源链接（面板中点击 ↗ 可查原文）。美国机场的托运行李安检（CBIS/EDS）多由 TSA 统一采购，机场不单独披露设备商；已确认的一律标注，未确认的一律写「待核实（未披露）」，不做猜测。</p>
+    <p>施工总包、CMAR、调试服务商与设备供应商分开记录：Hensel Phelps、AECOM Hunt、Turner、Whiting-Turner 等只进入「BHS 供应链关系」，不计为设备商。</p>
 
     <h4>四、如何更新数据</h4>
     <p>唯一数据源为 <code>assets/data/airports.json</code>，直接编辑后运行：</p>

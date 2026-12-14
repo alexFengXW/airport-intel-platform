@@ -9,7 +9,7 @@
   var WORLD = window.WORLD_GEO;
   if (!WORLD || !WORLD.features) {
     document.body.innerHTML =
-      '<div style="padding:60px;color:#eaf4ff;font-family:sans-serif">' +
+      '<div style="padding:60px;color:#e9f7f9;font-family:sans-serif">' +
       "数据包缺失：请确认 assets/data/data-bundle.js 已生成（运行 python tools/build_bundle.py）。</div>";
     return;
   }
@@ -187,9 +187,9 @@
 
   function colorOf(a) {
     var sys = (a.bhs && a.bhs.systems) || [];
-    if (sys.some(function (s) { return s.status === "在建"; })) return "#f7b52c";
-    if (sys.length && sys.every(function (s) { return s.confidence !== "verified"; })) return "#8b7cf6";
-    return "#29d3e8";
+    if (sys.some(function (s) { return s.status === "在建"; })) return "#cdd620";
+    if (sys.length && sys.every(function (s) { return s.confidence !== "verified"; })) return "#5f83a3";
+    return "#1ab4cd";
   }
 
   function sizeOf(a) {
@@ -212,7 +212,7 @@
         airport: a,
         itemStyle: {
           color: colorOf(a),
-          borderColor: "rgba(4,16,30,.9)",
+          borderColor: "rgba(3, 21, 26,.9)",
           borderWidth: 1.2,
           shadowBlur: 12,
           shadowColor: colorOf(a)
@@ -230,7 +230,7 @@
       if (!c) return;
       out.push({
         coords: [[a.lon, a.lat], c],
-        lineStyle: { color: "rgba(247,181,44,.55)", width: 1, curveness: 0.22, opacity: 0.9 }
+        lineStyle: { color: "rgba(213, 220, 40,.22)", width: 0.85, curveness: 0.22, opacity: 0.75 }
       });
     });
     return out;
@@ -245,8 +245,8 @@
       out.push({
         name: a.country_en,
         itemStyle: {
-          areaColor: "#1b4368",
-          borderColor: "rgba(41,211,232,.45)",
+          areaColor: "#0d4a72",
+          borderColor: "rgba(0, 168, 196,.45)",
           borderWidth: 0.9
         }
       });
@@ -294,16 +294,16 @@
         zoom: geoZoom,
         scaleLimit: { min: 0.7, max: 24 },
         itemStyle: {
-          areaColor: "#122a44",
-          borderColor: "rgba(104,168,224,.46)",
+          areaColor: "#0d3a46",
+          borderColor: "rgba(0, 168, 196,.42)",
           borderWidth: 0.7,
           shadowColor: "rgba(0,0,0,.4)",
           shadowBlur: 6
         },
         emphasis: {
           disabled: false,
-          itemStyle: { areaColor: "#1d4d74" },
-          label: { show: true, color: "#dceeff", fontSize: 11 }
+          itemStyle: { areaColor: "#125f88" },
+          label: { show: true, color: "#d2eef3", fontSize: 11 }
         },
         select: { disabled: true },
         label: { show: false },
@@ -320,7 +320,7 @@
             show: isCountry,
             position: "right",
             formatter: "{b}",
-            color: "#a8ecf7",
+            color: "#a6ecf5",
             fontSize: 10.5,
             fontFamily: "Consolas, monospace",
             distance: 7
@@ -338,7 +338,7 @@
           zlevel: 4,
           rippleEffect: { brushType: "stroke", scale: 2.6, period: 4 },
           symbolSize: 4,
-          itemStyle: { color: "rgba(41,211,232,.9)" },
+          itemStyle: { color: "rgba(0, 168, 196,.9)" },
           data: points.filter(function (p) { return p.airport && hasActiveBhs(p.airport); })
         },
         {
@@ -352,20 +352,20 @@
             trailLength: 0.18,
             symbol: "arrow",
             symbolSize: 4,
-            color: "rgba(247,181,44,.9)"
+            color: "rgba(213, 220, 40,.50)"
           },
-          lineStyle: { color: "rgba(247,181,44,.45)", width: 1, curveness: 0.22 },
+          lineStyle: { color: "rgba(213, 220, 40,.20)", width: 0.85, curveness: 0.22 },
           data: (isCountry && selected) ? arcsForSelected(selected) : []
         }
       ],
       tooltip: {
         trigger: "item",
         confine: true,
-        backgroundColor: "rgba(8,17,33,.97)",
-        borderColor: "rgba(41,211,232,.35)",
+        backgroundColor: "rgba(6, 32, 39,.97)",
+        borderColor: "rgba(0, 168, 196,.35)",
         borderWidth: 1,
         padding: [9, 12],
-        textStyle: { color: "#eaf4ff", fontSize: 12 },
+        textStyle: { color: "#e9f7f9", fontSize: 12 },
         extraCssText: "box-shadow:0 12px 30px rgba(0,0,0,.5);border-radius:8px",
         formatter: function (p) {
           if (p.seriesId === "routes") return "";
@@ -388,7 +388,7 @@
             var cn = cnName(p.name);
             return (
               '<div class="chart-tip">' +
-              '<div class="t-name">' + cn + (cn !== p.name ? ' <span style="color:#6d8aa4;font-size:11px">' + p.name + "</span>" : "") + "</div>" +
+              '<div class="t-name">' + cn + (cn !== p.name ? ' <span style="color:#6b8d97;font-size:11px">' + p.name + "</span>" : "") + "</div>" +
               '<div class="t-row"><span>机场</span><b>' + n + " 个</b></div>" +
               '<div class="t-row"><span>点击进入</span><b>→</b></div>' +
               "</div>"
@@ -405,8 +405,8 @@
         subtext: "可在 assets/data/airports.json 中补充",
         left: "center",
         top: "44%",
-        textStyle: { color: "#7d99b3", fontSize: 14, fontWeight: 400 },
-        subtextStyle: { color: "#4d6478", fontSize: 11 }
+        textStyle: { color: "#7d9da7", fontSize: 14, fontWeight: 400 },
+        subtextStyle: { color: "#4c6a72", fontSize: 11 }
       };
     }
 
