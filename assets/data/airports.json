@@ -1853,7 +1853,7 @@
           "relation": "施工总包，非 BHS 设备供方",
           "period": "2024—2025",
           "amount": "项目 US$241M",
-          "source": "https://www.austintexas.gov/news/austin-bergstrom-international-airport-celebrates-completion"
+          "source": "https://www.austintexas.gov/news/austin-bergstrom-international-airport-celebrates-completion-west-infill-expansion"
         }
       ],
       "sources": [
@@ -2576,14 +2576,14 @@
         "summary": "T1/T2 现役 BHS 由 VTC 设计、The Horsley Company（Five Star 产品线）安装，Vanderlande 承担运行维护；子系统含 Siemens HSD/VSU 与 SICK 条码读取；托运行李 EDS 为 CTX 9800。2018 年实测旅客 CT 为 Smiths HI-SCAN 6040 CTiX。单一航站楼计划（CTP，约 30 亿美元，2026—2031）若落地将产生整套新建 BHS/CBIS 需求。",
         "systems": [
           {
-            "scope": "T1/T2 现役 BHS 运行维护",
+            "scope": "T1/T2 现役 BHS 运行维护（合同 69321，总价上限 $8,360,000）",
             "type": "O&M 服务合同",
             "vendor": "Vanderlande（服务部门）",
-            "since": "至少 2026 年在役（合同起始年未公开）",
+            "since": "2016-03（合同 69321，NTE $8.36M）",
             "status": "在用",
             "confidence": "verified",
-            "source": "https://www.talent.com/view?id=618883571416243298",
-            "evidence": "operating and maintaining the baggage handling system at the St. Louis Lambert International Airport - STL"
+            "source": "https://www.flystl.com/wp-content/uploads/2025/01/4.4.2_Bag-Handling_Vanderlande_2016.03.08.pdf",
+            "evidence": "CITY OF ST. LOUIS — PROFESSIONAL SERVICE AGREEMENT FOR OPERATION & MAINTENANCE OF AIRPORT BAGGAGE HANDLING SYSTEM SERVICES, LAMBERT-ST. LOUIS INTERNATIONAL AIRPORT — CONTRACT NO.: 69321 — CONTRACT NOT-TO-EXCEED AMOUNT: $8,360,000.00 — CONTRACTOR: Vanderlande Industries, Inc."
           },
           {
             "scope": "T1/T2 出港输送与分拣（含 HSD/VSU/make-up）、T1/T2 进港转盘系统、Concourse E 海关 FIS 进港转盘的设备安装",
@@ -2674,8 +2674,8 @@
           "url": "https://www.flystl.com/newsroom/stl-reaches-an-important-milestone-in-its-efforts-toward-a-consolidated-terminal/"
         },
         {
-          "label": "talent.com — 核实来源",
-          "url": "https://www.talent.com/view?id=618883571416243298"
+          "label": "flystl.com — BHS 运维合同 69321（Vanderlande Industries，2016-03，NTE $8.36M）",
+          "url": "https://www.flystl.com/wp-content/uploads/2025/01/4.4.2_Bag-Handling_Vanderlande_2016.03.08.pdf"
         },
         {
           "label": "VTC — T1（2014-03 投用）与 T2（2014-10 投用）内联托运行李系统与 ",
@@ -3131,8 +3131,8 @@
             "since": "2019（新航站楼）",
             "status": "在用",
             "confidence": "verified",
-            "source": "https://www.bnpassociates.com/projects/new-inbound-and-outbound-bhs-in-new-terminal-at-louis-armstrong-international-airport-msy",
-            "evidence": "The design incorporated a new outbound and inbound BHS system in the North Terminal, consisting of six ticket counters and three curbside subsystems, a new in-line screening system with four EDS machines, two main sortation lines, one manual encoding station, seven make-up devices, and six claim devices."
+            "source": "https://web.archive.org/web/2026/https://www.bnpassociates.com/projects/new-inbound-and-outbound-bhs-in-new-terminal-at-louis-armstrong-international-airport-msy",
+            "evidence": "（原页 2026-12-15 抓取时仍可访问，其后 bnpassociates.com 整站下线；以下为下线前原文）The design incorporated a new outbound and inbound BHS system in the North Terminal, consisting of six ticket counters and three curbside subsystems, a new in-line screening system with four EDS machines, two main sortation lines, one manual encoding station, seven make-up devices, and six claim devices."
           }
         ]
       },

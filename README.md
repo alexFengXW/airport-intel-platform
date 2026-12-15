@@ -169,6 +169,7 @@ python tools/build_bundle.py
 - **补充 2 条结构性说明**：MDW 2007 年内联系统 $42M、单机 500 袋/小时、日处理 3 万袋（CDA 旧新闻稿正文已下架，仅存摘要）；MSY CBIS 现有 4 台 EDS、第 5 台扩能在建（flymsy 官方项目页）。
 - **排除性验证**：PHL A-West 既不在 G&T Conveyor 2003-01 客户清单、也不在 Vanderlande 2002-07 参考清单内，两家可排除；A-West 施工总包为 Turner Construction。PHL"全场 BHS 与公用系统强化"在 Transform PHL 官方 19 项清单与 FY2025 年报资本表中均无独立条目，属资金盘总述。
 - **SLC 2002 年 EDS**：TSA 合同 DTFA01-02-C-00023 的逐场交付地点被保密处理，InVision 2003 财报称 2002 年底完成的 EDS 第一阶段"以独立式系统为主"，故机场侧无供货方记录。
+- **链接维护（2026-12-15）**：BNP Associates 原站（bnpassociates.com）在本轮抓取后整站下线（全站 404），该条改指 Wayback 存档并在卡片注明；STL 运维条原引招聘页已失效，改用 flystl.com 上的合同 69321 原文 PDF（Vanderlande Industries，NTE $8.36M）；AUS 短链 404 改为完整新闻链接。全库 121 条来源链接已巡检，其余非 200 多为站点反爬（SEC/ENR 等 403）。
 - **结论**：待核实仍为 19 条，但性质由"未查"变为"结构性不可查"——其中 7 条为 TSA 统一采购且不逐机场公开型号。
 
 ### 第三轮核实说明（v0.6.0）
