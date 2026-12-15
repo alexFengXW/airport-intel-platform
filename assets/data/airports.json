@@ -3125,14 +3125,14 @@
             "evidence": "a new inbound and outbound in-line baggage system"
           },
           {
-            "vendor": "BNP Associates",
-            "scope": "北航站楼 BHS 设计：内联 CBIS 4 台 EDS、2 条分拣主线、7 个补码转盘、6 个提取转盘、20 张复检台",
+            "vendor": "BNP Associates（设计）",
+            "scope": "北航站楼 BHS 设计（原页载明：内联 CBIS 4 台 EDS、2 条分拣主线、7 个补码转盘、6 个提取转盘、20 张复检台）",
             "type": "系统设计",
             "since": "2019（新航站楼）",
             "status": "在用",
-            "confidence": "verified",
-            "source": "https://web.archive.org/web/2026/https://www.bnpassociates.com/projects/new-inbound-and-outbound-bhs-in-new-terminal-at-louis-armstrong-international-airport-msy",
-            "evidence": "（原页 2026-12-15 抓取时仍可访问，其后 bnpassociates.com 整站下线；以下为下线前原文）The design incorporated a new outbound and inbound BHS system in the North Terminal, consisting of six ticket counters and three curbside subsystems, a new in-line screening system with four EDS machines, two main sortation lines, one manual encoding station, seven make-up devices, and six claim devices."
+            "confidence": "estimate",
+            "source": "",
+            "evidence": "原页（bnpassociates.com，2026-12-15 抓取后整站下线，暂无法复核）原文：The design incorporated a new outbound and inbound BHS system in the North Terminal, consisting of six ticket counters and three curbside subsystems, a new in-line screening system with four EDS machines, two main sortation lines, one manual encoding station, seven make-up devices, and six claim devices."
           }
         ]
       },
