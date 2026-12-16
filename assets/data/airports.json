@@ -58,7 +58,7 @@
     "note": "现役 7 座航站楼（A-West、A-East、B、C、D、E、F）；旧国际到达楼（Overseas Terminal）2003 年后停用拆除。",
     "items": [
      {
-      "name": "Terminal A-West（国际航站楼）",
+      "name": "Terminal A-West（A-West 1 / A-West 2 两段，国际）",
       "opened": "2003",
       "role": "国际航班（American、British Airways、Qatar、Discover等）",
       "confidence": "verified"
@@ -459,7 +459,8 @@
      "src": "assets/img/maps/PHL.svg",
      "caption": "费城机场 A-West/A-East/B/C/D/E/F 指廊出发层，按官方矢量数据重绘"
     }
-   ]
+   ],
+   "map_note": "官方图将 A-West 分为 A-West 1 与 A-West 2 两段，左侧清单合并为一条；B/C/D/E/F 与图中一一对应。"
   },
   {
    "id": "SLC",
@@ -787,7 +788,8 @@
      "src": "assets/img/maps/SLC.svg",
      "caption": "盐湖城机场 T1 与 A/B 指廊二层，按官方矢量数据重绘"
     }
-   ]
+   ],
+   "map_note": "单一大厅 + A、B 两条线性指廊，官方图无「航站楼」编号，故图中标注出发大厅与两条指廊。"
   },
   {
    "id": "BNA",
@@ -1152,7 +1154,8 @@
      "src": "assets/img/maps/BNA.svg",
      "caption": "纳什维尔机场 A/B/C/D 指廊三层，按官方矢量数据重绘"
     }
-   ]
+   ],
+   "map_note": "A 指廊 2025–2028 重建中，不在官方当前平面图范围内，图中仅标 B/C/D 与主航站楼；重建后重开门数见 03b。"
   },
   {
    "id": "TPA",
@@ -1611,7 +1614,8 @@
      "src": "assets/img/maps/TPA.svg",
      "caption": "主航站楼＋A/C/E/F 四个卫星厅（依官方图重排，登机口区间为官方编号）"
     }
-   ]
+   ],
+   "map_note": "主航站楼 + A/C/E/F 四个卫星厅，指廊编号沿用机场官方登机口分布图。"
   },
   {
    "id": "AUS",
@@ -1955,7 +1959,8 @@
      "src": "assets/img/maps/AUS.svg",
      "caption": "奥斯汀 Barbara Jordan 航站楼出发层，按官方矢量数据重绘"
     }
-   ]
+   ],
+   "map_note": "South Terminal 为独立低成本航站楼，不在机场官方交互地图数据内，故未在图中标出。"
   },
   {
    "id": "MDW",
@@ -2211,7 +2216,8 @@
      "src": "assets/img/maps/MDW.svg",
      "caption": "芝加哥中途机场出发层与停车楼，按官方矢量数据重绘"
     }
-   ]
+   ],
+   "map_note": "C 指廊仅 3 门，位于 A 指廊东端，图中标于左上角；A/B/C 三门数与官方登机口点位一致（A 18、B 23、C 3）。"
   },
   {
    "id": "DAL",
@@ -2473,7 +2479,8 @@
      "src": "assets/img/maps/DAL.svg",
      "caption": "单一航站楼 20 个登机口与 13L/31R、13R/31L 跑道（示意重绘）"
     }
-   ]
+   ],
+   "map_note": "单一航站楼，20 个登机口，无双楼。"
   },
   {
    "id": "STL",
@@ -2770,7 +2777,8 @@
      "src": "assets/img/maps/STL_T2.png",
      "caption": "T2 · 上层出发 / 下层到达（官方图）"
     }
-   ]
+   ],
+   "map_note": "T1（A/B/C/D 指廊）与 T2（E 门）分属两张官方楼层图，见左/右图。"
   },
   {
    "id": "HOU",
@@ -3066,7 +3074,8 @@
      "src": "assets/img/maps/HOU.svg",
      "caption": "休斯敦霍比机场航站楼二层，按官方矢量数据重绘"
     }
-   ]
+   ],
+   "map_note": "官方交互地图未给指廊名，图中按登机口区间分三段标注：1–5、21–32、40–51；各指廊名称与区间的对应关系待核实。"
   },
   {
    "id": "MSY",
@@ -3310,7 +3319,8 @@
      "src": "assets/img/maps/MSY.svg",
      "caption": "新奥尔良北航站楼二层，按官方矢量数据重绘"
     }
-   ]
+   ],
+   "map_note": "北航站楼内 A/B/C 三条指廊，官方图无独立楼名，按门组标注门数。"
   }
  ]
 }

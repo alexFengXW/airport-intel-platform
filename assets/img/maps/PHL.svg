@@ -1058,8 +1058,6 @@
 <text x="436.4" y="524.2" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">A-West 2 航站楼</text>
 <rect x="152.0" y="558.3" width="144.8" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
 <text x="224.4" y="580.0" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">A-West 1 航站楼</text>
-<rect x="1130.0" y="96.0" width="73.2" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
-<text x="1166.6" y="117.7" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">F 航站楼</text>
 <rect x="495.7" y="572.3" width="124.3" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
 <text x="557.9" y="594.0" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">A-East 航站楼</text>
 <rect x="775.0" y="504.9" width="73.2" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>

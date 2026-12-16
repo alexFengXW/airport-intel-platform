@@ -142,6 +142,7 @@
         <div class="section-head"><span class="idx">03c</span><h3>航站楼平面图</h3>
           <span class="hint">${esc(a.map_source || "")}</span></div>
         <div class="ap-maps${list.length > 1 ? " two" : ""}">${figs}</div>
+        ${a.map_note ? `<div class="ap-map-note ap-map-note-key">与上表对照：${esc(a.map_note)}</div>` : ""}
         <div class="ap-map-note">跑道构型见右下角小图（方位与长度按实际，位置示意）；登机口数量以公开来源为准，未标注者仅示意指廊形状。底图：${esc(a.map_source || "")}。</div>
       </div>`;
   }

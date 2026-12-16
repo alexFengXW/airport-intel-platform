@@ -225,9 +225,7 @@
 <circle cx="631.6" cy="692.6" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="631.6" y="704.6" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">A21A</text>
 <circle cx="701.1" cy="686.5" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
-<text x="701.1" y="680.5" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">A25</text>
 <circle cx="708.6" cy="685.8" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
-<text x="708.6" y="697.8" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">A25A</text>
 <circle cx="566.5" cy="739.6" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="566.5" y="733.6" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">A22</text>
 <circle cx="617.5" cy="733.5" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
@@ -386,6 +384,8 @@
 <text x="419.5" y="738.7" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">A 指廊</text>
 <rect x="319.5" y="257.5" width="62.9" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
 <text x="350.9" y="279.2" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">B 指廊</text>
+<rect x="685.5" y="683.7" width="226.6" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
+<text x="798.8" y="705.4" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">出发大厅 Departures Hall</text>
 <text x="818.8" y="973.7" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#4a6672" letter-spacing="1.6" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">PASSENGER PICK-UP AREA</text>
 <rect x="0" y="0" width="1500" height="78" fill="#ffffff"/>
 <line x1="0" y1="78" x2="1500" y2="78" stroke="#dbe7ec" stroke-width="1.2"/>

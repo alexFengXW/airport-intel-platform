@@ -647,6 +647,13 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .ap-map-note {
   margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--txt-2);
 }
+.ap-map-note-key {
+  margin-top: 12px; padding: 9px 12px;
+  border-left: 3px solid var(--brand);
+  background: rgba(11, 127, 150, .05);
+  border-radius: 0 8px 8px 0;
+  color: var(--txt-1); font-size: 12.5px;
+}
 
 .mz {
   position: fixed; inset: 0; z-index: 90; display: none;
