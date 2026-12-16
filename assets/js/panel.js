@@ -126,6 +126,22 @@
       </div>`;
   }
 
+  function mapBlock(a) {
+    if (!a.map) return "";
+    return `
+      <div class="section">
+        <div class="section-head"><span class="idx">03c</span><h3>航站楼平面示意</h3>
+          <span class="hint">示意 · 不按比例</span></div>
+        <figure class="ap-map" data-code="${esc(a.iata)}">
+          <img src="${esc(a.map)}" alt="${esc(a.name)} 航站楼平面示意" />
+          <figcaption>
+            <span class="ap-map-zoom">点击图片可放大查看</span>
+            <span class="ap-map-src">跑道方位见右下角小图；登机口数为公开来源口径，未标注者仅示意指廊形状</span>
+          </figcaption>
+        </figure>
+      </div>`;
+  }
+
   function terminalListBlock(a) {
     const items = ((a.terminals || {}).items) || [];
     if (!items.length) return "";
@@ -323,6 +339,7 @@
         ${paxChartBlock(a)}
         ${terminalTimelineBlock(a)}
         ${terminalListBlock(a)}
+        ${mapBlock(a)}
         ${expansionBlock(a)}
         ${routesBlock(a)}
         ${bhsBlock(a)}
@@ -338,6 +355,19 @@
       body.scrollTop = 0;
 
       this.renderPaxChart(a);
+      this.bindMapZoom();
+    },
+
+    bindMapZoom() {
+      const box = document.querySelector(".ap-map");
+      const zoom = document.getElementById("mapZoom");
+      if (!box || !zoom) return;
+      const img = box.querySelector("img");
+      box.onclick = () => {
+        zoom.querySelector("img").src = img.getAttribute("src");
+        zoom.querySelector(".mz-cap").textContent = (this.current ? this.current.name + " · 航站楼平面示意" : "");
+        zoom.classList.add("open");
+      };
     },
 
     renderPaxChart(a) {

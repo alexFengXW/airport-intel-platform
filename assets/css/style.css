@@ -325,7 +325,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 }
 .section-head h3 { font-size: 15.5px; font-weight: 650; margin: 0; letter-spacing: 0.3px; flex: 0 0 auto; white-space: nowrap; }
 .section-head .hint { flex: 1 1 210px; min-width: 0; text-align: right; }
-.section-head .hint { margin-left: auto; font-size: 11.5px; color: var(--txt-2); }
+.section-head .hint { margin-left: auto; font-size: 11.5px; color: var(--txt-2); white-space: normal; }
 
 /* vertical timeline — terminals */
 .vtl { position: relative; padding-left: 20px; }
@@ -616,3 +616,41 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   .top-actions .btn-label { display: none; }
   .panel { max-width: 100vw; }
 }
+
+/* ---------- 航站楼平面示意 ---------- */
+.ap-map {
+  margin: 12px 0 0;
+  border: 1px solid rgba(11, 127, 150, .16);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.ap-map:hover { border-color: rgba(11, 127, 150, .38); box-shadow: 0 6px 20px rgba(11, 127, 150, .09); }
+.ap-map img { display: block; width: 100%; height: auto; }
+.ap-map figcaption {
+  display: flex; gap: 14px; align-items: baseline;
+  padding: 9px 14px 10px;
+  border-top: 1px solid rgba(11, 127, 150, .1);
+  background: #f7fbfc;
+  font-size: 12px; color: var(--txt-2);
+}
+.ap-map-zoom { color: var(--brand); font-weight: 600; flex: 0 0 auto; }
+.ap-map-src { flex: 1 1 auto; }
+
+.mz {
+  position: fixed; inset: 0; z-index: 90; display: none;
+  background: rgba(9, 38, 47, .82);
+  padding: 3vh 3vw;
+  cursor: zoom-out;
+  backdrop-filter: blur(2px);
+}
+.mz.open { display: flex; align-items: center; justify-content: center; }
+.mz-inner { max-width: 100%; max-height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.mz-inner img {
+  max-width: 100%; max-height: 84vh; width: auto; height: auto;
+  border-radius: 10px; background: #fff; box-shadow: 0 18px 50px rgba(0, 0, 0, .34);
+}
+.mz-cap { color: #eaf6f8; font-size: 14px; letter-spacing: .4px; }
+.mz-close { color: rgba(234, 246, 248, .66); font-size: 12px; text-align: center; }

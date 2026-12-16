@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="780" viewBox="0 0 1240 780" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+<defs><pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="#dbe6ec" stroke-width="3"/></pattern></defs>
+<rect width="1240" height="780" fill="#ffffff"/>
+<rect x="0" y="0" width="1240" height="64" fill="#f4f8fa"/>
+<line x1="0" y1="64" x2="1240" y2="64" stroke="#dbe6ec" stroke-width="1.5"/>
+<text x="28.0" y="34.0" font-size="26" fill="#004078" text-anchor="start" font-weight="800" letter-spacing="0">TPA</text>
+<text x="86.0" y="33.0" font-size="19" fill="#10282f" text-anchor="start" font-weight="700" letter-spacing="0">坦帕国际机场</text>
+<text x="86.0" y="52.0" font-size="11" fill="#5b7681" text-anchor="start" font-weight="400" letter-spacing="0.5">Tampa International Airport · 航站楼平面示意</text>
+<polygon points="150.0,190.0 900.0,190.0 900.0,470.0 150.0,470.0" fill="#f2f6f9" stroke="#dde8ee" stroke-width="1" />
+<rect x="360.0" y="319.0" width="-60.0" height="22.0" rx="6" fill="#d6e6f1" stroke="#0b7f96" stroke-width="1.6"/>
+<polygon points="150.0,270.0 300.0,270.0 300.0,400.0 150.0,400.0" fill="#d6e6f1" stroke="#0b7f96" stroke-width="2" />
+<text x="225.0" y="330.0" font-size="13" fill="#10282f" text-anchor="middle" font-weight="700" letter-spacing="0">主航站楼</text>
+<text x="225.0" y="356.0" font-size="10" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">Main Terminal</text>
+<polygon points="520.0,216.0 640.0,216.0 640.0,282.0 520.0,282.0" fill="#d6e6f1" stroke="#0b7f96" stroke-width="2" />
+<text x="580.0" y="245.0" font-size="15" fill="#10282f" text-anchor="middle" font-weight="700" letter-spacing="0">A</text>
+<text x="580.0" y="266.0" font-size="10" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">Airside A</text>
+<polygon points="720.0,216.0 840.0,216.0 840.0,282.0 720.0,282.0" fill="#d6e6f1" stroke="#0b7f96" stroke-width="2" />
+<text x="780.0" y="245.0" font-size="15" fill="#10282f" text-anchor="middle" font-weight="700" letter-spacing="0">C</text>
+<text x="780.0" y="266.0" font-size="10" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">Airside C</text>
+<polygon points="520.0,340.0 640.0,340.0 640.0,406.0 520.0,406.0" fill="#d6e6f1" stroke="#0b7f96" stroke-width="2" />
+<text x="580.0" y="369.0" font-size="15" fill="#10282f" text-anchor="middle" font-weight="700" letter-spacing="0">E</text>
+<text x="580.0" y="390.0" font-size="10" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">Airside E</text>
+<polygon points="720.0,340.0 840.0,340.0 840.0,406.0 720.0,406.0" fill="#d6e6f1" stroke="#0b7f96" stroke-width="2" />
+<text x="780.0" y="369.0" font-size="15" fill="#10282f" text-anchor="middle" font-weight="700" letter-spacing="0">F</text>
+<text x="780.0" y="390.0" font-size="10" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">Airside F</text>
+<line x1="530.9" y1="216.0" x2="530.9" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="541.8" y1="216.0" x2="541.8" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="552.7" y1="216.0" x2="552.7" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="563.6" y1="216.0" x2="563.6" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="574.5" y1="216.0" x2="574.5" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="585.5" y1="216.0" x2="585.5" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="596.4" y1="216.0" x2="596.4" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="607.3" y1="216.0" x2="607.3" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="618.2" y1="216.0" x2="618.2" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="629.1" y1="216.0" x2="629.1" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="733.3" y1="216.0" x2="733.3" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="746.7" y1="216.0" x2="746.7" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="760.0" y1="216.0" x2="760.0" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="773.3" y1="216.0" x2="773.3" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="786.7" y1="216.0" x2="786.7" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="800.0" y1="216.0" x2="800.0" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="813.3" y1="216.0" x2="813.3" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="826.7" y1="216.0" x2="826.7" y2="207.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="530.9" y1="406.0" x2="530.9" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="541.8" y1="406.0" x2="541.8" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="552.7" y1="406.0" x2="552.7" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="563.6" y1="406.0" x2="563.6" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="574.5" y1="406.0" x2="574.5" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="585.5" y1="406.0" x2="585.5" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="596.4" y1="406.0" x2="596.4" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="607.3" y1="406.0" x2="607.3" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="618.2" y1="406.0" x2="618.2" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="629.1" y1="406.0" x2="629.1" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="733.3" y1="406.0" x2="733.3" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="746.7" y1="406.0" x2="746.7" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="760.0" y1="406.0" x2="760.0" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="773.3" y1="406.0" x2="773.3" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="786.7" y1="406.0" x2="786.7" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="800.0" y1="406.0" x2="800.0" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="813.3" y1="406.0" x2="813.3" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="826.7" y1="406.0" x2="826.7" y2="415.0" stroke="#0b7f96" stroke-width="3"/>
+<line x1="300.0" y1="330.0" x2="520.0" y2="249.0" stroke="#9db4c0" stroke-width="3" stroke-dasharray="8 7"/>
+<text x="410.0" y="283.5" font-size="10" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round"></text>
+<line x1="300.0" y1="330.0" x2="520.0" y2="373.0" stroke="#9db4c0" stroke-width="3" stroke-dasharray="8 7"/>
+<text x="410.0" y="345.5" font-size="10" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round"></text>
+<rect x="230.0" y="490.0" width="28" height="28" rx="5" fill="#004078"/>
+<text x="244.0" y="509.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" letter-spacing="0">P</text>
+<text x="244.0" y="535.0" font-size="11" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">停车楼</text>
+<rect x="390.0" y="490.0" width="28" height="28" rx="5" fill="#004078"/>
+<text x="404.0" y="509.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700" letter-spacing="0">车</text>
+<text x="404.0" y="535.0" font-size="11" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">租车中心</text>
+<rect x="560.0" y="490.0" width="28" height="28" rx="5" fill="#004078"/>
+<text x="574.0" y="509.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700" letter-spacing="0">包</text>
+<text x="574.0" y="535.0" font-size="11" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">行李提取</text>
+<rect x="730.0" y="490.0" width="28" height="28" rx="5" fill="#a8b400"/>
+<text x="744.0" y="509.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700" letter-spacing="0">轨</text>
+<text x="744.0" y="535.0" font-size="11" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">SkyConnect</text>
+<text x="336.0" y="300.0" font-size="10" fill="#5b7681" text-anchor="start" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">旅客捷运</text>
+<rect x="24.0" y="96.0" width="206" height="136" rx="8" fill="#ffffff" stroke="#dbe6ec" stroke-width="1.2" opacity="0.96"/>
+<text x="36.0" y="116.0" font-size="12" fill="#004078" text-anchor="start" font-weight="700" letter-spacing="0">图例</text>
+<rect x="36.0" y="125.0" width="18" height="12" rx="3" fill="#d6e6f1"/>
+<text x="64.0" y="136.0" font-size="11" fill="#5b7681" text-anchor="start" font-weight="400" letter-spacing="0">航站楼 / 指廊</text>
+<rect x="36.0" y="147.0" width="18" height="12" rx="3" fill="#c3d9e8"/>
+<text x="64.0" y="158.0" font-size="11" fill="#5b7681" text-anchor="start" font-weight="400" letter-spacing="0">登机区</text>
+<line x1="45.0" y1="170.0" x2="45.0" y2="179.0" stroke="#0b7f96" stroke-width="3"/>
+<text x="64.0" y="180.0" font-size="11" fill="#5b7681" text-anchor="start" font-weight="400" letter-spacing="0">登机口</text>
+<rect x="36.0" y="191.0" width="18" height="12" rx="3" fill="#004078"/>
+<text x="64.0" y="202.0" font-size="11" fill="#5b7681" text-anchor="start" font-weight="400" letter-spacing="0">陆侧设施</text>
+<line x1="35.0" y1="219.0" x2="55.0" y2="219.0" stroke="#9db4c0" stroke-width="6"/>
+<text x="64.0" y="224.0" font-size="11" fill="#5b7681" text-anchor="start" font-weight="400" letter-spacing="0">捷运 / 摆渡</text>
+<rect x="930.0" y="452.0" width="280" height="170" rx="10" fill="#fbfdfe" stroke="#dbe6ec" stroke-width="1.3"/>
+<text x="942.0" y="474.0" font-size="11" fill="#004078" text-anchor="start" font-weight="700" letter-spacing="0">跑道构型（方位示意）</text>
+<line x1="1053.8" y1="586.8" x2="1068.4" y2="504.1" stroke="#c2ced6" stroke-width="7" stroke-linecap="round"/>
+<line x1="1053.8" y1="586.8" x2="1068.4" y2="504.1" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="6 6"/>
+<text x="1042.7" y="598.0" font-size="9" fill="#3c5561" text-anchor="middle" font-weight="700" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1L</text>
+<text x="1061.8" y="489.7" font-size="9" fill="#3c5561" text-anchor="middle" font-weight="700" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">19R</text>
+<line x1="1073.4" y1="579.8" x2="1084.4" y2="517.4" stroke="#c2ced6" stroke-width="7" stroke-linecap="round"/>
+<line x1="1073.4" y1="579.8" x2="1084.4" y2="517.4" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="6 6"/>
+<text x="1080.0" y="594.1" font-size="9" fill="#3c5561" text-anchor="middle" font-weight="700" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1R</text>
+<text x="1095.5" y="506.1" font-size="9" fill="#3c5561" text-anchor="middle" font-weight="700" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">19L</text>
+<line x1="1043.4" y1="544.7" x2="1096.6" y2="549.3" stroke="#c2ced6" stroke-width="7" stroke-linecap="round"/>
+<line x1="1043.4" y1="544.7" x2="1096.6" y2="549.3" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="6 6"/>
+<text x="1029.6" y="552.5" font-size="9" fill="#3c5561" text-anchor="middle" font-weight="700" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">10</text>
+<text x="1108.8" y="559.4" font-size="9" fill="#3c5561" text-anchor="middle" font-weight="700" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">28</text>
+<line x1="24" y1="720" x2="1216" y2="720" stroke="#dbe6ec" stroke-width="1.2"/>
+<text x="28.0" y="740.0" font-size="11" fill="#5b7681" text-anchor="start" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">示意图｜依据机场公开的航站楼与跑道资料绘制，非按比例；登机口数量以机场公布为准</text>
+<text x="28.0" y="758.0" font-size="11" fill="#5b7681" text-anchor="start" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">跑道 1L/19R 11,002ft｜1R/19L 8,300ft｜10/28 6,999ft　A/C/E/F 四个卫星厅经旅客捷运与主楼连接；Airside D 2029 年建成；BHS：Pteris Global（CIMC）2018-04 起东部 CPIS/CBIS 与 A 侧分拣</text>
+<circle cx="1174" cy="672" r="24" fill="#ffffff" stroke="#c8d6de" stroke-width="1.4"/>
+<path d="M 1174 655 L 1167 678 L 1181 678 Z" fill="#004078"/>
+<text x="1174.0" y="692.0" font-size="11" fill="#004078" text-anchor="middle" font-weight="700" letter-spacing="0">N</text>
+</svg>

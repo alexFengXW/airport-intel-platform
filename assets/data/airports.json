@@ -450,7 +450,8 @@
         "level": "good",
         "updated": "2026-12-14",
         "note": "D/E、Terminal F 的设备商已核实到具体公司；余 3 项为 2003 年 A-West 早期系统、2010 年 D/E 提取转盘与 2008 年连接廊安检，均无公开一手文件。"
-      }
+      },
+      "map": "assets/img/maps/PHL.svg"
     },
     {
       "id": "SLC",
@@ -769,7 +770,8 @@
         "level": "good",
         "updated": "2026-12-14",
         "note": "BHS 全链条（设计/集成/供货）已核实为 Vanderlande，EDS 为 Smiths CTX-9800；仅 2002 年首批 EDS 厂商无档案。"
-      }
+      },
+      "map": "assets/img/maps/SLC.svg"
     },
     {
       "id": "BNA",
@@ -1125,7 +1127,8 @@
         "level": "good",
         "updated": "2026-12-14",
         "note": "Glidepath 为 2009 年系统供应商已核实；New Horizon 的 BHS 设备分包商未公开（总包 Messer 已核实）。"
-      }
+      },
+      "map": "assets/img/maps/BNA.svg"
     },
     {
       "id": "TPA",
@@ -1575,7 +1578,8 @@
         "level": "good",
         "updated": "2026-12-14",
         "note": "Pteris（2018 东侧改造）、Brock（控制软件）、SICK（条码）、Analogic（旅客 CT）、Leidos（EDS）均已核实；CCBS 与 Airside D 属在建。"
-      }
+      },
+      "map": "assets/img/maps/TPA.svg"
     },
     {
       "id": "AUS",
@@ -1910,7 +1914,8 @@
         "level": "good",
         "updated": "2026-12-14",
         "note": "Beumer 承担 AEDP 综合 BHS 已核实；FIS 升级与 Concourse B 扩容尚在设计，未授标。"
-      }
+      },
+      "map": "assets/img/maps/AUS.svg"
     },
     {
       "id": "MDW",
@@ -2157,7 +2162,8 @@
         "level": "partial",
         "updated": "2026-12-14",
         "note": "全美机场设备分包多存于董事会合同附件，MDW 未上线；已核实 Smiths Detection 的维护合同范围。"
-      }
+      },
+      "map": "assets/img/maps/MDW.svg"
     },
     {
       "id": "DAL",
@@ -2410,7 +2416,8 @@
         "level": "good",
         "updated": "2026-12-14",
         "note": "Jervis B. Webb（2014 LFMP）与 L3 660-ES 已核实；仅旅客 CT 型号未公开。"
-      }
+      },
+      "map": "assets/img/maps/DAL.svg"
     },
     {
       "id": "STL",
@@ -2694,7 +2701,8 @@
         "level": "good",
         "updated": "2026-12-14",
         "note": "设计 VTC、安装 Horsley、运维 Vanderlande、EDS CTX 9800 均已核实；仅旅客 CT/AIT 型号未公开。"
-      }
+      },
+      "map": "assets/img/maps/STL.svg"
     },
     {
       "id": "HOU",
@@ -2981,7 +2989,8 @@
         "level": "good",
         "updated": "2026-12-14",
         "note": "Leonardo 换装合同与原系统 Pteris 均已核实，BHS 环节无待核实项；仅旅客 CT/AIT 型号未公开。"
-      }
+      },
+      "map": "assets/img/maps/HOU.svg"
     },
     {
       "id": "MSY",
@@ -3216,7 +3225,8 @@
         "level": "partial",
         "updated": "2026-12-14",
         "note": "设备层为结构性黑箱：市采购走 BRASS 门户、董事会合同附件未公开；已核实业主侧 CMAR 与调试方。"
-      }
+      },
+      "map": "assets/img/maps/MSY.svg"
     }
   ]
 }
