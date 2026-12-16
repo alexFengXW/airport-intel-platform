@@ -14,10 +14,6 @@
 <polygon points="742.0,330.0 840.0,330.0 840.0,430.0 742.0,430.0" fill="#d6e6f1" stroke="#0b7f96" stroke-width="2" />
 <text x="791.0" y="362.0" font-size="14" fill="#10282f" text-anchor="middle" font-weight="700" letter-spacing="0">T2</text>
 <text x="791.0" y="388.0" font-size="10" fill="#5b7681" text-anchor="middle" font-weight="400" letter-spacing="0" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">E 指廊</text>
-<line x1="720.8" y1="470.0" x2="720.8" y2="479.0" stroke="#0b7f96" stroke-width="3"/>
-<line x1="741.6" y1="470.0" x2="741.6" y2="479.0" stroke="#0b7f96" stroke-width="3"/>
-<line x1="762.4" y1="470.0" x2="762.4" y2="479.0" stroke="#0b7f96" stroke-width="3"/>
-<line x1="783.2" y1="470.0" x2="783.2" y2="479.0" stroke="#0b7f96" stroke-width="3"/>
 <rect x="348.0" y="257.0" width="24.0" height="112.0" rx="4" fill="#c3d9e8" stroke="#0b7f96" stroke-width="2"/>
 <line x1="348.0" y1="273.0" x2="339.0" y2="273.0" stroke="#0b7f96" stroke-width="3"/>
 <line x1="348.0" y1="289.0" x2="339.0" y2="289.0" stroke="#0b7f96" stroke-width="3"/>
