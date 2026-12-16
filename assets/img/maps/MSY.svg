@@ -170,7 +170,6 @@
 <circle cx="694.2" cy="583.6" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="694.2" y="577.6" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">B7</text>
 <circle cx="684.1" cy="627.4" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
-<text x="684.1" y="621.4" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">B9</text>
 <circle cx="663.6" cy="753.4" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="663.6" y="747.4" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">B11</text>
 <circle cx="675.0" cy="773.4" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
@@ -184,7 +183,6 @@
 <circle cx="763.1" cy="762.4" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="763.1" y="756.4" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">B10</text>
 <circle cx="762.9" cy="634.6" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
-<text x="762.9" y="628.6" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">B8</text>
 <circle cx="758.6" cy="523.7" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="758.6" y="517.7" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">B4</text>
 <circle cx="767.3" cy="423.5" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
@@ -200,7 +198,6 @@
 <circle cx="1331.5" cy="573.6" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="1331.5" y="567.6" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">C7</text>
 <circle cx="1330.6" cy="618.3" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
-<text x="1330.6" y="612.3" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">C9</text>
 <circle cx="1338.1" cy="746.3" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="1338.1" y="740.3" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">C11</text>
 <circle cx="1353.5" cy="763.3" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
@@ -214,7 +211,6 @@
 <circle cx="1436.7" cy="732.6" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="1436.7" y="726.6" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">C10</text>
 <circle cx="1409.1" cy="607.9" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
-<text x="1409.1" y="601.9" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">C8</text>
 <circle cx="1396.8" cy="564.3" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="1396.8" y="558.3" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">C6</text>
 <circle cx="1382.8" cy="511.6" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
@@ -223,6 +219,12 @@
 <text x="1371.0" y="422.1" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">C2</text>
 <circle cx="60.2" cy="137.7" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="60.2" y="131.7" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">A6</text>
+<rect x="286.1" y="146.7" width="124.3" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
+<text x="348.3" y="168.3" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">A 指廊 · 6 门</text>
+<rect x="655.6" y="624.3" width="134.5" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
+<text x="722.8" y="646.0" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">B 指廊 · 14 门</text>
+<rect x="1298.7" y="592.8" width="134.5" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
+<text x="1366.0" y="614.5" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">C 指廊 · 15 门</text>
 <text x="537.2" y="-201.0" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#4a6672" letter-spacing="1.6" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">EXIT
 TOLL
 PLAZA</text>
@@ -267,7 +269,7 @@ PLAZA</text>
 <rect x="0" y="868" width="1500" height="76" fill="#ffffff" opacity="0.96"/>
 <line x1="0" y1="868" x2="1500" y2="868" stroke="#0b7f96" stroke-width="0.8" opacity="0.55"/>
 <text x="28" y="892" font-size="12.5" fill="#4f6a76">北航站楼（2019-11 启用）35 门，A/B/C 三指廊；跑道 11/29 10,104ft、2/20 7,001ft、10/28 5,000ft</text>
-<text x="28" y="910" font-size="11.8" fill="#4f6a76">几何数据来自机场官方地图（LocusLabs 平台），仅作内部研判；登机口编号与航站楼名称沿用官方标注，未逐点复核。</text>
+<text x="28" y="910" font-size="11.8" fill="#4f6a76">几何数据来自机场官方地图（LocusLabs 平台）；白底方框为航站楼/指廊标识（沿用官方命名），编号为登机口。仅作内部研判。</text>
 <line x1="1170.0" y1="892.0" x2="1598.5" y2="892.0" stroke="#6d8894" stroke-width="2"/>
 <line x1="1170.0" y1="888.0" x2="1170.0" y2="896.0" stroke="#6d8894" stroke-width="1.5"/>
 <line x1="1598.5" y1="888.0" x2="1598.5" y2="896.0" stroke="#6d8894" stroke-width="1.5"/>
