@@ -636,8 +636,17 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   background: #f7fbfc;
   font-size: 12px; color: var(--txt-2);
 }
-.ap-map-zoom { color: var(--brand); font-weight: 600; flex: 0 0 auto; }
+.ap-map-zoom { color: var(--brand); font-weight: 600; flex: 0 0 auto; margin-left: auto; }
 .ap-map-src { flex: 1 1 auto; }
+.ap-map-cap { flex: 1 1 auto; }
+
+.ap-maps { display: block; }
+.ap-maps.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.ap-maps.two .ap-map { margin-top: 12px; }
+@media (max-width: 900px) { .ap-maps.two { grid-template-columns: 1fr; } }
+.ap-map-note {
+  margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--txt-2);
+}
 
 .mz {
   position: fixed; inset: 0; z-index: 90; display: none;
