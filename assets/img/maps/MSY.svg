@@ -219,8 +219,8 @@
 <text x="1371.0" y="422.1" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">C2</text>
 <circle cx="60.2" cy="137.7" r="3.2" fill="#0b7f96" stroke="#ffffff" stroke-width="1.6"/>
 <text x="60.2" y="131.7" font-family="Arial" font-size="13.2" font-weight="700" fill="#0f2f3a" text-anchor="middle" stroke="#ffffff" stroke-width="2.6" paint-order="stroke">A6</text>
-<rect x="286.1" y="146.7" width="124.3" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
-<text x="348.3" y="168.3" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">A 指廊 · 6 门</text>
+<rect x="217.7" y="271.2" width="124.3" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
+<text x="279.9" y="292.8" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">A 指廊 · 6 门</text>
 <rect x="655.6" y="624.3" width="134.5" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
 <text x="722.8" y="646.0" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0f2b35" text-anchor="middle">B 指廊 · 14 门</text>
 <rect x="1298.7" y="592.8" width="134.5" height="31.5" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#0b7f96" stroke-width="1.6"/>
